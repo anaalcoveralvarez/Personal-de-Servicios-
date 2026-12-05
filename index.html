@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Test — Personal de Servicios JCYL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📚 Simulador Oposición Personal de Servicios (JCYL)</h1>
+    <p>Practica los 11 temas oficiales con el sistema de puntuación real</p>
+  </header>
+
+  <main id="app">
+    <section id="start-screen" class="card">
+      <h2>Configurar Simulacro</h2>
+      <p>En el examen oficial dispones de <strong>85 minutos</strong> para responder <strong>70 preguntas</strong>. Las respuestas erróneas penalizan.</p>
+      <div class="controls">
+        <label for="topic-select">Bloque temático:</label>
+        <select id="topic-select">
+          <option value="all">Todos los temas (Mezcla completa)</option>
+          <option value="comunes">Bloque I: Materias Comunes (Temas 1-2)</option>
+          <option value="limpieza">Bloque II: Limpieza y Productos (Temas 3-4)</option>
+          <option value="conserjeria">Bloque II: Conserjería, Reprografía y Mantenimiento (Temas 5-8)</option>
+          <option value="prl">Bloque II: PRL, Residuos e Igualdad (Temas 9-11)</option>
+        </select>
+
+        <label for="count-select">Número de preguntas:</label>
+        <select id="count-select">
+          <option value="20" selected>20 preguntas</option>
+          <option value="10">10 preguntas</option>
+          <option value="999">Todas las disponibles</option>
+        </select>
+      </div>
+      <button id="start-btn" class="btn primary">Comenzar Test</button>
+    </section>
+
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-header">
+        <span id="question-counter">Pregunta 1 de 20</span>
+        <span id="timer">⏱️ 85:00</span>
+      </div>
+      <div id="topic-badge" class="badge">Tema</div>
+      <h3 id="question-text">Enunciado de la pregunta</h3>
+      <div id="options-container" class="options"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn primary hidden">Siguiente Pregunta</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="card hidden">
+      <h2>📊 Resultados del Simulacro</h2>
+      <div class="stats">
+        <div class="stat-box ok"><span>Aciertos</span><strong id="res-ok">0</strong></div>
+        <div class="stat-box ko"><span>Fallos</span><strong id="res-ko">0</strong></div>
+        <div class="stat-box blank"><span>En blanco</span><strong id="res-blank">0</strong></div>
+      </div>
+      <p class="score-final">Puntuación neta estimada: <strong id="res-score">0.00</strong> / 10</p>
+      <button id="restart-btn" class="btn primary">Hacer otro test</button>
+    </section>
+  </main>
+
+  <!-- Muñeco flotante minimizable tipo asistente de estudio -->
+  <div id="mascot-widget" class="mascot-wrapper" aria-label="Asistente de estudio">
+    <button id="mascot-fab" class="mascot-fab" title="Abrir asistente de estudio">
+      <span class="mascot-avatar" aria-hidden="true">🤖</span>
+      <span class="mascot-label">Ayuda</span>
+    </button>
+
+    <aside id="mascot-panel" class="mascot-panel hidden" role="dialog" aria-label="Asistente de estudio de la oposición">
+      <div class="mascot-panel-header">
+        <div class="mascot-title">
+          <span class="mascot-avatar-sm" aria-hidden="true">🤖</span>
+          <div>
+            <strong>ServiBot de Estudio</strong>
+            <small>Guía rápida del temario y examen</small>
+          </div>
+        </div>
+        <div class="mascot-actions">
+          <button id="mascot-min-btn" type="button" class="icon-btn" title="Minimizar">−</button>
+        </div>
+      </div>
+
+      <div id="mascot-messages" class="mascot-messages">
+        <div class="msg msg-bot">
+          ¡Hola! Soy tu asistente de estudio. Pregúntame por <strong>lejía y amoniaco</strong>, <strong>cargas (FIFO / 25 kg)</strong>, <strong>mármol</strong>, <strong>cuadro eléctrico</strong>, <strong>señales</strong> o <strong>estructura del examen</strong>.
+        </div>
+      </div>
+
+      <div class="mascot-chips">
+        <button type="button" class="chip" data-q="lejía y amoniaco">Lejía + amoniaco</button>
+        <button type="button" class="chip" data-q="cargas y fifo">Cargas y FIFO</button>
+        <button type="button" class="chip" data-q="examen y plazas">Examen y plazas</button>
+      </div>
+
+      <form id="mascot-form" class="mascot-form">
+        <input id="mascot-input" type="text" placeholder="Escribe tu duda del temario..." autocomplete="off" />
+        <button type="submit" class="btn primary mascot-send">Enviar</button>
+      </form>
+    </aside>
+  </div>
+
+  <footer>
+    <p>Material de estudio libre para opositores de la Junta de Castilla y León.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+  <script src="mascot.js"></script>
+</body>
+</html>
