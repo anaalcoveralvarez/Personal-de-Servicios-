@@ -3,111 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador Test — Personal de Servicios JCYL</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Aula Oposición Personal de Servicios — JCYL (v5)</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>📚 Simulador Oposición Personal de Servicios (JCYL)</h1>
-    <p>Practica los 11 temas oficiales con el sistema de puntuación real</p>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="pill">Junta de Castilla y León</span>
+        <span class="pill pill-gold">395 Plazas · Acceso Libre</span>
+      </div>
+      <h1>Personal de Servicios · Aula Visual</h1>
+      <p>Temario completo de 11 temas (4 comunes y 7 específicos), exámenes anteriores con cronómetro y respuestas, buscador y seguimiento de lectura.</p>
+      <div class="progress-strip">
+        <div class="progress-label">
+          <span>Progreso de temas revisados</span>
+          <strong id="progress-text">0 / 11 temas</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ilustración SVG llamativa -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 280 180" class="scene-svg">
+        <defs>
+          <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff1f2"/>
+            <stop offset="55%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#fce7f3"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="268" height="168" rx="24" fill="url(#heroBg)" stroke="#fbcfe8" stroke-width="2.5"/>
+        <circle cx="238" cy="36" r="14" fill="#fde047" opacity="0.85"/>
+        <path d="M22 146 Q140 124 258 146 L258 164 Q140 152 22 164 Z" fill="#fecdd3"/>
+        <!-- Centro / edificio -->
+        <rect x="32" y="42" width="84" height="96" rx="10" fill="#ffffff" stroke="#881337" stroke-width="2.5"/>
+        <rect x="46" y="24" width="56" height="20" rx="6" fill="#9f1239"/>
+        <rect x="46" y="56" width="18" height="16" rx="3" fill="#fde68a" stroke="#881337" stroke-width="1.5"/>
+        <rect x="82" y="56" width="18" height="16" rx="3" fill="#fde68a" stroke="#881337" stroke-width="1.5"/>
+        <rect x="46" y="82" width="18" height="16" rx="3" fill="#bae6fd" stroke="#881337" stroke-width="1.5"/>
+        <rect x="82" y="82" width="18" height="16" rx="3" fill="#bae6fd" stroke="#881337" stroke-width="1.5"/>
+        <rect x="63" y="108" width="22" height="30" rx="4" fill="#be1239"/>
+        <!-- Libro y cronómetro -->
+        <rect x="134" y="40" width="110" height="94" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="150" y1="62" x2="226" y2="62" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="150" y1="78" x2="216" y2="78" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="150" y1="94" x2="202" y2="94" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="224" cy="122" r="24" fill="#9f1239" stroke="#ffffff" stroke-width="3"/>
+        <circle cx="224" cy="122" r="16" fill="#fff1f2"/>
+        <line x1="224" y1="122" x2="224" y2="111" stroke="#9f1239" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="224" y1="122" x2="233" y2="127" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
   </header>
 
-  <main id="app">
-    <section id="start-screen" class="card">
-      <h2>Configurar Simulacro</h2>
-      <p>En el examen oficial dispones de <strong>85 minutos</strong> para responder <strong>70 preguntas</strong>. Las respuestas erróneas penalizan.</p>
-      <div class="controls">
-        <label for="topic-select">Bloque temático:</label>
-        <select id="topic-select">
-          <option value="all">Todos los temas (Mezcla completa)</option>
-          <option value="comunes">Bloque I: Materias Comunes (Temas 1-2)</option>
-          <option value="limpieza">Bloque II: Limpieza y Productos (Temas 3-4)</option>
-          <option value="conserjeria">Bloque II: Conserjería, Reprografía y Mantenimiento (Temas 5-8)</option>
-          <option value="prl">Bloque II: PRL, Residuos e Igualdad (Temas 9-11)</option>
-        </select>
+  <nav class="tabs" role="tablist" aria-label="Secciones de estudio">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-temario">📖 Temario Completo (11)</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-examenes">📝 Exámenes y Respuestas</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-guia">🎨 Esquemas Visuales</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-fuentes">🌐 Descargas Oficiales</button>
+  </nav>
 
-        <label for="count-select">Número de preguntas:</label>
-        <select id="count-select">
-          <option value="20" selected>20 preguntas</option>
-          <option value="10">10 preguntas</option>
-          <option value="999">Todas las disponibles</option>
-        </select>
+  <main class="container">
+    <!-- PESTAÑA 1: TEMARIO -->
+    <section id="tab-temario" class="tab-panel active" role="tabpanel">
+      <div class="temario-layout">
+        <aside class="topic-sidebar card">
+          <h2>Programa (4 Comunes + 7 Específicos)</h2>
+          <input id="topic-search" type="search" class="search-input" placeholder="Buscar tema o palabra clave..." />
+          <div class="filter-pills">
+            <button class="filter-chip active" data-filter="all">Todos (11)</button>
+            <button class="filter-chip" data-filter="comun">Comunes (4)</button>
+            <button class="filter-chip" data-filter="especifico">Específicos (7)</button>
+          </div>
+          <ul id="topic-list" class="topic-list"></ul>
+        </aside>
+
+        <article id="topic-reader" class="card topic-reader">
+          <div class="reader-top">
+            <span id="reader-badge" class="badge">Bloque</span>
+            <span id="reader-code" class="muted">Tema</span>
+          </div>
+          <h2 id="reader-title">Selecciona un tema</h2>
+          <p id="reader-summary" class="topic-lead"></p>
+          <div id="reader-illustration" class="topic-svg-box"></div>
+          <div id="reader-body" class="reader-body"></div>
+          <div class="reader-footer">
+            <button id="mark-read-btn" type="button" class="btn secondary">✓ Marcar tema como leído</button>
+          </div>
+        </article>
       </div>
-      <button id="start-btn" class="btn primary">Comenzar Test</button>
     </section>
 
-    <section id="quiz-screen" class="card hidden">
-      <div class="quiz-header">
-        <span id="question-counter">Pregunta 1 de 20</span>
-        <span id="timer">⏱️ 85:00</span>
+    <!-- PESTAÑA 2: EXÁMENES ANTERIORES CON TIEMPO Y RESPUESTAS -->
+    <section id="tab-examenes" class="tab-panel" role="tabpanel">
+      <div id="exam-setup" class="card">
+        <h2>Exámenes Anteriores y Simulacros con Tiempo y Respuestas</h2>
+        <p class="muted">Haz la prueba con cuenta atrás o consulta las respuestas explicadas al instante o al entregar.</p>
+        <div id="exam-cards" class="exam-grid"></div>
       </div>
-      <div id="topic-badge" class="badge">Tema</div>
-      <h3 id="question-text">Enunciado de la pregunta</h3>
-      <div id="options-container" class="options"></div>
-      <div id="feedback" class="feedback hidden"></div>
-      <div class="quiz-footer">
-        <button id="next-btn" class="btn primary hidden">Siguiente Pregunta</button>
+
+      <div id="exam-runner" class="card hidden">
+        <div class="runner-bar">
+          <div>
+            <span id="exam-runner-badge" class="badge">Examen</span>
+            <h2 id="exam-runner-title">Título del examen</h2>
+          </div>
+          <div class="timer-box" id="exam-timer">⏱️ 25:00</div>
+        </div>
+
+        <div class="runner-actions-top">
+          <button id="toggle-instant-mode" type="button" class="btn secondary">Corrección: Inmediata</button>
+          <button id="reveal-all-answers-btn" type="button" class="btn outline">Mostrar todas las respuestas</button>
+          <button id="finish-exam-btn" type="button" class="btn primary">Entregar y calcular nota</button>
+          <button id="back-exams-btn" type="button" class="btn ghost">← Volver</button>
+        </div>
+
+        <div id="exam-questions-container" class="exam-questions"></div>
+
+        <div id="exam-summary" class="exam-summary hidden">
+          <h3>📊 Resultado del Simulacro</h3>
+          <p id="exam-score-text" class="score-big"></p>
+          <div id="exam-breakdown" class="breakdown"></div>
+        </div>
       </div>
     </section>
 
-    <section id="result-screen" class="card hidden">
-      <h2>📊 Resultados del Simulacro</h2>
-      <div class="stats">
-        <div class="stat-box ok"><span>Aciertos</span><strong id="res-ok">0</strong></div>
-        <div class="stat-box ko"><span>Fallos</span><strong id="res-ko">0</strong></div>
-        <div class="stat-box blank"><span>En blanco</span><strong id="res-blank">0</strong></div>
+    <!-- PESTAÑA 3: ESQUEMAS VISUALES SVG -->
+    <section id="tab-guia" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Dibujos y Reglas Visuales para Memorizar</h2>
+        <p class="muted">Ilustraciones vectoriales con puntos críticos de examen.</p>
+
+        <div class="visual-cards-grid">
+          <div class="visual-card">
+            <h3>1. Limpieza vs. Desinfección y Mezclas</h3>
+            <svg viewBox="0 0 200 115" class="mini-svg" aria-hidden="true">
+              <rect x="8" y="8" width="184" height="99" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+              <rect x="24" y="28" width="66" height="58" rx="10" fill="#ffffff" stroke="#be1239" stroke-width="2"/>
+              <text x="57" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#881337">1º LIMPIAR</text>
+              <text x="57" y="72" text-anchor="middle" font-size="11" fill="#be1239">2º DESINF.</text>
+              <circle cx="142" cy="57" r="30" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="142" y="53" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">NO MEZCLAR</text>
+              <text x="142" y="68" text-anchor="middle" font-size="10" fill="#92400e">Lejía + Amon.</text>
+            </svg>
+            <p>Limpia primero la materia orgánica y nunca mezcles lejía con amoniaco ni ácidos.</p>
+          </div>
+
+          <div class="visual-card">
+            <h3>2. Lavandería y Etiquetado</h3>
+            <svg viewBox="0 0 200 115" class="mini-svg" aria-hidden="true">
+              <rect x="8" y="8" width="184" height="99" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+              <rect x="26" y="26" width="64" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="58" cy="57" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+              <path d="M44 57 Q58 46 72 57" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+              <rect x="110" y="26" width="64" height="62" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+              <text x="142" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">CLASIFICAR</text>
+              <text x="142" y="71" text-anchor="middle" font-size="10" fill="#0284c7">Color · Tejido</text>
+            </svg>
+            <p>Clasifica por color, tejido y suciedad y respeta los símbolos de lavado, secado y planchado.</p>
+          </div>
+
+          <div class="visual-card">
+            <h3>3. Cargas, Higiene y PAS</h3>
+            <svg viewBox="0 0 200 115" class="mini-svg" aria-hidden="true">
+              <rect x="8" y="8" width="184" height="99" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+              <circle cx="54" cy="34" r="9" fill="#15803d"/>
+              <line x1="54" y1="43" x2="54" y2="72" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="54" y1="72" x2="40" y2="90" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <line x1="54" y1="72" x2="68" y2="90" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <rect x="104" y="28" width="72" height="58" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+              <text x="140" y="53" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">PAS</text>
+              <text x="140" y="70" text-anchor="middle" font-size="10" fill="#15803d">Proteger·Avisar·Socorrer</text>
+            </svg>
+            <p>Espalda recta y fuerza con piernas al levantar cargas; higiene de manos en alimentos; conducta PAS en emergencias.</p>
+          </div>
+        </div>
       </div>
-      <p class="score-final">Puntuación neta estimada: <strong id="res-score">0.00</strong> / 10</p>
-      <button id="restart-btn" class="btn primary">Hacer otro test</button>
+    </section>
+
+    <!-- PESTAÑA 4: FUENTES Y DESCARGAS OFICIALES -->
+    <section id="tab-fuentes" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Dónde Descargar y Consultar Documentación Oficial</h2>
+        <p class="muted">En Internet puedes consultar y descargar documentación oficial y normativa actualizada en estos portales públicos:</p>
+        <div class="sources-list">
+          <div class="source-item">
+            <h3>1. ECLAP — Temario de Materias Específicas (Personal de Servicios)</h3>
+            <p>La Escuela de Administración Pública de Castilla y León publica en su web (<strong>eclap.jcyl.es</strong>) el material de apoyo y el desarrollo de las materias específicas de Personal de Servicios.</p>
+          </div>
+          <div class="source-item">
+            <h3>2. Portal de Empleo Público de la Junta de Castilla y León</h3>
+            <p>En <strong>empleopublico.jcyl.es</strong> puedes consultar las bases de la convocatoria, el programa oficial (Anexo II), avisos, fechas y trámites de solicitud.</p>
+          </div>
+          <div class="source-item">
+            <h3>3. Normativa Consolidada (BOE y BOCYL)</h3>
+            <p>Para los temas comunes y marco legal (Constitución Española, Estatuto de Autonomía de Castilla y León, TREBEP, Convenio Colectivo y normativa de PRL, igualdad y accesibilidad), conviene revisar los textos vigentes en los boletines oficiales.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- Muñeco flotante minimizable tipo asistente de estudio -->
-  <div id="mascot-widget" class="mascot-wrapper" aria-label="Asistente de estudio">
-    <button id="mascot-fab" class="mascot-fab" title="Abrir asistente de estudio">
-      <span class="mascot-avatar" aria-hidden="true">🤖</span>
-      <span class="mascot-label">Ayuda</span>
+  <!-- Muñeco flotante minimizable -->
+  <div id="bot-widget" class="bot-widget">
+    <button id="bot-fab" class="bot-fab" type="button" title="Abrir asistente de estudio">
+      <svg viewBox="0 0 48 48" class="bot-svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#ffffff"/>
+        <rect x="12" y="14" width="24" height="20" rx="8" fill="#9f1239"/>
+        <line x1="24" y1="7" x2="24" y2="14" stroke="#9f1239" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="6" r="3" fill="#f59e0b"/>
+        <circle cx="19" cy="24" r="3" fill="#ffffff"/>
+        <circle cx="29" cy="24" r="3" fill="#ffffff"/>
+        <path d="M19 29 Q24 33 29 29" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Asistente</span>
     </button>
 
-    <aside id="mascot-panel" class="mascot-panel hidden" role="dialog" aria-label="Asistente de estudio de la oposición">
-      <div class="mascot-panel-header">
-        <div class="mascot-title">
-          <span class="mascot-avatar-sm" aria-hidden="true">🤖</span>
+    <aside id="bot-panel" class="bot-panel hidden" role="dialog" aria-label="Asistente de estudio">
+      <div class="bot-header">
+        <div class="bot-header-info">
+          <span class="bot-badge-emoji" aria-hidden="true">🤖</span>
           <div>
-            <strong>ServiBot de Estudio</strong>
-            <small>Guía rápida del temario y examen</small>
+            <strong>ServiBot</strong>
+            <small>Ayuda de temario y exámenes</small>
           </div>
         </div>
-        <div class="mascot-actions">
-          <button id="mascot-min-btn" type="button" class="icon-btn" title="Minimizar">−</button>
+        <button id="bot-min-btn" type="button" class="bot-min-btn" title="Minimizar">−</button>
+      </div>
+
+      <div id="bot-messages" class="bot-messages">
+        <div class="bot-msg bot-msg-ai">
+          ¡Hola! Pregúntame por cualquier tema (Constitución, Estatuto, Convenio, limpieza, lavandería, comedores, higiene alimentaria, PRL o residuos) o dónde descargar teoría oficial.
         </div>
       </div>
 
-      <div id="mascot-messages" class="mascot-messages">
-        <div class="msg msg-bot">
-          ¡Hola! Soy tu asistente de estudio. Pregúntame por <strong>lejía y amoniaco</strong>, <strong>cargas (FIFO / 25 kg)</strong>, <strong>mármol</strong>, <strong>cuadro eléctrico</strong>, <strong>señales</strong> o <strong>estructura del examen</strong>.
-        </div>
+      <div class="bot-quick-chips">
+        <button type="button" class="q-chip" data-ask="donde descargar temario">PDF / ECLAP</button>
+        <button type="button" class="q-chip" data-ask="lejía y amoniaco">Lejía + amoniaco</button>
+        <button type="button" class="q-chip" data-ask="higiene alimentos">Higiene alimentos</button>
       </div>
 
-      <div class="mascot-chips">
-        <button type="button" class="chip" data-q="lejía y amoniaco">Lejía + amoniaco</button>
-        <button type="button" class="chip" data-q="cargas y fifo">Cargas y FIFO</button>
-        <button type="button" class="chip" data-q="examen y plazas">Examen y plazas</button>
-      </div>
-
-      <form id="mascot-form" class="mascot-form">
-        <input id="mascot-input" type="text" placeholder="Escribe tu duda del temario..." autocomplete="off" />
-        <button type="submit" class="btn primary mascot-send">Enviar</button>
+      <form id="bot-form" class="bot-form">
+        <input id="bot-input" type="text" placeholder="Escribe tu duda..." autocomplete="off" />
+        <button type="submit" class="btn primary bot-send">Enviar</button>
       </form>
     </aside>
   </div>
 
-  <footer>
-    <p>Material de estudio libre para opositores de la Junta de Castilla y León.</p>
-  </footer>
-
-  <script src="questions.js"></script>
+  <script src="temario-data.js"></script>
+  <script src="examenes-data.js"></script>
   <script src="app.js"></script>
-  <script src="mascot.js"></script>
 </body>
 </html>
