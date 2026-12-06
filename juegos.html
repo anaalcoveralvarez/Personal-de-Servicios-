@@ -1,532 +1,1298 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zona de Juegos · Personal de Servicios JCYL</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f7fb;
-      color: #172033;
-      padding: 14px 14px 48px;
-    }
-    .top-bar {
-      max-width: 980px;
-      margin: 0 auto 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #ffffff;
-      padding: 12px 14px;
-      border-radius: 16px;
-      border: 1px solid #dbeafe;
-      box-shadow: 0 4px 14px rgba(23, 32, 51, 0.05);
-    }
-    .btn-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      background: #0f766e;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-snd {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 6px 18px rgba(23, 32, 51, 0.05);
-    }
-    h1 { margin: 0; font-size: 1.2rem; }
-    h2 { margin: 0 0 8px; font-size: 1.05rem; color: #0f766e; }
-    p.sub { margin: 0 0 12px; color: #475569; font-size: 0.88rem; }
-    canvas.game-c {
-      width: 100%;
-      height: 230px;
-      border-radius: 14px;
-      background: #0f172a;
-      display: block;
-      touch-action: none;
-    }
-    .pad-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      align-items: center;
-    }
-    .pad-btn {
-      border: none;
-      background: #1d4ed8;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .pad-btn.sec {
-      background: #0f766e;
-    }
-    .stat-pill {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 7px 11px;
-      border-radius: 10px;
-    }
-    .q-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .opt-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #172033;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .feedback {
-      margin-top: 10px;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aula Visual · Personal de Servicios JCYL (v13 — Temario Visual + 15+ Juegos)</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #5a6782;
+    --primary: #2563eb;
+    --primary-soft: #e8f0fe;
+    --accent: #0d9488;
+    --accent-soft: #ccfbf1;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --rose: #e11d48;
+    --rose-soft: #ffe4e6;
+    --violet: #7c3aed;
+    --violet-soft: #ede9fe;
+    --border: #e2e8f0;
+    --radius: 18px;
+    --shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 56px;
+  }
+  header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+    color: #fff;
+    padding: 20px 16px 26px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    box-shadow: 0 10px 28px rgba(29, 78, 216, 0.22);
+  }
+  .topbar {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { font-size: 0.86rem; opacity: 0.92; margin-top: 2px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .hud {
+    max-width: 980px;
+    margin: 14px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 9px;
+  }
+  .hud-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 14px;
+    padding: 9px 11px;
+  }
+  .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
+  .hud-val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
+  .container { max-width: 980px; margin: 16px auto 0; padding: 0 14px; }
+  .tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 9px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(37,99,235,0.25);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .pill-blue { background: var(--primary-soft); color: var(--primary); }
+  .pill-teal { background: var(--accent-soft); color: var(--accent); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-rose { background: var(--rose-soft); color: var(--rose); }
+  .pill-violet { background: var(--violet-soft); color: var(--violet); }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-teal { background: var(--accent); color: #fff; }
+  .btn-violet { background: var(--violet); color: #fff; }
+  .btn-soft { background: #eef2ff; color: var(--primary); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 11px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+  .feedback {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+  .feedback.ko { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
+  .seq-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .seq-move { display: flex; gap: 6px; }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 800; }
+  .flashcard {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+    border: 2px solid #dbeafe;
+    border-radius: 18px;
+    padding: 18px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .timer-badge {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .tema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tema-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mapa-pasos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .paso-chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+</style>
 </head>
 <body>
-  <div class="top-bar">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <a href="index.html" class="btn-nav">⬅️ Volver al Aula</a>
-      <h1>🎮 Zona de Juegos · Repaso Activo</h1>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>🎨 Temario Visual y Zona Juegos · JCYL (v13)</h1>
+      <div class="subtitle">Mapas visuales de los 11 temas · Símbolos y esquemas · 15+ retos en cada juego</div>
     </div>
-    <button type="button" id="snd-toggle" class="btn-snd">🔊 Sonidos suaves: ON</button>
+    <a href="index.html" class="back-link">🏠 Volver al Aula</a>
+  </div>
+  <div class="hud">
+    <div class="hud-box">
+      <div class="hud-label">Puntos XP</div>
+      <div class="hud-val" id="xp-val">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Récord 60s</div>
+      <div class="hud-val" id="record-val">0 🏆</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Racha actual</div>
+      <div class="hud-val" id="streak-val">0 🔥</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Fallos rebeldes</div>
+      <div class="hud-val" id="rebel-val">0 🎯</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="temario-visual">🧠 Temario Visual (11)</button>
+    <button class="tab-btn" data-tab="mito">🔮 Mito o Realidad (16)</button>
+    <button class="tab-btn" data-tab="secuencia">🧩 Secuencias (15)</button>
+    <button class="tab-btn" data-tab="intruso">🕵️‍♂️ El Intruso (16)</button>
+    <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa (16)</button>
+    <button class="tab-btn" data-tab="caza">🚨 Caza Errores (15)</button>
+    <button class="tab-btn" data-tab="express">⚡ 60s Exprés</button>
+    <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15)</button>
+    <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
   </div>
 
-  <div class="wrap">
-    <!-- Juego 1: Nave lateral -->
-    <section class="card">
-      <h2>🚀 1. Patrulla de Servicio (Nave Lateral)</h2>
-      <p class="sub">Mueve tu nave arriba y abajo (toca o arrastra en el canvas o usa los botones). Recoge <b>✅ Buenas prácticas</b> y esquiva <b>⚠️ Trampas/Riesgos</b>.</p>
-      <canvas id="canvas-nave" class="game-c" width="760" height="230"></canvas>
-      <div class="pad-row">
-        <button type="button" id="nave-start" class="pad-btn sec">▶️ Iniciar / Reiniciar</button>
-        <button type="button" id="nave-up" class="pad-btn">⬆️ Subir</button>
-        <button type="button" id="nave-down" class="pad-btn">⬇️ Bajar</button>
-        <span id="nave-hud" class="stat-pill">Puntos: 0 · Vidas: 3</span>
+  <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
+  <section class="panel active" id="tab-temario-visual">
+    <div class="card">
+      <div class="card-title">🧠 Mapa Visual de los 11 Temas (Comunes + Específicos)</div>
+      <p class="muted">Cada tema resumido en formato visual con icono, ancla mental, secuencia clave y trampa típica para repasar de un vistazo.</p>
+      <div class="filter-bar">
+        <button class="btn btn-primary" id="filter-todos">Todos (11)</button>
+        <button class="btn btn-soft" id="filter-comunes">Comunes (4)</button>
+        <button class="btn btn-soft" id="filter-especificos">Específicos (7)</button>
       </div>
-    </section>
+      <div class="tema-grid" id="temario-visual-grid"></div>
+    </div>
 
-    <!-- Juego 2: Carrera de 3 carriles -->
-    <section class="card">
-      <h2>🏃 2. Carrera de Carriles (Cargas, Limpieza y PAS)</h2>
-      <p class="sub">Cambia de carril (Izquierda / Centro / Derecha o tocando el canvas) para recoger aciertos y evitar errores de examen.</p>
-      <canvas id="canvas-carril" class="game-c" width="760" height="230"></canvas>
-      <div class="pad-row">
-        <button type="button" id="carril-start" class="pad-btn sec">▶️ Iniciar / Reiniciar</button>
-        <button type="button" id="carril-izq" class="pad-btn">⬅️ Izquierda</button>
-        <button type="button" id="carril-der" class="pad-btn">➡️ Derecha</button>
-        <span id="carril-hud" class="stat-pill">Puntos: 0 · Choque: 0/3</span>
+    <div class="card">
+      <div class="card-title">🪧 Panel Visual Rápido: Iconos y Reglas de Oro en Servicio</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Bloque / Área</th>
+              <th>Ancla Visual</th>
+              <th>Qué fijar en la memoria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Común 1–2</strong></td>
+              <td>🏛️ CE 1978 · 📜 Estatuto CyL · ⚙️ Junta</td>
+              <td>Marco constitucional, autonomía de Castilla y León y organización administrativa.</td>
+            </tr>
+            <tr>
+              <td><strong>Común 3–4</strong></td>
+              <td>👥 TREBEP / Convenio · 🛡️ PRL / Igualdad</td>
+              <td>Derechos, deberes y organización del personal, prevención y trato igualitario.</td>
+            </tr>
+            <tr>
+              <td><strong>Específicos 1–3</strong></td>
+              <td>🧺 Lavado/Plancha · 🧹 Limpieza · 🍽️ Comedor</td>
+              <td>Clasificación y etiquetas textiles, higiene de superficies y servicio/puesta a punto.</td>
+            </tr>
+            <tr>
+              <td><strong>Específicos 4–7</strong></td>
+              <td>🚨 PAS/Cargas · 🏷️ Etiquetas/Residuos · 🥗 Alimentos</td>
+              <td>Seguridad laboral y emergencias, gestión de residuos y manipuladores de alimentos.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Juego 3: Test de 12 preguntas de los temas -->
-    <section class="card">
-      <h2>📝 3. Reto de 12 Preguntas de los Temas (JCYL)</h2>
-      <p class="sub">12 preguntas de repaso sobre CE/Estatuto, Administración CyL, TREBEP/Convenio, PRL/Igualdad, Lavandería, Limpieza, Comedores, Símbolos, Residuos e Higiene Alimentaria.</p>
-      <div class="q-box">
-        <div id="q-progress" style="font-size:0.8rem;font-weight:800;color:#0f766e;margin-bottom:6px;">Pregunta 1 de 12 · Aciertos: 0</div>
-        <div id="q-title" style="font-size:0.98rem;font-weight:800;color:#172033;"></div>
-        <div id="q-options"></div>
-        <div id="q-fb" class="feedback"></div>
-        <div class="pad-row" style="margin-top:12px;">
-          <button type="button" id="q-next" class="pad-btn">Siguiente pregunta ➡️</button>
-          <button type="button" id="q-reset" class="pad-btn sec">🔄 Reiniciar 12 preguntas</button>
+  <!-- 1. MITO O REALIDAD (16) -->
+  <section class="panel" id="tab-mito">
+    <div class="card">
+      <div class="card-title">🔮 Duelo "Mito o Realidad" <span class="pill pill-violet">+15 XP</span> <span class="pill pill-blue" id="mito-counter">1 / 16</span></div>
+      <p class="muted">¿Mito popular o regla real del temario y del día a día en centros de la JCYL?</p>
+      <div id="mito-box" style="margin-top:12px;">
+        <span class="pill pill-teal" id="mito-tag">Tema</span>
+        <h3 style="margin-top:8px; font-size:1.03rem;" id="mito-q"></h3>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="mito-btn-mito">🫧 Mito</button>
+          <button class="btn btn-teal" id="mito-btn-real">✅ Realidad</button>
+        </div>
+        <div class="feedback" id="mito-fb"></div>
+        <div class="btn-row">
+          <button class="btn btn-soft" id="mito-prev">⬅️ Anterior</button>
+          <button class="btn btn-soft" id="mito-next">Siguiente reto ➡️</button>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <script>
-  (function() {
-    // Sistema de sonidos suaves con Web Audio API
-    var soundOn = true;
-    var audioCtx = null;
-    var sndBtn = document.getElementById("snd-toggle");
+  <!-- 2. ORDENA LA SECUENCIA (15) -->
+  <section class="panel" id="tab-secuencia">
+    <div class="card">
+      <div class="card-title">🧩 Ordena la Secuencia <span class="pill pill-teal">+20 XP</span> <span class="pill pill-blue" id="seq-counter">1 / 15</span></div>
+      <p class="muted">Usa las flechas ⬆️ y ⬇️ para poner los 3 pasos en el orden correcto.</p>
+      <h3 style="margin-top:10px; font-size:1.02rem;" id="seq-title"></h3>
+      <div id="seq-list"></div>
+      <div class="feedback" id="seq-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="seq-check">Comprobar orden ✅</button>
+        <button class="btn btn-soft" id="seq-prev">⬅️ Anterior</button>
+        <button class="btn btn-soft" id="seq-next">Nueva secuencia 🔄</button>
+      </div>
+    </div>
+  </section>
 
-    function playTone(freq, dur, type, vol) {
-      if (!soundOn) return;
-      try {
-        if (!audioCtx) {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (!audioCtx) return;
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol || 0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.14));
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + (dur || 0.14));
-      } catch (e) {}
+  <!-- 3. EL INTRUSO (16) -->
+  <section class="panel" id="tab-intruso">
+    <div class="card">
+      <div class="card-title">🕵️‍♂️ El Intruso del Grupo <span class="pill pill-amber">+15 XP</span> <span class="pill pill-blue" id="intruso-counter">1 / 16</span></div>
+      <p class="muted">Tres opciones encajan y una es el "colado". ¡Cázalo!</p>
+      <h3 style="margin-top:10px; font-size:1.02rem;" id="intruso-q"></h3>
+      <div id="intruso-opts"></div>
+      <div class="feedback" id="intruso-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="intruso-prev">⬅️ Anterior</button>
+        <button class="btn btn-soft" id="intruso-next">Siguiente grupo ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRIVIAL TRAMPA (16) -->
+  <section class="panel" id="tab-trivial">
+    <div class="card">
+      <div class="card-title">🎭 Trivial Trampa <span class="pill pill-violet">+15 XP</span> <span class="pill pill-blue" id="trivial-counter">1 / 16</span></div>
+      <p class="muted">Ojo a las trampas de palabras absolutas, plazos, competencias y excepciones.</p>
+      <span class="pill pill-blue" id="trivial-cat">Categoría</span>
+      <h3 style="margin-top:8px; font-size:1.03rem;" id="trivial-q"></h3>
+      <div id="trivial-opts"></div>
+      <div class="feedback" id="trivial-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="trivial-prev">⬅️ Anterior</button>
+        <button class="btn btn-primary" id="trivial-next">Siguiente pregunta ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CAZA DE ERRORES (15) -->
+  <section class="panel" id="tab-caza">
+    <div class="card">
+      <div class="card-title">🚨 Caza de Errores en el Servicio <span class="pill pill-teal">+25 XP</span> <span class="pill pill-blue" id="caza-counter">1 / 15</span></div>
+      <p class="muted">Detecta qué punto de la escena contiene el fallo de prevención, higiene, almacén o atención.</p>
+      <div class="card" style="background:#f8fafc; margin-top:10px; margin-bottom:10px;" id="caza-escena"></div>
+      <div id="caza-opts"></div>
+      <div class="feedback" id="caza-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="caza-prev">⬅️ Anterior</button>
+        <button class="btn btn-teal" id="caza-next">Nuevo caso 🔍</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 60s EXPRÉS -->
+  <section class="panel" id="tab-express">
+    <div class="card">
+      <div class="card-title">
+        ⚡ Reto 60s Exprés (16 preguntas rotativas)
+        <span class="timer-badge" id="timer-display">60s</span>
+      </div>
+      <p class="muted">Responde rápido durante un minuto, suma XP y bate tu récord.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="start-timer-btn">▶️ Arrancar 60 segundos</button>
+        <button class="btn btn-soft" id="reset-timer-btn">Reiniciar</button>
+      </div>
+      <div style="margin-top:12px;">
+        <span class="pill pill-amber" id="express-score">Ronda: 0 aciertos</span>
+        <h3 style="margin-top:8px; font-size:1.02rem;" id="express-q">Pulsa "Arrancar 60 segundos" para empezar.</h3>
+        <div id="express-opts"></div>
+        <div class="feedback" id="express-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CHULETAS VISUALES (15 TARJETAS) -->
+  <section class="panel" id="tab-chuletas">
+    <div class="card">
+      <div class="card-title">🗺️ Chuleta "No Confundir" y Radar de Trampas</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Pareja / Concepto</th>
+              <th>Idea visual clara</th>
+              <th>Ojo con la trampa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Protección colectiva vs. EPI</strong></td>
+              <td>🛡️ Colectiva = escudo común; 🦺 EPI = protección individual.</td>
+              <td>No tratar el EPI como sustituto automático de medidas colectivas viables.</td>
+            </tr>
+            <tr>
+              <td><strong>Cargas y giros</strong></td>
+              <td>🦵 Piernas flexionadas + carga cerca + pies orientados.</td>
+              <td>Girar el tronco con peso o levantar tirando de cintura.</td>
+            </tr>
+            <tr>
+              <td><strong>Lavandería y ropa</strong></td>
+              <td>🧺 Separar por suciedad/tejido/color + respetar símbolos de etiqueta.</td>
+              <td>Mezclar ropa contaminada o ignorar temperatura/lejía indicada.</td>
+            </tr>
+            <tr>
+              <td><strong>Limpieza, residuos y alimentos</strong></td>
+              <td>🧼 Limpiar antes de desinfectar + segregar residuos + cadena de frío/higiene.</td>
+              <td>Cruzar útiles sucios con zonas limpias o romper higiene alimentaria.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🃏 Tarjetas Giratorias de Repaso (15 Tarjetas) <span class="pill pill-blue" id="flash-counter">1 / 15</span></div>
+      <div class="flashcard" id="flash-card">
+        <span class="pill pill-blue" style="align-self:flex-start;" id="flash-tag">REGLA</span>
+        <h3 style="margin-top:10px; font-size:1.05rem;" id="flash-text"></h3>
+        <p class="muted" style="margin-top:8px; font-size:0.82rem;" id="flash-hint"></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="flash-prev">⬅️ Anterior</button>
+        <button class="btn btn-primary" id="flash-next">Siguiente tarjeta ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FALLOS REBELDES -->
+  <section class="panel" id="tab-rebeldes">
+    <div class="card">
+      <div class="card-title">🎯 Caja de "Fallos Rebeldes" y Modo Revancha</div>
+      <p class="muted">Aquí se acumulan automáticamente las preguntas que falles en cualquier juego para darles revancha.</p>
+      <div class="btn-row">
+        <button class="btn btn-violet" id="rebel-practice-btn">🔥 Practicar un fallo rebelde ahora</button>
+      </div>
+      <div id="rebel-practice-box" style="margin-top:10px;"></div>
+      <div id="rebel-list" style="margin-top:12px;"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const STORAGE_KEY = "aula_visual_jcyl_v13_state";
+const state = {
+  xp: 0,
+  record60: 0,
+  streak: 0,
+  rebeldes: [],
+  temaFilter: "todos",
+  mIdx: 0,
+  sIdx: 0,
+  sCurrent: [],
+  iIdx: 0,
+  tIdx: 0,
+  cIdx: 0,
+  eIdx: 0,
+  eHits: 0,
+  timerSec: 60,
+  timerId: null,
+  fIdx: 0,
+  fFlipped: false
+};
+
+const temarioVisualData = [
+  {
+    tipo: "comun",
+    badge: "Común 1",
+    icono: "🏛️",
+    titulo: "CE 1978 y Estatuto de Autonomía de Castilla y León",
+    idea: "Principios constitucionales, derechos fundamentales y marco institucional básico de CyL.",
+    pasos: ["CE 1978 (base)", "Estatuto CyL (norma básica)", "Instituciones básicas"],
+    trampa: "Confundir órganos/competencias estatales con autonómicos o mezclar plazos/mayorías."
+  },
+  {
+    tipo: "comun",
+    badge: "Común 2",
+    icono: "⚙️",
+    titulo: "Administración de la Comunidad de Castilla y León",
+    idea: "Estructura orgánica y funcional de la Junta y la Administración autonómica.",
+    pasos: ["Presidencia / Junta", "Consejerías y órganos", "Servicio al ciudadano"],
+    trampa: "Mezclar funciones de dirección política con ejecución o gestión ordinaria."
+  },
+  {
+    tipo: "comun",
+    badge: "Común 3",
+    icono: "👥",
+    titulo: "TREBEP y Convenio Colectivo del Personal Laboral JCYL",
+    idea: "Derechos, deberes, permisos, jornada, régimen disciplinario y condiciones laborales.",
+    pasos: ["Estatuto básico / Convenio", "Derechos y deberes", "Organización y permisos"],
+    trampa: "Aplicar reglas sueltas sin distinguir condición o regulación específica del convenio."
+  },
+  {
+    tipo: "comun",
+    badge: "Común 4",
+    icono: "🤝",
+    titulo: "Seguridad y Salud, Igualdad, Discapacidad y Violencia de Género",
+    idea: "Enfoque preventivo, igualdad efectiva, accesibilidad y protección integral.",
+    pasos: ["Prevención y salud", "Igualdad y no discriminación", "Atención accesible"],
+    trampa: "Tratar igualdad o accesibilidad como mero trámite en vez de principio transversal."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 1",
+    icono: "🧺",
+    titulo: "Lavado y Planchado de Ropa",
+    idea: "Clasificación previa, temperaturas, detergentes y planchado según fibra y suciedad.",
+    pasos: ["Clasificar (suciedad/color/fibra)", "Lavado y aclarado", "Secado y planchado seguro"],
+    trampa: "Mezclar prendas con distinto riesgo higiénico o ignorar símbolos de cuidado."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 2",
+    icono: "🧹",
+    titulo: "Limpieza de Instalaciones, Útiles y Superficies",
+    idea: "Métodos de limpieza, desinfección, conservación de superficies y uso de útiles.",
+    pasos: ["Preparar útiles/EPI", "Limpiar y desinfectar", "Dejar seco y en orden"],
+    trampa: "Desinfectar superficies sucias sin limpieza previa o cruzar útiles sucios y limpios."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 3",
+    icono: "🍽️",
+    titulo: "Comedores: Entregas, Recogidas, Atención y Puesta a Punto",
+    idea: "Preparación de salas/menaje, reparto/recogida ordenada y trato correcto en comedor.",
+    pasos: ["Puesta a punto previa", "Servicio y atención", "Recogida e higienización"],
+    trampa: "Descuidar higiene, orden de pasos o trato en momentos de mayor afluencia."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 4",
+    icono: "🚨",
+    titulo: "Prevención de Riesgos Laborales, Primeros Auxilios y Emergencias",
+    idea: "Postura en cargas, prevención de caídas, conducta PAS y planes de emergencia/evacuación.",
+    pasos: ["Prevenir (postura/orden)", "PAS (Proteger-Avisar-Socorrer)", "Evacuar sin ascensor"],
+    trampa: "Usar ascensor en incendio o levantar cargas girando el tronco."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 5",
+    icono: "🏷️",
+    titulo: "Símbolos y Normas de Lavandería",
+    idea: "Lectura rápida de pictogramas textiles: lavado, lejía, secado, planchado y limpieza en seco.",
+    pasos: ["Leer etiqueta textil", "Comprobar símbolos clave", "Aplicar ciclo adecuado"],
+    trampa: "Confundir símbolos parecidos de lavado/secado o usar lejía cuando está prohibida."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 6",
+    icono: "♻️",
+    titulo: "Etiquetado de Productos, Limpieza Ecológica y Residuos",
+    idea: "Pictogramas de peligro, dosificación responsable, criterios ecológicos y segregación de residuos.",
+    pasos: ["Leer etiqueta y riesgos", "Dosificar / criterio ecológico", "Segregar residuos"],
+    trampa: "Mezclar químicos (lejía + amoníaco/ácidos) o verter/mezclar residuos indebidamente."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 7",
+    icono: "🥗",
+    titulo: "Higiene del Personal en Contacto con Alimentos",
+    idea: "Prácticas higiénicas personales, prevención de contaminación cruzada y control sanitario.",
+    pasos: ["Higiene personal y ropa", "Evitar contaminación cruzada", "Control de conservación"],
+    trampa: "Tocar alimentos sin higiene previa o mezclar superficies/útiles contaminados."
+  }
+];
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      xp: state.xp,
+      record60: state.record60,
+      streak: state.streak,
+      rebeldes: state.rebeldes
+    }));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed.xp === "number") state.xp = parsed.xp;
+    if (typeof parsed.record60 === "number") state.record60 = parsed.record60;
+    if (typeof parsed.streak === "number") state.streak = parsed.streak;
+    if (Array.isArray(parsed.rebeldes)) state.rebeldes = parsed.rebeldes;
+  } catch (e) {}
+}
+
+function renderTemarioVisual() {
+  const grid = document.getElementById("temario-visual-grid");
+  const filtered = temarioVisualData.filter(item => {
+    if (state.temaFilter === "comunes") return item.tipo === "comun";
+    if (state.temaFilter === "especificos") return item.tipo === "especifico";
+    return true;
+  });
+
+  grid.innerHTML = filtered.map(t => `
+    <div class="tema-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="pill ${t.tipo === "comun" ? "pill-blue" : "pill-teal"}">${t.badge}</span>
+        <span style="font-size:1.3rem;">${t.icono}</span>
+      </div>
+      <h3 style="font-size:0.98rem; font-weight:800;">${t.titulo}</h3>
+      <p class="muted" style="font-size:0.84rem;">${t.idea}</p>
+      <div class="mapa-pasos">
+        ${t.pasos.map(p => `<span class="paso-chip">${p}</span>`).join(" ➡️ ")}
+      </div>
+      <p style="font-size:0.8rem; color:#881337; background:#fff1f2; padding:7px 9px; border-radius:10px;">
+        <strong>Ojo a la trampa:</strong> ${t.trampa}
+      </p>
+    </div>
+  `).join("");
+}
+
+document.getElementById("filter-todos").onclick = () => {
+  state.temaFilter = "todos";
+  document.getElementById("filter-todos").className = "btn btn-primary";
+  document.getElementById("filter-comunes").className = "btn btn-soft";
+  document.getElementById("filter-especificos").className = "btn btn-soft";
+  renderTemarioVisual();
+};
+document.getElementById("filter-comunes").onclick = () => {
+  state.temaFilter = "comunes";
+  document.getElementById("filter-todos").className = "btn btn-soft";
+  document.getElementById("filter-comunes").className = "btn btn-primary";
+  document.getElementById("filter-especificos").className = "btn btn-soft";
+  renderTemarioVisual();
+};
+document.getElementById("filter-especificos").onclick = () => {
+  state.temaFilter = "especificos";
+  document.getElementById("filter-todos").className = "btn btn-soft";
+  document.getElementById("filter-comunes").className = "btn btn-soft";
+  document.getElementById("filter-especificos").className = "btn btn-primary";
+  renderTemarioVisual();
+};
+
+const mitosData = [
+  { tag: "Prevención", q: "Si llevo guantes o equipo de protección individual, ya no importa cómo sea la postura al levantar una carga pesada.", isMito: true, exp: "¡Mito! El EPI no sustituye a una buena postura ni a una manipulación segura." },
+  { tag: "Emergencias", q: "La conducta PAS significa Proteger, Avisar y Socorrer.", isMito: false, exp: "¡Realidad! Proteger el lugar, avisar (112) y socorrer es la secuencia básica PAS." },
+  { tag: "Orden y Seguridad", q: "Mantener despejados los accesos a extintores, salidas y zonas de paso reduce riesgos en emergencias y traslados.", isMito: false, exp: "¡Realidad! Un acceso libre y visible evita bloqueos y tropiezos." },
+  { tag: "Evacuación", q: "En caso de incendio es seguro usar el ascensor para bajar más rápido.", isMito: true, exp: "¡Mito! Ante un incendio nunca debe utilizarse el ascensor." },
+  { tag: "Limpieza", q: "Conviene limpiar primero la suciedad visible y desinfectar después, ya que la materia orgánica puede restar eficacia a desinfectantes.", isMito: false, exp: "¡Realidad! Limpiar antes de desinfectar mejora la eficacia de la desinfección." },
+  { tag: "Productos Químicos", q: "Mezclar lejía con productos amoniacales o ácidos en la limpieza diaria es un truco rápido y sin riesgo.", isMito: true, exp: "¡Mito peligroso! Mezclar lejía con amoníaco o ácidos genera gases tóxicos." },
+  { tag: "Lavandería", q: "Clasificar la ropa por grado de suciedad, color y tipo de fibra ayuda a evitar manchas fijadas y daños en tejidos.", isMito: false, exp: "¡Realidad! Una buena clasificación previa evita desteñidos y daños." },
+  { tag: "Residuos", q: "Todos los residuos de un centro público van siempre al mismo contenedor sin separación.", isMito: true, exp: "¡Mito! Debe respetarse la separación y gestión específica según el tipo de residuo." },
+  { tag: "Higiene Alimentaria", q: "Lavarse bien las manos con agua y jabón es una medida clave antes de manipular alimentos o tras ir al baño.", isMito: false, exp: "¡Realidad! La higiene de manos es fundamental para prevenir contaminaciones." },
+  { tag: "Trato y Servicio", q: "La discreción y confidencialidad sobre datos o situaciones de usuarios del centro forman parte del buen hacer profesional.", isMito: false, exp: "¡Realidad! Debe guardarse reserva sobre información personal o confidencial." },
+  { tag: "Cargas", q: "Girar el tronco cargando peso con los brazos estirados es la mejor forma de no mover los pies.", isMito: true, exp: "¡Mito! Girar el tronco con carga sobrecarga la zona lumbar; hay que mover los pies." },
+  { tag: "Almacén", q: "Colocar los bultos más pesados en estanterías altas facilita cogerlos sin agacharse.", isMito: true, exp: "¡Mito! Lo pesado debe ir en zonas bajas o intermedias estables, nunca arriba." },
+  { tag: "Señalización", q: "Señalizar un suelo mojado temporalmente ayuda a prevenir caídas por resbalón.", isMito: false, exp: "¡Realidad! Avisar y señalizar zonas resbaladizas previene caídas." },
+  { tag: "Test", q: "En preguntas de oposición, palabras como 'siempre', 'nunca' o 'únicamente' invitan a revisar excepciones.", isMito: false, exp: "¡Realidad! Las palabras absolutas suelen ser una pista de matiz o excepción." },
+  { tag: "Administración", q: "El Estatuto de Autonomía de Castilla y León es la norma institucional básica de la Comunidad.", isMito: false, exp: "¡Realidad! El Estatuto de Autonomía es la norma institucional básica autonómica." },
+  { tag: "Igualdad y Prevención", q: "La igualdad efectiva entre mujeres y hombres y la prevención de riesgos laborales son materias transversales en el sector público.", isMito: false, exp: "¡Realidad! Forman parte del marco normativo y de servicio público." }
+];
+
+const secuenciasData = [
+  { title: "1. Ante un derrame líquido en una zona de paso:", correct: ["Avisar / señalizar la zona para evitar resbalones", "Preparar los útiles adecuados según el tipo de vertido", "Limpiar y secar dejando la superficie segura"], shuffled: ["Limpiar y secar dejando la superficie segura", "Avisar / señalizar la zona para evitar resbalones", "Preparar los útiles adecuados según el tipo de vertido"], exp: "Primero avisar/señalizar, luego preparar útiles y finalmente limpiar y secar." },
+  { title: "2. Al levantar una caja pesada desde el suelo:", correct: ["Acercar la carga al cuerpo y colocar los pies con buen apoyo", "Flexionar rodillas manteniendo la espalda lo más recta posible", "Elevar con las piernas sin girar bruscamente el tronco"], shuffled: ["Elevar con las piernas sin girar bruscamente el tronco", "Acercar la carga al cuerpo y colocar los pies con buen apoyo", "Flexionar rodillas manteniendo la espalda lo más recta posible"], exp: "Preparar postura y acercar carga antes de impulsar con las piernas." },
+  { title: "3. Actuación general ante un accidente o incidencia (PAS):", correct: ["Proteger el lugar y a las personas", "Avisar a los servicios de emergencia (112) si procede", "Socorrer aplicando primeros auxilios básicos"], shuffled: ["Socorrer aplicando primeros auxilios básicos", "Proteger el lugar y a las personas", "Avisar a los servicios de emergencia (112) si procede"], exp: "Orden PAS: Proteger, Avisar y Socorrer." },
+  { title: "4. Limpieza y desinfección de una superficie:", correct: ["Retirar restos y limpiar con detergente/agua", "Aclarar según el producto y procedimiento", "Aplicar desinfectante respetando tiempos y dosis"], shuffled: ["Aplicar desinfectante respetando tiempos y dosis", "Retirar restos y limpiar con detergente/agua", "Aclarar según el producto y procedimiento"], exp: "Limpiar, aclarar y desinfectar siguiendo indicaciones del producto." },
+  { title: "5. Lavado correcto de manos:", correct: ["Mojar las manos y aplicar jabón", "Frotar palmas, dorso, dedos y uñas durante el tiempo adecuado", "Aclarar con agua abundante y secar bien"], shuffled: ["Aclarar con agua abundante y secar bien", "Mojar las manos y aplicar jabón", "Frotar palmas, dorso, dedos y uñas durante el tiempo adecuado"], exp: "Mojar y enjabonar, frotar a fondo y aclarar y secar." },
+  { title: "6. Preparación de una tarea de limpieza en un centro:", correct: ["Revisar la etiqueta y ficha/instrucciones del producto", "Ponerse el EPI indicado para la tarea", "Ventilar y señalizar si procede"], shuffled: ["Ventilar y señalizar si procede", "Revisar la etiqueta y ficha/instrucciones del producto", "Ponerse el EPI indicado para la tarea"], exp: "Leer etiqueta, equiparse con el EPI y ventilar/señalizar." },
+  { title: "7. Clasificación previa en lavandería:", correct: ["Separar ropa según grado de suciedad y riesgo higiénico", "Clasificar por color y tipo de tejido", "Revisar etiquetas de lavado y bolsillos"], shuffled: ["Revisar etiquetas de lavado y bolsillos", "Separar ropa según grado de suciedad y riesgo higiénico", "Clasificar por color y tipo de tejido"], exp: "Separar por suciedad/riesgo, agrupar por color/tejido y revisar etiquetas." },
+  { title: "8. Organización de un almacén:", correct: ["Comprobar que los accesos y salidas estén libres", "Colocar cargas pesadas en zonas bajas estables", "Etiquetar y mantener pasillos ordenados"], shuffled: ["Etiquetar y mantener pasillos ordenados", "Comprobar que los accesos y salidas estén libres", "Colocar cargas pesadas en zonas bajas estables"], exp: "Accesos libres, pesados abajo estables y orden/etiquetado." },
+  { title: "9. Traslado de material con carro:", correct: ["Comprobar el estado y ruedas del carro", "Cargar equilibrando el peso sin tapar la visibilidad", "Circular con precaución por zonas habilitadas"], shuffled: ["Circular con precaución por zonas habilitadas", "Comprobar el estado y ruedas del carro", "Cargar equilibrando el peso sin tapar la visibilidad"], exp: "Revisar el carro, cargar sin perder visión y circular con cuidado." },
+  { title: "10. Atención a una persona que pide información en el centro:", correct: ["Saludar y escuchar con amabilidad y respeto", "Dar la información correcta o derivar al responsable si procede", "Respetar la confidencialidad del caso"], shuffled: ["Respetar la confidencialidad del caso", "Saludar y escuchar con amabilidad y respeto", "Dar la información correcta o derivar al responsable si procede"], exp: "Acoger con respeto, informar/derivar bien y cuidar la confidencialidad." },
+  { title: "11. Gestión de residuos en el puesto:", correct: ["Identificar el tipo de residuo generado", "Depositarlo en el contenedor o circuito correspondiente", "Cerrar y trasladar según norma sin derrames"], shuffled: ["Cerrar y trasladar según norma sin derrames", "Identificar el tipo de residuo generado", "Depositarlo en el contenedor o circuito correspondiente"], exp: "Identificar residuo, depositarlo en su sitio y trasladarlo seguro." },
+  { title: "12. Uso de escalera de mano:", correct: ["Revisar que no esté dañada ni resbaladiza", "Colocarla con ángulo y apoyo firmes lejos de zonas de paso/puertas", "Subir y bajar de frente agarrándose con ambas manos"], shuffled: ["Subir y bajar de frente agarrándose con ambas manos", "Revisar que no esté dañada ni resbaladiza", "Colocarla con ángulo y apoyo firmes lejos de zonas de paso/puertas"], exp: "Revisar escalera, asentarla bien y subir/bajar de frente." },
+  { title: "13. Puesta a punto de zona de comedor/servicio:", correct: ["Verificar limpieza y orden de mesas y superficies", "Disponer menaje y útiles en condiciones higiénicas", "Revisar que no haya obstáculos en pasillos de servicio"], shuffled: ["Revisar que no haya obstáculos en pasillos de servicio", "Verificar limpieza y orden de mesas y superficies", "Disponer menaje y útiles en condiciones higiénicas"], exp: "Superficies limpias, menaje listo y pasillos libres." },
+  { title: "14. Ante un producto químico desconocido o sin etiqueta clara:", correct: ["No utilizarlo a ciegas", "Consultar instrucciones o responsable del centro", "Aplicar el procedimiento de seguridad previsto"], shuffled: ["Aplicar el procedimiento de seguridad previsto", "No utilizarlo a ciegas", "Consultar instrucciones o responsable del centro"], exp: "Nunca improvisar con un producto dudoso; consultar y actuar seguro." },
+  { title: "15. Al terminar la jornada:", correct: ["Recoger, limpiar y guardar útiles y EPI en su lugar", "Dejar zonas y accesos ordenados y seguros", "Comunicar incidencias pendientes si las hubiera"], shuffled: ["Comunicar incidencias pendientes si las hubiera", "Recoger, limpiar y guardar útiles y EPI en su lugar", "Dejar zonas y accesos ordenados y seguros"], exp: "Recoger/guardar, dejar orden y comunicar incidencias." }
+];
+
+const intrusosData = [
+  { q: "1. Intruso en buena manipulación de cargas:", opts: ["Acercar la carga al cuerpo", "Flexionar las rodillas", "Girar bruscamente la cintura con peso", "Mantener buen apoyo de pies"], ans: 2, exp: "Girar bruscamente la cintura con carga es el intruso." },
+  { q: "2. Intruso en un almacén seguro:", opts: ["Pasillos libres", "Cargas pesadas abajo", "Etiquetas visibles", "Caja bloqueando un extintor"], ans: 3, exp: "Bloquear un extintor es el intruso peligroso." },
+  { q: "3. Intruso en la conducta PAS:", opts: ["Proteger", "Avisar", "Socorrer", "Improvisar sin mirar el entorno"], ans: 3, exp: "Proteger, Avisar y Socorrer son las tres letras de PAS." },
+  { q: "4. Intruso en prevención de caídas al mismo nivel:", opts: ["Señalizar suelos mojados", "Recoger cables o bultos del paso", "Calzado adecuado", "Dejar charcos sin avisar"], ans: 3, exp: "Dejar charcos sin avisar favorece caídas." },
+  { q: "5. Intruso en higiene de manos:", opts: ["Usar agua y jabón", "Frotar bien las manos", "Secar con toalla o papel limpio", "Saltarse el lavado tras manipular residuos"], ans: 3, exp: "No lavarse tras manipular residuos es el intruso." },
+  { q: "6. Intruso en evacuación ante incendio:", opts: ["Mantener salidas libres", "Seguir vías señalizadas", "Usar el ascensor para evacuar", "Conocer puntos de reunión"], ans: 2, exp: "El ascensor nunca debe usarse en evacuación por incendio." },
+  { q: "7. Intruso en uso de productos de limpieza:", opts: ["Leer etiqueta", "Respetar dilución/indicaciones", "Mezclar lejía con amoníaco", "Guardar cerrados y etiquetados"], ans: 2, exp: "Mezclar lejía y amoníaco es peligroso y no procede." },
+  { q: "8. Intruso en buen trato en un centro público:", opts: ["Amabilidad y respeto", "Claridad al informar", "Discreción con datos personales", "Responder con malos modos o gritos"], ans: 3, exp: "El trato irrespetuoso es el intruso." },
+  { q: "9. Intruso en orden de lavandería:", opts: ["Separar por suciedad/color", "Revisar etiquetas de lavado", "Mezclar prendas sin revisar bolsillos", "Mantener zona limpia"], ans: 2, exp: "No revisar bolsillos ni clasificar es el intruso." },
+  { q: "10. Intruso en seguridad con escaleras de mano:", opts: ["Revisar estado previo", "Apoyo firme", "Subir de frente", "Subirse al último peldaño inestable"], ans: 3, exp: "Subirse al último peldaño o en mala postura es el intruso." },
+  { q: "11. Intruso en gestión de residuos:", opts: ["Separar según normativa/tipo", "Cerrar bolsas/envases", "Abandonar residuos en pasillos", "Usar contenedores habilitados"], ans: 2, exp: "Dejar residuos en zonas de paso es el intruso." },
+  { q: "12. Intruso en trabajo en equipo del centro:", opts: ["Coordinación", "Comunicación de incidencias", "Respeto de funciones", "Ocultar un fallo grave de seguridad"], ans: 3, exp: "Ocultar fallos de seguridad va contra la prevención." },
+  { q: "13. Intruso al empujar un carro de carga:", opts: ["Buena visibilidad frontal", "Empujar con postura estable", "Ruedas en buen estado", "Cargar tan alto que no ves el camino"], ans: 3, exp: "Perder la visibilidad al cargar es el intruso." },
+  { q: "14. Intruso en palabras trampa de test:", opts: ["'Siempre'", "'Nunca'", "'Únicamente'", "'Con carácter general y según normativa'"], ans: 3, exp: "Las tres primeras son absolutas; la cuarta refleja matiz normativo." },
+  { q: "15. Intruso en protección frente a riesgos:", opts: ["Evitar riesgos", "Evaluar riesgos inevitables", "Priorizar protección colectiva", "Ignorar el EPI cuando es obligatorio"], ans: 3, exp: "Ignorar un EPI obligatorio cuando corresponde es el intruso." },
+  { q: "16. Intruso en higiene alimentaria:", opts: ["Superficies limpias", "Control de temperaturas/caducidades", "Evitar contaminación cruzada", "Dejar alimentos perecederos expuestos horas"], ans: 3, exp: "Dejar alimentos expuestos sin control es el intruso." }
+];
+
+const trivialQuestions = [
+  { cat: "Prevención", q: "1. ¿Es cierto que el EPI debe usarse siempre como primera opción antes que la protección colectiva?", opts: ["Verdadero: el EPI va siempre primero.", "Trampa: la protección colectiva es prioritaria; el EPI se usa cuando no basta lo colectivo.", "Falso: los EPI nunca son obligatorios."], ans: 1, exp: "La protección colectiva tiene prioridad frente al EPI." },
+  { cat: "Cargas", q: "2. Al levantar una caja pesada del suelo, ¿qué protege mejor la espalda?", opts: ["Piernas rectas y doblar la cintura.", "Girar el torso subiendo el peso.", "Acercar la carga al cuerpo, flexionar rodillas y mantener postura estable."], ans: 2, exp: "Acercar la carga y flexionar rodillas reduce el esfuerzo lumbar." },
+  { cat: "Test", q: "3. Una opción que dice que un procedimiento 'nunca admite excepciones en ningún caso' suele ser...", opts: ["Una pista para dudar y comprobar excepciones o supuestos de urgencia.", "Verdadera en el 100% de los casos.", "Una regla sin relación con el temario."], ans: 0, exp: "Las palabras absolutas ('nunca', 'siempre') son un radar de trampas." },
+  { cat: "Emergencias", q: "4. En la conducta PAS, ¿qué significa la 'A'?", opts: ["Acelerar", "Avisar", "Archivar"], ans: 1, exp: "PAS = Proteger, Avisar, Socorrer." },
+  { cat: "Incendios", q: "5. Ante una evacuación por incendio, ¿qué es correcto?", opts: ["Usar el ascensor si está cerca.", "No usar ascensores y seguir rutas señalizadas.", "Volver a por objetos personales."], ans: 1, exp: "Nunca usar ascensores ni volver a zonas de riesgo." },
+  { cat: "Limpieza", q: "6. ¿Por qué conviene limpiar antes de desinfectar?", opts: ["Porque la suciedad puede reducir la eficacia del desinfectante.", "Porque así no hace falta enjuagar nunca.", "Es indiferente el orden."], ans: 0, exp: "La suciedad/materia orgánica puede restar eficacia a la desinfección." },
+  { cat: "Químicos", q: "7. ¿Qué pasa si mezclas lejía con productos amoniacales o ácidos?", opts: ["Limpia el doble sin riesgo.", "Se generan gases tóxicos peligrosos.", "Se neutraliza el olor sin peligro."], ans: 1, exp: "Nunca mezclar lejía con amoníaco ni ácidos." },
+  { cat: "Almacén", q: "8. ¿Dónde deben colocarse preferentemente los bultos más pesados?", opts: ["En baldas altas para ahorrar espacio.", "En zonas bajas o intermedias estables y accesibles.", "En los pasillos de circulación."], ans: 1, exp: "Lo pesado debe ir en zonas bajas o intermedias estables, nunca bloqueando pasos." },
+  { cat: "Resbalones", q: "9. Si ves un derrame de agua en una zona de paso, ¿qué toca?", opts: ["Esperar a que se seque solo.", "Avisar/señalizar y limpiar o gestionar según protocolo.", "Cubrirlo con una alfombra suelta."], ans: 1, exp: "Señalizar y limpiar/avisar evita caídas." },
+  { cat: "Lavandería", q: "10. Antes de lavar ropa, ¿qué es buena práctica?", opts: ["Mezclar todo sin mirar etiquetas.", "Separar por suciedad, color/tejido y revisar etiquetas/bolsillos.", "Usar siempre la temperatura máxima."], ans: 1, exp: "Clasificar y revisar etiquetas evita daños y manchas." },
+  { cat: "Atención", q: "11. Ante una consulta de un usuario que no te corresponde resolver directamente, ¿cómo actuar?", opts: ["Inventar una respuesta rápida.", "Atender con educación y orientar/derivar al canal o persona correspondiente.", "Ignorar la consulta."], ans: 1, exp: "Trato correcto y derivación adecuada." },
+  { cat: "Confidencialidad", q: "12. ¿Qué ocurre con la información personal o sensible conocida por el servicio?", opts: ["Se puede comentar en corrillos si no hay nombres.", "Debe tratarse con confidencialidad y respeto normativo.", "No tiene límite alguno."], ans: 1, exp: "La discreción y confidencialidad son esenciales." },
+  { cat: "Residuos", q: "13. ¿Cómo deben gestionarse los residuos en el centro?", opts: ["Separando según tipo/normativa y usando los medios previstos.", "Mezclándolos todos en cualquier bolsa.", "Dejándolos junto a las puertas."], ans: 1, exp: "Separar y usar el circuito correspondiente." },
+  { cat: "Escaleras", q: "14. Al usar una escalera de mano, ¿qué es clave?", opts: ["Apoyo firme, buen estado y subir/bajar de frente.", "Subir de espaldas.", "Colocarla delante de una puerta abatible sin aviso."], ans: 1, exp: "Revisión, apoyo firme y ascenso/descenso de frente." },
+  { cat: "Estatuto CyL", q: "15. ¿Qué norma es la norma institucional básica de Castilla y León?", opts: ["El Estatuto de Autonomía de Castilla y León.", "Un bando municipal.", "Una circular interna."], ans: 0, exp: "El Estatuto de Autonomía es la norma institucional básica de la Comunidad." },
+  { cat: "Seguridad", q: "16. Si detectas un riesgo o avería peligrosa en tu puesto, ¿qué debes hacer?", opts: ["Callarlo para no molestar.", "Comunicarlo y tomar medidas preventivas dentro de tus funciones.", "Seguir forzando el equipo averiado."], ans: 1, exp: "Comunicar incidencias y actuar con prudencia previene accidentes." }
+];
+
+const cazaCasos = [
+  { escena: "1) Cajas pesadas en baldas bajas. 2) Escalera apoyada delante de un extintor. 3) Pasillos libres.", opts: ["Error en 1.", "Error en 2: se bloquea o dificulta el acceso a un extintor.", "Sin error."], ans: 1, exp: "Nunca se debe obstaculizar un extintor." },
+  { escena: "1) Suelo mojado señalizado con cartel. 2) Carro de limpieza bien aparcado. 3) Cable eléctrico cruzando el pasillo.", opts: ["Error en 1.", "Error en 2.", "Error en 3: cable cruzando una zona de paso supone riesgo de tropiezo."], ans: 2, exp: "Un cable atravesando un paso genera riesgo de caída." },
+  { escena: "1) Productos químicos etiquetados. 2) Envase de lejía sin etiqueta en botella de agua. 3) Armario ventilado.", opts: ["Error en 1.", "Error en 2: usar envases sin etiquetar o de bebidas es un grave riesgo de confusión.", "Error en 3."], ans: 1, exp: "Nunca guardar productos químicos en envases de bebida ni sin etiquetar." },
+  { escena: "1) Ropa clasificada por color. 2) Lavadora sobrecargada a tope. 3) Símbolos de etiqueta revisados.", opts: ["Error en 1.", "Error en 2: sobrecargar puede afectar al lavado y a la maquinaria.", "Error en 3."], ans: 1, exp: "Respetar la capacidad evita malos lavados e incidencias." },
+  { escena: "1) Salida de emergencia señalizada. 2) Cajas apiladas frente a la puerta de salida. 3) Iluminación operativa.", opts: ["Error en 1.", "Error en 2: obstruir una salida de emergencia es un fallo grave.", "Error en 3."], ans: 1, exp: "Las salidas de emergencia deben estar siempre despejadas." },
+  { escena: "1) Lavado de manos antes de manipular alimentos. 2) Pulseras y anillos puestos manipulando comida. 3) Superficies limpias.", opts: ["Error en 1.", "Error en 2: llevar adornos en manos al manipular alimentos es fallo higiénico.", "Error en 3."], ans: 1, exp: "La higiene en manipulación de alimentos exige evitar adornos en manos." },
+  { escena: "1) Carga pegada al cuerpo. 2) Piernas flexionadas. 3) Giro brusco de cintura al dejar la caja.", opts: ["Error en 1.", "Error en 2.", "Error en 3: girar bruscamente el tronco con carga daña la espalda."], ans: 2, exp: "Evita giros bruscos del torso con carga." },
+  { escena: "1) Cartel de aviso en zona fregada. 2) Suelo aún empapado sin secar ni avisar en otro pasillo. 3) Cubo limpio.", opts: ["Error en 1.", "Error en 2: dejar zonas húmedas sin aviso/control genera riesgo de resbalón.", "Error en 3."], ans: 1, exp: "Vigila todas las zonas húmedas o recién fregadas." },
+  { escena: "1) Residuos separados en contenedores. 2) Bolsa de basura rota goteando por el pasillo. 3) Guantes puestos.", opts: ["Error en 1.", "Error en 2: trasladar bolsas rotas/goteando contamina y genera resbalones.", "Error en 3."], ans: 1, exp: "Las bolsas o envases de residuos deben estar íntegros." },
+  { escena: "1) Ventana abierta ventilando tras limpiar. 2) Mezcla de dos limpiadores distintos 'para que quede mejor'. 3) EPI puesto.", opts: ["Error en 1.", "Error en 2: mezclar productos químicos puede provocar reacciones peligrosas.", "Error en 3."], ans: 1, exp: "No mezcles productos químicos." },
+  { escena: "1) Carro con ruedas revisadas. 2) Pila de cajas tapando la vista al avanzar. 3) Paso ancho.", opts: ["Error en 1.", "Error en 2: cargar impidiendo la visibilidad aumenta el riesgo de choque/caída.", "Error en 3."], ans: 1, exp: "Mantén siempre la visibilidad al desplazar cargas." },
+  { escena: "1) Trato cordial al visitante. 2) Dejar documentos con datos visibles sobre el mostrador público. 3) Información clara.", opts: ["Error en 1.", "Error en 2: exponer datos personales/confidenciales a la vista vulnera la discreción.", "Error en 3."], ans: 1, exp: "Protege siempre la información confidencial." },
+  { escena: "1) Escalera revisada. 2) Escalera colocada sobre superficie deslizante. 3) Subida de frente.", opts: ["Error en 1.", "Error en 2: colocar una escalera en superficie resbaladiza o inestable es peligroso.", "Error en 3."], ans: 1, exp: "La base de la escalera debe estar firme y estable." },
+  { escena: "1) Etiquetas legibles en estantería. 2) Cajas muy altas y tambaleantes en el borde. 3) Pasillo libre.", opts: ["Error en 1.", "Error en 2: apilamientos inestables o salientes pueden caer.", "Error en 3."], ans: 1, exp: "Evita apilamientos inestables o que sobresalgan." },
+  { escena: "1) Registro de incidencia anotado. 2) Enchufe con cable pelado usado sin avisar. 3) Zona seca.", opts: ["Error en 1.", "Error en 2: un cable o toma en mal estado supone riesgo eléctrico.", "Error en 3."], ans: 1, exp: "Los fallos eléctricos deben notificarse y no usarse." }
+];
+
+const flashcards = [
+  { tag: "TARJETA 1 · PREVENCIÓN", q: "¿Colectiva o EPI primero?", a: "Prioriza siempre la protección colectiva antes que el EPI; el EPI protege a quien lo lleva cuando lo colectivo no basta." },
+  { tag: "TARJETA 2 · CARGAS", q: "¿Tres claves al levantar cargas?", a: "Acercar carga al cuerpo, flexionar rodillas y evitar giros bruscos del tronco." },
+  { tag: "TARJETA 3 · PAS", q: "¿Qué significa PAS?", a: "Proteger, Avisar y Socorrer." },
+  { tag: "TARJETA 4 · INCENDIOS", q: "¿Ascensor en evacuación por incendio?", a: "Nunca: en incendio no se utiliza el ascensor." },
+  { tag: "TARJETA 5 · LIMPIEZA", q: "¿Limpiar o desinfectar primero?", a: "Primero limpiar la suciedad y luego desinfectar según el producto." },
+  { tag: "TARJETA 6 · QUÍMICOS", q: "¿Lejía + amoníaco o ácidos?", a: "Jamás mezclar: genera gases tóxicos." },
+  { tag: "TARJETA 7 · ENVASES", q: "¿Productos en botellas de agua o sin etiqueta?", a: "Prohibido/evitar totalmente: riesgo grave de confusión e ingestión." },
+  { tag: "TARJETA 8 · CAÍDAS", q: "¿Ante un derrame o suelo mojado?", a: "Avisar/señalizar y limpiar/secar para evitar resbalones." },
+  { tag: "TARJETA 9 · ALMACÉN", q: "¿Dónde van las cargas pesadas?", a: "En zonas bajas o intermedias estables y sin bloquear extintores ni salidas." },
+  { tag: "TARJETA 10 · VISIBILIDAD", q: "¿Al llevar cajas o carros?", a: "Nunca tapar la vista frontal ni circular a ciegas." },
+  { tag: "TARJETA 11 · LAVANDERÍA", q: "¿Qué revisar antes de lavar?", a: "Suciedad, color, tipo de tejido, símbolos de etiqueta y bolsillos." },
+  { tag: "TARJETA 12 · HIGIENE", q: "¿Higiene de manos clave?", a: "Antes de manipular alimentos, tras ir al baño o tocar residuos/suciedad." },
+  { tag: "TARJETA 13 · CONFIDENCIALIDAD", q: "¿Con datos o incidencias de usuarios?", a: "Discreción y respeto estrictos a la confidencialidad." },
+  { tag: "TARJETA 14 · TEST", q: "¿Radar de palabras en examen tipo test?", a: "'Siempre', 'nunca', 'únicamente', 'exclusivamente' y negaciones ('no', 'excepto')." },
+  { tag: "TARJETA 15 · JCYL", q: "¿Norma institucional básica de Castilla y León?", a: "El Estatuto de Autonomía de Castilla y León." }
+];
+
+function updateHUD() {
+  document.getElementById("xp-val").textContent = state.xp;
+  document.getElementById("record-val").textContent = `${state.record60} 🏆`;
+  document.getElementById("streak-val").textContent = `${state.streak} 🔥`;
+  document.getElementById("rebel-val").textContent = `${state.rebeldes.length} 🎯`;
+  renderRebeldes();
+  saveState();
+}
+
+function addRebelde(item) {
+  if (!state.rebeldes.some(r => r.q === item.q)) {
+    state.rebeldes.push(item);
+  }
+}
+
+function removeRebelde(qText) {
+  state.rebeldes = state.rebeldes.filter(r => r.q !== qText);
+}
+
+function renderMito() {
+  const idx = ((state.mIdx % mitosData.length) + mitosData.length) % mitosData.length;
+  const item = mitosData[idx];
+  document.getElementById("mito-counter").textContent = `${idx + 1} / ${mitosData.length}`;
+  document.getElementById("mito-tag").textContent = item.tag;
+  document.getElementById("mito-q").textContent = item.q;
+  const fb = document.getElementById("mito-fb");
+  fb.className = "feedback";
+  fb.textContent = "";
+
+  const handle = (userSaysMito) => {
+    const ok = userSaysMito === item.isMito;
+    if (ok) {
+      state.xp += 15;
+      state.streak += 1;
+      removeRebelde(item.q);
+      fb.className = "feedback show ok";
+      fb.textContent = `✅ ${item.exp} (+15 XP)`;
+    } else {
+      state.streak = 0;
+      addRebelde({ cat: item.tag, q: item.q, exp: item.exp });
+      fb.className = "feedback show ko";
+      fb.textContent = `❌ ${item.exp} (Añadida a Fallos Rebeldes)`;
     }
+    updateHUD();
+  };
 
-    function sndGood() { playTone(587.33, 0.12, "triangle", 0.07); setTimeout(function(){ playTone(783.99, 0.16, "triangle", 0.07); }, 90); }
-    function sndBad() { playTone(246.94, 0.16, "sawtooth", 0.05); setTimeout(function(){ playTone(196.00, 0.20, "sawtooth", 0.05); }, 110); }
-    function sndMove() { playTone(440, 0.06, "sine", 0.04); }
+  document.getElementById("mito-btn-mito").onclick = () => handle(true);
+  document.getElementById("mito-btn-real").onclick = () => handle(false);
+}
 
-    sndBtn.addEventListener("click", function() {
-      soundOn = !soundOn;
-      sndBtn.textContent = soundOn ? "🔊 Sonidos suaves: ON" : "🔇 Sonidos suaves: OFF";
-      if (soundOn) sndMove();
-    });
+function renderSecuencia() {
+  const idx = ((state.sIdx % secuenciasData.length) + secuenciasData.length) % secuenciasData.length;
+  const item = secuenciasData[idx];
+  state.sCurrent = [...item.shuffled];
+  document.getElementById("seq-counter").textContent = `${idx + 1} / ${secuenciasData.length}`;
+  document.getElementById("seq-title").textContent = item.title;
+  document.getElementById("seq-fb").className = "feedback";
+  drawSeqList();
+}
 
-    // --- JUEGO 1: NAVE LATERAL ---
-    var cNave = document.getElementById("canvas-nave");
-    var ctxN = cNave.getContext("2d");
-    var hudN = document.getElementById("nave-hud");
-    var naveState = { running: false, y: 115, pts: 0, lives: 3, items: [], frame: 0 };
+function drawSeqList() {
+  const list = document.getElementById("seq-list");
+  list.innerHTML = "";
+  state.sCurrent.forEach((step, idx) => {
+    const row = document.createElement("div");
+    row.className = "seq-item";
+    const span = document.createElement("span");
+    span.textContent = `${idx + 1}. ${step}`;
+    const moves = document.createElement("div");
+    moves.className = "seq-move";
 
-    function resetNave() {
-      naveState.running = true;
-      naveState.y = 115;
-      naveState.pts = 0;
-      naveState.lives = 3;
-      naveState.items = [];
-      naveState.frame = 0;
-      hudN.textContent = "Puntos: 0 · Vidas: 3";
-      sndGood();
-    }
-
-    function moveNave(dy) {
-      naveState.y = Math.max(24, Math.min(cNave.height - 24, naveState.y + dy));
-      sndMove();
-    }
-
-    document.getElementById("nave-start").addEventListener("click", resetNave);
-    document.getElementById("nave-up").addEventListener("click", function(){ moveNave(-28); });
-    document.getElementById("nave-down").addEventListener("click", function(){ moveNave(28); });
-
-    cNave.addEventListener("pointerdown", function(e) {
-      var rect = cNave.getBoundingClientRect();
-      var relY = ((e.clientY - rect.top) / rect.height) * cNave.height;
-      naveState.y = Math.max(24, Math.min(cNave.height - 24, relY));
-      if (!naveState.running) resetNave();
-      else sndMove();
-    });
-
-    function stepNave() {
-      ctxN.clearRect(0, 0, cNave.width, cNave.height);
-      ctxN.fillStyle = "#0f172a";
-      ctxN.fillRect(0, 0, cNave.width, cNave.height);
-
-      // Estrella/rejilla suave
-      ctxN.fillStyle = "rgba(148,163,184,0.25)";
-      for (var s = 0; s < 14; s++) {
-        var sx = ((s * 67 + naveState.frame * 2) % cNave.width);
-        var sy = ((s * 37) % cNave.height);
-        ctxN.fillRect(sx, sy, 2, 2);
+    const up = document.createElement("button");
+    up.className = "mini-btn";
+    up.textContent = "⬆️";
+    up.onclick = () => {
+      if (idx > 0) {
+        [state.sCurrent[idx - 1], state.sCurrent[idx]] = [state.sCurrent[idx], state.sCurrent[idx - 1]];
+        drawSeqList();
       }
+    };
 
-      // Nave
-      ctxN.fillStyle = "#38bdf8";
-      ctxN.beginPath();
-      ctxN.moveTo(78, naveState.y);
-      ctxN.lineTo(42, naveState.y - 16);
-      ctxN.lineTo(50, naveState.y);
-      ctxN.lineTo(42, naveState.y + 16);
-      ctxN.closePath();
-      ctxN.fill();
+    const down = document.createElement("button");
+    down.className = "mini-btn";
+    down.textContent = "⬇️";
+    down.onclick = () => {
+      if (idx < state.sCurrent.length - 1) {
+        [state.sCurrent[idx + 1], state.sCurrent[idx]] = [state.sCurrent[idx], state.sCurrent[idx + 1]];
+        drawSeqList();
+      }
+    };
 
-      if (naveState.running) {
-        naveState.frame++;
-        if (naveState.frame % 46 === 0) {
-          var isGood = Math.random() > 0.42;
-          naveState.items.push({
-            x: cNave.width + 20,
-            y: 28 + Math.random() * (cNave.height - 56),
-            vx: 4.2 + Math.min(3.5, naveState.pts * 0.08),
-            good: isGood,
-            lbl: isGood ? "PAS/LIMPIO" : "MEZCLA/RIESGO"
-          });
-        }
+    moves.appendChild(up);
+    moves.appendChild(down);
+    row.appendChild(span);
+    row.appendChild(moves);
+    list.appendChild(row);
+  });
+}
 
-        for (var i = naveState.items.length - 1; i >= 0; i--) {
-          var it = naveState.items[i];
-          it.x -= it.vx;
+document.getElementById("seq-check").onclick = () => {
+  const idx = ((state.sIdx % secuenciasData.length) + secuenciasData.length) % secuenciasData.length;
+  const item = secuenciasData[idx];
+  const fb = document.getElementById("seq-fb");
+  const ok = item.correct.every((val, i) => val === state.sCurrent[i]);
+  if (ok) {
+    state.xp += 20;
+    state.streak += 1;
+    fb.className = "feedback show ok";
+    fb.textContent = `🧩 ¡Orden correcto! ${item.exp} (+20 XP)`;
+  } else {
+    state.streak = 0;
+    fb.className = "feedback show ko";
+    fb.textContent = `❌ Aún no está en el orden exacto. Clave: ${item.exp}`;
+  }
+  updateHUD();
+};
 
-          ctxN.fillStyle = it.good ? "#10b981" : "#f43f5e";
-          ctxN.beginPath();
-          ctxN.arc(it.x, it.y, 14, 0, Math.PI * 2);
-          ctxN.fill();
+function renderIntruso() {
+  const idx = ((state.iIdx % intrusosData.length) + intrusosData.length) % intrusosData.length;
+  const item = intrusosData[idx];
+  document.getElementById("intruso-counter").textContent = `${idx + 1} / ${intrusosData.length}`;
+  document.getElementById("intruso-q").textContent = item.q;
+  const opts = document.getElementById("intruso-opts");
+  const fb = document.getElementById("intruso-fb");
+  opts.innerHTML = "";
+  fb.className = "feedback";
 
-          ctxN.fillStyle = "#ffffff";
-          ctxN.font = "bold 9px sans-serif";
-          ctxN.textAlign = "center";
-          ctxN.fillText(it.good ? "✓" : "!", it.x, it.y + 3);
-
-          var dx = Math.abs(it.x - 62);
-          var dy = Math.abs(it.y - naveState.y);
-          if (dx < 24 && dy < 22) {
-            if (it.good) {
-              naveState.pts += 10;
-              sndGood();
-            } else {
-              naveState.lives -= 1;
-              sndBad();
-              if (naveState.lives <= 0) {
-                naveState.running = false;
-              }
-            }
-            hudN.textContent = "Puntos: " + naveState.pts + " · Vidas: " + Math.max(0, naveState.lives);
-            naveState.items.splice(i, 1);
-            continue;
-          }
-
-          if (it.x < -25) naveState.items.splice(i, 1);
-        }
+  item.opts.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      opts.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      if (i === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 15;
+        state.streak += 1;
+        removeRebelde(item.q);
+        fb.className = "feedback show ok";
+        fb.textContent = `🕵️‍♂️ ${item.exp} (+15 XP)`;
       } else {
-        ctxN.fillStyle = "#f8fafc";
-        ctxN.font = "bold 16px sans-serif";
-        ctxN.textAlign = "center";
-        ctxN.fillText(naveState.lives <= 0 ? "Fin de partida — Pulsa Iniciar para reintentar" : "Pulsa Iniciar o toca el panel para jugar", cNave.width / 2, cNave.height / 2);
+        btn.classList.add("wrong");
+        state.streak = 0;
+        addRebelde({ cat: "El Intruso", q: item.q, exp: item.exp });
+        fb.className = "feedback show ko";
+        fb.textContent = `❌ ${item.exp} (Añadida a Fallos Rebeldes)`;
       }
+      updateHUD();
+    };
+    opts.appendChild(btn);
+  });
+}
 
-      requestAnimationFrame(stepNave);
-    }
-    stepNave();
+function renderTrivial() {
+  const idx = ((state.tIdx % trivialQuestions.length) + trivialQuestions.length) % trivialQuestions.length;
+  const item = trivialQuestions[idx];
+  document.getElementById("trivial-counter").textContent = `${idx + 1} / ${trivialQuestions.length}`;
+  document.getElementById("trivial-cat").textContent = item.cat;
+  document.getElementById("trivial-q").textContent = item.q;
+  const optsEl = document.getElementById("trivial-opts");
+  const fbEl = document.getElementById("trivial-fb");
+  optsEl.innerHTML = "";
+  fbEl.className = "feedback";
 
-    // --- JUEGO 2: CARRERA DE 3 CARRILES ---
-    var cCar = document.getElementById("canvas-carril");
-    var ctxC = cCar.getContext("2d");
-    var hudC = document.getElementById("carril-hud");
-    var lanesY = [52, 115, 178];
-    var carState = { running: false, lane: 1, pts: 0, hits: 0, obs: [], frame: 0 };
-
-    function resetCar() {
-      carState.running = true;
-      carState.lane = 1;
-      carState.pts = 0;
-      carState.hits = 0;
-      carState.obs = [];
-      carState.frame = 0;
-      hudC.textContent = "Puntos: 0 · Choque: 0/3";
-      sndGood();
-    }
-
-    function shiftLane(delta) {
-      carState.lane = Math.max(0, Math.min(2, carState.lane + delta));
-      sndMove();
-    }
-
-    document.getElementById("carril-start").addEventListener("click", resetCar);
-    document.getElementById("carril-izq").addEventListener("click", function(){ shiftLane(-1); });
-    document.getElementById("carril-der").addEventListener("click", function(){ shiftLane(1); });
-
-    cCar.addEventListener("pointerdown", function(e) {
-      if (!carState.running) { resetCar(); return; }
-      var rect = cCar.getBoundingClientRect();
-      var relY = ((e.clientY - rect.top) / rect.height) * cCar.height;
-      if (relY < 85) carState.lane = 0;
-      else if (relY < 150) carState.lane = 1;
-      else carState.lane = 2;
-      sndMove();
-    });
-
-    function stepCar() {
-      ctxC.clearRect(0, 0, cCar.width, cCar.height);
-      ctxC.fillStyle = "#1e293b";
-      ctxC.fillRect(0, 0, cCar.width, cCar.height);
-
-      // Líneas de carriles
-      ctxC.strokeStyle = "rgba(226,232,240,0.25)";
-      ctxC.setLineDash([10, 10]);
-      [84, 146].forEach(function(ly) {
-        ctxC.beginPath();
-        ctxC.moveTo(0, ly);
-        ctxC.lineTo(cCar.width, ly);
-        ctxC.stroke();
-      });
-      ctxC.setLineDash([]);
-
-      // Jugador
-      var py = lanesY[carState.lane];
-      ctxC.fillStyle = "#14b8a6";
-      ctxC.beginPath();
-      ctxC.arc(70, py, 16, 0, Math.PI * 2);
-      ctxC.fill();
-      ctxC.fillStyle = "#ffffff";
-      ctxC.font = "bold 11px sans-serif";
-      ctxC.textAlign = "center";
-      ctxC.fillText("TÚ", 70, py + 4);
-
-      if (carState.running) {
-        carState.frame++;
-        if (carState.frame % 50 === 0) {
-          var lIdx = Math.floor(Math.random() * 3);
-          var good = Math.random() > 0.45;
-          carState.obs.push({
-            x: cCar.width + 20,
-            lane: lIdx,
-            vx: 4.4 + Math.min(3.5, carState.pts * 0.08),
-            good: good
-          });
-        }
-
-        for (var i = carState.obs.length - 1; i >= 0; i--) {
-          var o = carState.obs[i];
-          o.x -= o.vx;
-          var oy = lanesY[o.lane];
-
-          ctxC.fillStyle = o.good ? "#22c55e" : "#ef4444";
-          ctxC.fillRect(o.x - 14, oy - 14, 28, 28);
-          ctxC.fillStyle = "#ffffff";
-          ctxC.font = "bold 11px sans-serif";
-          ctxC.textAlign = "center";
-          ctxC.fillText(o.good ? "+10" : "X", o.x, oy + 4);
-
-          if (Math.abs(o.x - 70) < 26 && o.lane === carState.lane) {
-            if (o.good) {
-              carState.pts += 10;
-              sndGood();
-            } else {
-              carState.hits += 1;
-              sndBad();
-              if (carState.hits >= 3) carState.running = false;
-            }
-            hudC.textContent = "Puntos: " + carState.pts + " · Choque: " + carState.hits + "/3";
-            carState.obs.splice(i, 1);
-            continue;
-          }
-          if (o.x < -25) carState.obs.splice(i, 1);
-        }
+  item.opts.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      const all = optsEl.querySelectorAll(".opt-btn");
+      all.forEach(b => b.disabled = true);
+      if (i === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 15;
+        state.streak += 1;
+        removeRebelde(item.q);
+        fbEl.className = "feedback show ok";
+        fbEl.textContent = `✅ ${item.exp} (+15 XP)`;
       } else {
-        ctxC.fillStyle = "#f8fafc";
-        ctxC.font = "bold 15px sans-serif";
-        ctxC.textAlign = "center";
-        ctxC.fillText(carState.hits >= 3 ? "3 choques — Pulsa Iniciar para repetir" : "Pulsa Iniciar para correr por carriles", cCar.width / 2, cCar.height / 2);
+        btn.classList.add("wrong");
+        all[item.ans].classList.add("correct");
+        state.streak = 0;
+        addRebelde(item);
+        fbEl.className = "feedback show ko";
+        fbEl.textContent = `❌ ${item.exp} (Guardada en Fallos Rebeldes)`;
       }
+      updateHUD();
+    };
+    optsEl.appendChild(btn);
+  });
+}
 
-      requestAnimationFrame(stepCar);
+function renderCaza() {
+  const idx = ((state.cIdx % cazaCasos.length) + cazaCasos.length) % cazaCasos.length;
+  const item = cazaCasos[idx];
+  document.getElementById("caza-counter").textContent = `${idx + 1} / ${cazaCasos.length}`;
+  document.getElementById("caza-escena").innerHTML = `<strong>Escena:</strong><br>${item.escena}`;
+  const optsEl = document.getElementById("caza-opts");
+  const fbEl = document.getElementById("caza-fb");
+  optsEl.innerHTML = "";
+  fbEl.className = "feedback";
+
+  item.opts.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      optsEl.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      if (i === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 25;
+        state.streak += 1;
+        fbEl.className = "feedback show ok";
+        fbEl.textContent = `🚨 ${item.exp} (+25 XP)`;
+      } else {
+        btn.classList.add("wrong");
+        state.streak = 0;
+        fbEl.className = "feedback show ko";
+        fbEl.textContent = `❌ ${item.exp}`;
+      }
+      updateHUD();
+    };
+    optsEl.appendChild(btn);
+  });
+}
+
+function renderExpress() {
+  const idx = ((state.eIdx % trivialQuestions.length) + trivialQuestions.length) % trivialQuestions.length;
+  const item = trivialQuestions[idx];
+  document.getElementById("express-score").textContent = `Ronda: ${state.eHits} aciertos`;
+  document.getElementById("express-q").textContent = item.q;
+  const optsEl = document.getElementById("express-opts");
+  const fbEl = document.getElementById("express-fb");
+  optsEl.innerHTML = "";
+  fbEl.className = "feedback";
+
+  item.opts.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      if (i === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 10;
+        state.eHits += 1;
+        if (state.eHits > state.record60) state.record60 = state.eHits;
+        removeRebelde(item.q);
+        fbEl.className = "feedback show ok";
+        fbEl.textContent = `⚡ ¡Bien! (+10 XP)`;
+      } else {
+        btn.classList.add("wrong");
+        addRebelde(item);
+        fbEl.className = "feedback show ko";
+        fbEl.textContent = `⚡ A Fallos Rebeldes.`;
+      }
+      updateHUD();
+      setTimeout(() => {
+        state.eIdx += 1;
+        renderExpress();
+      }, 450);
+    };
+    optsEl.appendChild(btn);
+  });
+}
+
+function renderFlashcard() {
+  const idx = ((state.fIdx % flashcards.length) + flashcards.length) % flashcards.length;
+  const card = flashcards[idx];
+  document.getElementById("flash-counter").textContent = `${idx + 1} / ${flashcards.length}`;
+  document.getElementById("flash-tag").textContent = card.tag;
+  document.getElementById("flash-text").textContent = state.fFlipped ? card.a : card.q;
+  document.getElementById("flash-hint").textContent = state.fFlipped ? "Respuesta visible · Toca para girar 🔄" : "Toca para ver la regla 🔄";
+}
+
+function renderRebeldes() {
+  const box = document.getElementById("rebel-list");
+  if (!state.rebeldes.length) {
+    box.innerHTML = `<p class="muted">🎉 ¡Cero fallos rebeldes pendientes! Si fallas alguno, aparecerá aquí para darle revancha.</p>`;
+    return;
+  }
+  box.innerHTML = state.rebeldes.map((r, i) => `
+    <div class="card" style="background:#fffafb; border-color:#fecdd3; margin-bottom:10px;">
+      <span class="pill pill-rose">Rebelde #${i + 1} · ${r.cat}</span>
+      <p style="font-weight:700; margin-top:6px;">${r.q}</p>
+      <p class="muted" style="margin-top:6px;"><strong>Clave:</strong> ${r.exp}</p>
+    </div>
+  `).join("");
+}
+
+document.getElementById("rebel-practice-btn").onclick = () => {
+  const pBox = document.getElementById("rebel-practice-box");
+  if (!state.rebeldes.length) {
+    pBox.innerHTML = `<p class="muted">No tienes fallos rebeldes ahora mismo. ¡Sigue así!</p>`;
+    return;
+  }
+  const r = state.rebeldes[0];
+  pBox.innerHTML = `
+    <div class="card" style="background:#f5f3ff; border-color:#ddd6fe;">
+      <strong>Revancha rápida:</strong>
+      <p style="margin-top:6px;">${r.q}</p>
+      <p class="muted" style="margin-top:6px;"><strong>Solución:</strong> ${r.exp}</p>
+      <button class="btn btn-teal" style="margin-top:10px;" id="rebel-clear-one">✅ Ya la domino (+15 XP)</button>
+    </div>
+  `;
+  document.getElementById("rebel-clear-one").onclick = () => {
+    removeRebelde(r.q);
+    state.xp += 15;
+    pBox.innerHTML = "";
+    updateHUD();
+  };
+};
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+document.getElementById("mito-next").onclick = () => { state.mIdx += 1; renderMito(); };
+document.getElementById("mito-prev").onclick = () => { state.mIdx -= 1; renderMito(); };
+document.getElementById("seq-next").onclick = () => { state.sIdx += 1; renderSecuencia(); };
+document.getElementById("seq-prev").onclick = () => { state.sIdx -= 1; renderSecuencia(); };
+document.getElementById("intruso-next").onclick = () => { state.iIdx += 1; renderIntruso(); };
+document.getElementById("intruso-prev").onclick = () => { state.iIdx -= 1; renderIntruso(); };
+document.getElementById("trivial-next").onclick = () => { state.tIdx += 1; renderTrivial(); };
+document.getElementById("trivial-prev").onclick = () => { state.tIdx -= 1; renderTrivial(); };
+document.getElementById("caza-next").onclick = () => { state.cIdx += 1; renderCaza(); };
+document.getElementById("caza-prev").onclick = () => { state.cIdx -= 1; renderCaza(); };
+
+document.getElementById("start-timer-btn").onclick = () => {
+  clearInterval(state.timerId);
+  state.timerSec = 60;
+  state.eHits = 0;
+  document.getElementById("timer-display").textContent = "60s";
+  renderExpress();
+  state.timerId = setInterval(() => {
+    state.timerSec -= 1;
+    document.getElementById("timer-display").textContent = `${state.timerSec}s`;
+    if (state.timerSec <= 0) {
+      clearInterval(state.timerId);
+      document.getElementById("timer-display").textContent = "¡Tiempo!";
+      document.getElementById("express-q").textContent = `¡Ronda terminada! Aciertos: ${state.eHits} · Récord: ${state.record60}.`;
+      document.getElementById("express-opts").innerHTML = "";
     }
-    stepCar();
+  }, 1000);
+};
 
-    // --- JUEGO 3: 12 PREGUNTAS DE LOS TEMAS ---
-    var banco12 = [
-      { q: "1. ¿En qué fecha entró en vigor la Constitución Española de 1978?", opts: ["29 de diciembre de 1978", "6 de diciembre de 1978", "25 de noviembre de 2007"], ok: 0, exp: "Entró en vigor el 29 de diciembre de 1978, el mismo día de su publicación." },
-      { q: "2. ¿Qué norma recoge el Estatuto de Autonomía de Castilla y León?", opts: ["Ley Orgánica 14/2007", "Ley 7/2007 del TREBEP", "Ley 31/1995 de PRL"], ok: 0, exp: "El Estatuto de Autonomía de Castilla y León es la Ley Orgánica 14/2007." },
-      { q: "3. ¿Cuál es el orden correcto de la conducta PAS ante una emergencia?", opts: ["Proteger, Avisar y Socorrer", "Avisar, Socorrer y Proteger", "Socorrer, Proteger y Avisar"], ok: 0, exp: "PAS significa Proteger el lugar, Avisar (112) y Socorrer." },
-      { q: "4. En limpieza de superficies, ¿qué debe hacerse primero?", opts: ["Limpiar y después desinfectar", "Desinfectar y después limpiar", "Aplicar desinfectante sin retirar suciedad"], ok: 0, exp: "Primero se limpia para retirar suciedad/materia orgánica y luego se desinfecta." },
-      { q: "5. ¿Qué mezcla química NO debe realizarse nunca?", opts: ["Lejía con amoníaco ni con ácidos", "Agua con jabón neutro", "Agua tibia con detergente suave"], ok: 0, exp: "Mezclar lejía con amoníaco o ácidos libera gases tóxicos." },
-      { q: "6. Al manipular cargas manualmente, ¿qué postura protege mejor la espalda?", opts: ["Carga cerca del cuerpo y piernas flexionadas", "Espalda curvada y giro de cintura", "Sostener la carga con los brazos estirados"], ok: 0, exp: "Mantén la carga cerca del cuerpo, flexiona las piernas y evita giros bruscos." },
-      { q: "7. Durante una evacuación por incendio, ¿qué está totalmente desaconsejado?", opts: ["Utilizar el ascensor", "Bajar por las escaleras indicadas", "Mantener libres las vías de evacuación"], ok: 0, exp: "Nunca debe usarse el ascensor en una evacuación por incendio." },
-      { q: "8. En lavado y ropa, ¿qué conviene revisar antes de introducir prendas?", opts: ["Etiquetas, color, tejido y suciedad", "Solo el color de la prenda", "Nada, se lavan todas igual"], ok: 0, exp: "Clasificar por tejido, color, etiqueta y grado/tipo de suciedad evita daños." },
-      { q: "9. En higiene alimentaria, ¿qué ayuda a evitar la contaminación cruzada?", opts: ["Separar crudos y cocinados y desinfectar útiles", "Usar el mismo trapo en todas las zonas", "Dejar alimentos a temperatura ambiente"], ok: 0, exp: "Separar alimentos crudos y cocinados y limpiar/desinfectar utensilios previene la contaminación cruzada." },
-      { q: "10. En limpieza ecológica y gestión de residuos, ¿qué es clave?", opts: ["Dosificar según indicación y separar residuos", "Echar más producto del indicado siempre", "Mezclar todos los residuos sin separar"], ok: 0, exp: "Respetar dosificaciones y separar residuos según su naturaleza protege el entorno y cumple la normativa." },
-      { q: "11. ¿Qué norma básica regula la Prevención de Riesgos Laborales en España?", opts: ["Ley 31/1995, de Prevención de Riesgos Laborales", "Ley Orgánica 3/2007", "Real Decreto Legislativo 5/2015"], ok: 0, exp: "La Ley 31/1995 es la norma marco de Prevención de Riesgos Laborales." },
-      { q: "12. ¿Qué norma aprueba el texto refundido del Estatuto Básico del Empleado Público?", opts: ["Real Decreto Legislativo 5/2015 (TREBEP)", "Ley Orgánica 14/2007", "Ley 31/1995"], ok: 0, exp: "El TREBEP está aprobado por el Real Decreto Legislativo 5/2015." }
-    ];
+document.getElementById("reset-timer-btn").onclick = () => {
+  clearInterval(state.timerId);
+  state.timerSec = 60;
+  document.getElementById("timer-display").textContent = "60s";
+  document.getElementById("express-q").textContent = 'Pulsa "Arrancar 60 segundos" para empezar.';
+  document.getElementById("express-opts").innerHTML = "";
+  document.getElementById("express-fb").className = "feedback";
+};
 
-    var qPos = 0;
-    var qHits = 0;
-    var qAnswered = false;
+document.getElementById("flash-card").onclick = () => {
+  state.fFlipped = !state.fFlipped;
+  renderFlashcard();
+};
+document.getElementById("flash-next").onclick = () => {
+  state.fIdx = (state.fIdx + 1) % flashcards.length;
+  state.fFlipped = false;
+  renderFlashcard();
+};
+document.getElementById("flash-prev").onclick = () => {
+  state.fIdx = (state.fIdx - 1 + flashcards.length) % flashcards.length;
+  state.fFlipped = false;
+  renderFlashcard();
+};
 
-    var qProg = document.getElementById("q-progress");
-    var qTitle = document.getElementById("q-title");
-    var qOpts = document.getElementById("q-options");
-    var qFb = document.getElementById("q-fb");
+loadState();
+renderTemarioVisual();
+renderMito();
+renderSecuencia();
+renderIntruso();
+renderTrivial();
+renderCaza();
+renderFlashcard();
+updateHUD();
+</script>
 
-    function renderQ() {
-      qAnswered = false;
-      qFb.textContent = "";
-      var item = banco12[qPos];
-      qProg.textContent = "Pregunta " + (qPos + 1) + " de " + banco12.length + " · Aciertos: " + qHits;
-      qTitle.textContent = item.q;
-      qOpts.innerHTML = "";
-      item.opts.forEach(function(txtOpt, idx) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "opt-btn";
-        b.textContent = txtOpt;
-        b.addEventListener("click", function() {
-          if (qAnswered) return;
-          qAnswered = true;
-          if (idx === item.ok) {
-            qHits++;
-            b.style.background = "#dcfce7";
-            b.style.borderColor = "#16a34a";
-            qFb.style.color = "#166534";
-            qFb.textContent = "✅ ¡Correcto! " + item.exp;
-            sndGood();
-          } else {
-            b.style.background = "#ffe4e6";
-            b.style.borderColor = "#e11d48";
-            qFb.style.color = "#9f1239";
-            qFb.textContent = "❌ Repasa: " + item.exp;
-            sndBad();
-          }
-          qProg.textContent = "Pregunta " + (qPos + 1) + " de " + banco12.length + " · Aciertos: " + qHits;
-        });
-        qOpts.appendChild(b);
-      });
+<style id="sfx-v13-clean">
+  .sfx-btn-clean {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sfx-btn-clean:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+</style>
+<script id="sfx-script-v13-clean">
+(function() {
+  var enabled = true;
+  var ctx = null;
+  function tone(f, d, type, vol) {
+    if (!enabled) return;
+    try {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(f, ctx.currentTime);
+      g.gain.setValueAtTime(vol || 0.05, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (d || 0.12));
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + (d || 0.12));
+    } catch (e) {}
+  }
+  window.sfx = {
+    clic: function() { tone(520, 0.06, "sine", 0.04); },
+    acierto: function() { tone(587.33, 0.11, "triangle", 0.06); setTimeout(function(){ tone(783.99, 0.14, "triangle", 0.06); }, 80); },
+    fallo: function() { tone(246.94, 0.14, "sawtooth", 0.04); }
+  };
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var topbar = document.querySelector("header .topbar");
+    if (topbar && !document.getElementById("btn-sfx-v13")) {
+      var wrap = document.createElement("div");
+      wrap.style.display = "flex";
+      wrap.style.alignItems = "center";
+      wrap.style.gap = "8px";
+      var btn = document.createElement("button");
+      btn.id = "btn-sfx-v13";
+      btn.type = "button";
+      btn.className = "sfx-btn-clean";
+      btn.textContent = "🔊 Sonidos suaves: ON";
+      btn.onclick = function() {
+        enabled = !enabled;
+        btn.textContent = enabled ? "🔊 Sonidos suaves: ON" : "🔇 Sonidos suaves: OFF";
+        if (enabled) window.sfx.clic();
+      };
+      wrap.appendChild(btn);
+      topbar.appendChild(wrap);
     }
 
-    document.getElementById("q-next").addEventListener("click", function() {
-      qPos = (qPos + 1) % banco12.length;
-      renderQ();
-      sndMove();
+    document.addEventListener("click", function(ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!b || b.id === "btn-sfx-v13") return;
+      if (b.classList.contains("opt-btn")) {
+        setTimeout(function() {
+          if (b.classList.contains("correct")) window.sfx.acierto();
+          else if (b.classList.contains("wrong")) window.sfx.fallo();
+          else window.sfx.clic();
+        }, 25);
+      } else {
+        window.sfx.clic();
+      }
     });
+  });
+})();
+</script>
 
-    document.getElementById("q-reset").addEventListener("click", function() {
-      qPos = 0;
-      qHits = 0;
-      renderQ();
-      sndGood();
-    });
-
-    renderQ();
-  })();
-  </script>
 </body>
 </html>
