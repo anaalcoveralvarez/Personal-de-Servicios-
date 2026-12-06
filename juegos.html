@@ -1166,10 +1166,10 @@ updateHUD();
       btn.id = "btn-sfx-v27";
       btn.type = "button";
       btn.className = "sfx-btn-clean";
-      btn.textContent = "🔊 Sonidos suaves: ON";
+      btn.textContent = "🔊 Sonido: ON";
       btn.onclick = function() {
         enabled = !enabled;
-        btn.textContent = enabled ? "🔊 Sonidos suaves: ON" : "🔇 Sonidos suaves: OFF";
+        btn.textContent = enabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
         if (enabled) window.sfx.clic();
       };
       topbar.appendChild(btn);
@@ -1188,6 +1188,63 @@ updateHUD();
         window.sfx.clic();
       }
     });
+  });
+})();
+</script>
+
+
+<script id="script-tema-desde-aula-v29">
+(function() {
+  var nombresTemas = {
+    1: "Tema 1 · CE 1978 y Estatuto CyL",
+    2: "Tema 2 · Administración de CyL",
+    3: "Tema 3 · TREBEP y Convenio Laboral",
+    4: "Tema 4 · PRL, Igualdad y Discapacidad",
+    5: "Tema 5 · Lavado y Planchado de Ropa",
+    6: "Tema 6 · Limpieza de Instalaciones",
+    7: "Tema 7 · Comedores y Servicio",
+    8: "Tema 8 · PRL, PAS y Emergencias",
+    9: "Tema 9 · Símbolos de Lavandería",
+    10: "Tema 10 · Etiquetado, Eco y Residuos",
+    11: "Tema 11 · Higiene Alimentaria"
+  };
+
+  function getTemaParam() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var t = parseInt(params.get("tema") || "0", 10);
+      if (t >= 1 && t <= 11) return t;
+    } catch (e) {}
+    return 0;
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var t = getTemaParam();
+    if (!t) return;
+    var tituloTema = nombresTemas[t] || ("Tema " + t);
+
+    // Mostramos un banner claro arriba del contenido de juegos indicando el tema elegido
+    var mainEl = document.querySelector("main, .container, body");
+    if (mainEl && !document.getElementById("banner-tema-activo-v29")) {
+      var banner = document.createElement("div");
+      banner.id = "banner-tema-activo-v29";
+      banner.style.cssText = "max-width:920px;margin:12px auto;padding:10px 14px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;";
+      banner.innerHTML =
+        '<div style="font-size:0.88rem;font-weight:800;color:#065f46;">🎯 Practicando juegos desde: ' + tituloTema + '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<a href="juegos.html" style="text-decoration:none;background:#ffffff;color:#065f46;border:1px solid #a7f3d0;padding:5px 10px;border-radius:9px;font-size:0.78rem;font-weight:800;">Ver todos</a>' +
+          '<a href="index.html" style="text-decoration:none;background:#0f766e;color:#ffffff;padding:5px 10px;border-radius:9px;font-size:0.78rem;font-weight:800;">⬅️ Volver al tema</a>' +
+        '</div>';
+      var firstChild = mainEl.firstElementChild;
+      if (firstChild) mainEl.insertBefore(banner, firstChild);
+      else mainEl.appendChild(banner);
+    }
+
+    // Si el tema es específico (5..11), abrimos automáticamente la pestaña más afín (p. ej. secuencias, intruso o chuletas)
+    // o resaltamos la pestaña activa para que el usuario empiece a jugar enseguida.
+    var targetTab = (t >= 5) ? "secuencia" : "trivial";
+    var tabBtn = document.querySelector('.tab-btn[data-tab="' + targetTab + '"]');
+    if (tabBtn) tabBtn.click();
   });
 })();
 </script>

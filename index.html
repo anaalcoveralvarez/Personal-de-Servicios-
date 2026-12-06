@@ -1877,7 +1877,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 (function() {
   var tarjetas = [
     {
-      b: "comun", tag: "Tema 1 · Común", t: "CE 1978 y Estatuto CyL",
+      b: "comun", num: 1, tag: "Tema 1 · Común", t: "CE 1978 y Estatuto CyL",
       d: "Principios constitucionales, derechos y Estatuto de Autonomía (LO 14/2007).",
       trampa: "Ojo en examen: distingue entre principios rectores de la política social y derechos fundamentales, y revisa los órganos básicos de Castilla y León.",
       q: "¿Qué norma aprueba el Estatuto de Autonomía de Castilla y León?",
@@ -1886,7 +1886,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "El Estatuto de Autonomía de Castilla y León vigente se aprobó mediante la Ley Orgánica 14/2007."
     },
     {
-      b: "comun", tag: "Tema 2 · Común", t: "Administración de CyL",
+      b: "comun", num: 2, tag: "Tema 2 · Común", t: "Administración de CyL",
       d: "Organización de la Junta de Castilla y León y articulación de órganos.",
       trampa: "No confundas las funciones del Presidente de la Junta con las del Consejo de Gobierno o las Consejerías.",
       q: "¿Qué órgano dirige la política y la Administración de la Comunidad?",
@@ -1895,7 +1895,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "La Junta de Castilla y León ejerce las funciones ejecutivas y administrativas de acuerdo con el Estatuto y las leyes."
     },
     {
-      b: "comun", tag: "Tema 3 · Común", t: "TREBEP y Convenio Laboral",
+      b: "comun", num: 3, tag: "Tema 3 · Común", t: "TREBEP y Convenio Laboral",
       d: "Estatuto básico del empleado público y convenio de personal laboral.",
       trampa: "Revisa bien qué aplica al personal funcionario (TREBEP) y qué regula las condiciones laborales específicas del Convenio Colectivo.",
       q: "¿Qué norma establece las bases del régimen estatutario de los funcionarios públicos?",
@@ -1904,7 +1904,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "El Texto Refundido de la Ley del Estatuto Básico del Empleado Público (TREBEP) es el RDL 5/2015."
     },
     {
-      b: "comun", tag: "Tema 4 · Común", t: "PRL, Igualdad y Discapacidad",
+      b: "comun", num: 4, tag: "Tema 4 · Común", t: "PRL, Igualdad y Discapacidad",
       d: "Prevención de riesgos, igualdad efectiva, discapacidad y violencia de género.",
       trampa: "Recuerda que la prevención es un deber de protección eficaz y que la igualdad efectiva es un principio transversal.",
       q: "¿Qué significa igualdad efectiva entre mujeres y hombres en el ámbito público?",
@@ -1913,7 +1913,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "La igualdad efectiva exige eliminar obstáculos para garantizar la igualdad real de trato y oportunidades."
     },
     {
-      b: "especifico", tag: "Tema 5 · Específico", t: "Lavado y Planchado de Ropa",
+      b: "especifico", num: 5, tag: "Tema 5 · Específico", t: "Lavado y Planchado de Ropa",
       d: "Clasificación por tejido/color/suciedad, lavado, secado y planchado.",
       trampa: "Nunca mezcles ropa con restos biológicos o suciedad extrema sin separación previa ni desatender la temperatura del tejido al planchar.",
       q: "¿Qué conviene hacer antes de meter la ropa en la lavadora?",
@@ -1922,7 +1922,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "Clasificar previamente evita desteñidos, daños en fibras delicadas y contaminación de prendas limpias."
     },
     {
-      b: "especifico", tag: "Tema 6 · Específico", t: "Limpieza de Instalaciones",
+      b: "especifico", num: 6, tag: "Tema 6 · Específico", t: "Limpieza de Instalaciones",
       d: "Preparación, EPI, limpiar primero y desinfectar después, orden y remate.",
       trampa: "Trampa clásica de examen: primero se limpia (retira suciedad/materia orgánica) y después se desinfecta.",
       q: "¿Cuál es el orden correcto en una superficie que requiere limpieza y desinfección?",
@@ -1931,7 +1931,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "La materia orgánica puede inactivar desinfectantes; por eso se limpia antes de desinfectar."
     },
     {
-      b: "especifico", tag: "Tema 7 · Específico", t: "Comedores y Servicio",
+      b: "especifico", num: 7, tag: "Tema 7 · Específico", t: "Comedores y Servicio",
       d: "Montaje, servicio, recogida, orden y mantenimiento de accesos libres.",
       trampa: "Mantén pasillos, salidas y zonas de paso libres de carros, bandejas o cajas durante el servicio.",
       q: "¿Qué es prioritario en zonas de comedor y paso durante el servicio?",
@@ -1940,7 +1940,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "Los pasillos y accesos despejados previenen tropiezos, caídas y bloqueos en el servicio."
     },
     {
-      b: "especifico", tag: "Tema 8 · Específico", t: "PRL, PAS y Emergencias",
+      b: "especifico", num: 8, tag: "Tema 8 · Específico", t: "PRL, PAS y Emergencias",
       d: "Manejo seguro de cargas, conducta PAS (Proteger, Avisar, Socorrer) y evacuación.",
       trampa: "En emergencias, nunca uses ascensores para evacuar y sigue el orden PAS: Proteger, Avisar y Socorrer.",
       q: "¿Qué significan las siglas PAS en primeros auxilios y emergencias?",
@@ -1949,7 +1949,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "La conducta PAS consiste en Proteger el lugar, Avisar a emergencias y Socorrer a la víctima."
     },
     {
-      b: "especifico", tag: "Tema 9 · Específico", t: "Símbolos de Lavandería",
+      b: "especifico", num: 9, tag: "Tema 9 · Específico", t: "Símbolos de Lavandería",
       d: "Pictogramas de lavado, blanqueo, secado, planchado y limpieza en seco.",
       trampa: "Fíjate bien en las líneas bajo la cubeta (lavado suave/muy suave) y en la X sobre el símbolo (prohibición).",
       q: "¿Qué indica una X tachando un símbolo en la etiqueta de una prenda?",
@@ -1958,7 +1958,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "La X indica que no debe realizarse ese tratamiento (lavado, lejía, secadora o planchado)."
     },
     {
-      b: "especifico", tag: "Tema 10 · Específico", t: "Etiquetado, Eco y Residuos",
+      b: "especifico", num: 10, tag: "Tema 10 · Específico", t: "Etiquetado, Eco y Residuos",
       d: "Etiquetado químico, prohibición de mezclas peligrosas, dosificación y residuos.",
       trampa: "Nunca mezcles lejía con amoníaco ni con ácidos: libera gases tóxicos peligrosos.",
       q: "¿Por qué es peligroso mezclar lejía con amoníaco?",
@@ -1967,7 +1967,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       exp: "La mezcla de lejía y amoníaco (o salfumán) genera gases tóxicos muy peligrosos."
     },
     {
-      b: "especifico", tag: "Tema 11 · Específico", t: "Higiene Alimentaria",
+      b: "especifico", num: 11, tag: "Tema 11 · Específico", t: "Higiene Alimentaria",
       d: "Higiene personal, evitar contaminación cruzada y conservación segura.",
       trampa: "Evita el contacto entre alimentos crudos y cocinados o listos para el consumo, y respeta temperaturas y fechas.",
       q: "¿Cómo se evita la contaminación cruzada en cocina y almacén?",
@@ -1989,7 +1989,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     document.getElementById("repaso-tema-resumen").textContent = item.d;
     document.getElementById("repaso-tema-trampa").innerHTML = "<strong>💡 Clave / Trampa de examen:</strong> " + item.trampa;
     var linkJugar = document.getElementById("repaso-tema-ir-jugar");
-    if (linkJugar) linkJugar.href = "juegos.html";
+    if (linkJugar) linkJugar.href = "juegos.html?tema=" + item.num;
     var quizDiv = document.getElementById("repaso-tema-quiz");
     quizDiv.innerHTML = "";
 
@@ -2045,7 +2045,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
              '</div>' +
              '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">' +
                '<button type="button" data-repasar="' + idx + '" style="border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:0.75rem;padding:5px 9px;border-radius:8px;cursor:pointer;">📖 Repasar</button>' +
-               '<a href="juegos.html" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-weight:800;font-size:0.75rem;padding:5px 9px;border-radius:8px;">🎮 Jugar</a>' +
+               '<a href="juegos.html?tema=' + item.num + '" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-weight:800;font-size:0.75rem;padding:5px 9px;border-radius:8px;">🎮 Jugar</a>' +
              '</div>' +
              '</div>';
     }).join("");
