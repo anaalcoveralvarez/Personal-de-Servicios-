@@ -6,13 +6,13 @@
   <title>Aula Visual · Oposición Personal de Servicios JCYL (v9)</title>
   <style>
 :root {
-  --brand: #9f1239;
-  --brand-dark: #881337;
-  --bg: #fff8f6;
+  --brand: #ec4899;
+  --brand-dark: #db2777;
+  --bg: #fff6fa;
   --card: #ffffff;
   --text: #1e293b;
   --muted: #64748b;
-  --border: #f1d5dc;
+  --border: #fff0f7;
   --ok: #15803d;
   --ok-bg: #dcfce7;
   --ko: #b91c1c;
@@ -618,7 +618,7 @@ body {
             <span>Secadora. 1 punto = baja temperatura; 2 puntos = normal; tachado = no usar secadora.</span>
           </div>
           <div class="dict-item">
-            <svg viewBox="0 0 90 66" class="dict-svg"><path d="M18 46 L72 46 L62 24 L28 24" fill="#fce7f3" stroke="#db2777" stroke-width="3.5"/><circle cx="40" cy="36" r="3" fill="#db2777"/><circle cx="50" cy="36" r="3" fill="#db2777"/></svg>
+            <svg viewBox="0 0 90 66" class="dict-svg"><path d="M18 46 L72 46 L62 24 L28 24" fill="#fff0f7" stroke="#db2777" stroke-width="3.5"/><circle cx="40" cy="36" r="3" fill="#db2777"/><circle cx="50" cy="36" r="3" fill="#db2777"/></svg>
             <strong>Plancha</strong>
             <span>1 punto = baja (110 °C), 2 puntos = media (150 °C), 3 puntos = alta (200 °C); tachada = no planchar.</span>
           </div>
@@ -2189,6 +2189,267 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
           }
         }, 60);
       }
+    });
+  });
+})();
+</script>
+
+
+<script id="script-pestanas-tema-y-croquis-v34">
+(function() {
+  var NOMBRES_TEMAS = {
+    1: "CE 1978 y Estatuto CyL",
+    2: "Administración de CyL",
+    3: "TREBEP y Convenio Laboral",
+    4: "PRL, Igualdad y Discapacidad",
+    5: "Lavado y Planchado de Ropa",
+    6: "Limpieza de Instalaciones",
+    7: "Comedores y Servicio",
+    8: "PRL, PAS y Emergencias",
+    9: "Símbolos de Lavandería",
+    10: "Etiquetado, Eco y Residuos",
+    11: "Higiene Alimentaria"
+  };
+
+  var REPASO_POR_TEMA = {
+    1: {
+      resumen: "Constitución Española de 1978 (valores superiores del art. 1.1, principios del art. 9.3, derechos fundamentales y organización territorial) y Estatuto de Autonomía de Castilla y León (LO 14/2007).",
+      claves: [
+        "Art. 1.1 CE: Estado social y democrático de Derecho; valores superiores: libertad, justicia, igualdad y pluralismo político.",
+        "Art. 9.3 CE: legalidad, jerarquía normativa, publicidad de normas, irretroactividad sancionadora/restrictiva y seguridad jurídica.",
+        "Estatuto CyL (LO 14/2007): marco institucional y autonómico de Castilla y León."
+      ],
+      trampa: "No confundir el Título I (derechos y deberes fundamentales) con el Título VIII (organización territorial del Estado)."
+    },
+    2: {
+      resumen: "Organización institucional y territorial de la Administración de la Comunidad de Castilla y León.",
+      claves: [
+        "Instituciones básicas: Las Cortes de Castilla y León, el Presidente de la Junta y la Junta de Castilla y León.",
+        "La Junta ejerce la función ejecutiva y la potestad reglamentaria; el Presidente nombra y separa a los Consejeros.",
+        "En las provincias actúan las Delegaciones Territoriales."
+      ],
+      trampa: "Las Cortes ejercen la potestad legislativa; la Junta ejerce la función ejecutiva y la potestad reglamentaria."
+    },
+    3: {
+      resumen: "Estatuto Básico del Empleado Público (RDL 5/2015) y régimen aplicable al personal laboral y su Convenio Colectivo.",
+      claves: [
+        "Acceso al empleo público: principios de igualdad, mérito y capacidad.",
+        "Clases de empleados públicos: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, indefinido o temporal) y eventual.",
+        "Deberes y código de conducta: servicio al interés general, imparcialidad, diligencia y sigilo."
+      ],
+      trampa: "El personal laboral se rige además por legislación laboral y Convenio Colectivo, no solo por el régimen estatutario funcionarial."
+    },
+    4: {
+      resumen: "Prevención de Riesgos Laborales (Ley 31/1995), igualdad efectiva entre mujeres y hombres y derechos/inclusión de personas con discapacidad.",
+      claves: [
+        "PRL: derecho a protección eficaz; prioridad de eliminar riesgos y medidas colectivas frente a protección individual.",
+        "Igualdad: prohibición de discriminación directa e indirecta y de acoso por razón de sexo, además de protección frente a la violencia de género.",
+        "Discapacidad: accesibilidad universal, inclusión y ajustes razonables."
+      ],
+      trampa: "Los EPI complementan o cubren cuando no es viable eliminar el riesgo o aplicar protección colectiva: no sustituyen a la prevención."
+    },
+    5: {
+      resumen: "Clasificación previa por color, tejido y suciedad, lavado, secado y planchado seguro de prendas.",
+      claves: [
+        "Separar por color, tipo de fibra y suciedad evita desteñidos, enganches y daños.",
+        "Revisar bolsillos y cierres antes de lavar.",
+        "Ajustar secado y temperatura de planchado al tejido y su etiqueta."
+      ],
+      trampa: "Sobrecargar lavadora o secadora empeora el resultado y fuerza más la máquina."
+    },
+    6: {
+      resumen: "Limpieza y desinfección de instalaciones, uso de EPI, orden lógico de trabajo y señalización.",
+      claves: [
+        "Regla básica: limpiar primero (retirar suciedad) y desinfectar después.",
+        "Avanzar de arriba abajo y de las zonas más limpias hacia las más sucias.",
+        "Usar guantes/EPI adecuados y señalizar suelos mojados."
+      ],
+      trampa: "Aplicar desinfectante encima de suciedad o grasa reduce su eficacia."
+    },
+    7: {
+      resumen: "Preparación de comedor, servicio seguro, manipulación de menaje, orden y recogida.",
+      claves: [
+        "Mantener pasillos, zonas de tránsito y salidas despejadas.",
+        "Manipular platos, vasos y cubiertos con estabilidad y cuidado higiénico.",
+        "Atender derrames en el suelo al momento y dejar el espacio limpio al cerrar."
+      ],
+      trampa: "Nunca bloquear pasos o salidas con carros, cajas o mobiliario."
+    },
+    8: {
+      resumen: "Actuación ante emergencias, conducta PAS, manipulación manual de cargas y evacuación.",
+      claves: [
+        "PAS: Proteger el lugar, Avisar (112/emergencias) y Socorrer, en ese orden.",
+        "Cargas: acercar al cuerpo, flexionar rodillas, espalda recta y evitar giros bruscos.",
+        "Evacuación: rutas señalizadas y nunca usar ascensores."
+      ],
+      trampa: "El orden del PAS siempre empieza por Proteger antes de socorrer."
+    },
+    9: {
+      resumen: "Interpretación de pictogramas y símbolos de lavado, lejía/blanqueo, secado, planchado y limpieza en seco.",
+      claves: [
+        "La X sobre un símbolo significa prohibición de ese tratamiento.",
+        "Líneas bajo la cubeta indican lavado suave (una) o muy suave (dos); la mano indica lavado a mano.",
+        "Puntos en la plancha indican temperatura máxima; círculo en cuadrado, secadora."
+      ],
+      trampa: "No confundir el símbolo de secadora (círculo dentro de cuadrado) con limpieza en seco (círculo)."
+    },
+    10: {
+      resumen: "Lectura de etiquetas de productos químicos, incompatibilidades/mezclas peligrosas, dosificación y residuos.",
+      claves: [
+        "Nunca mezclar lejía con amoníaco ni con ácidos (riesgo de gases tóxicos).",
+        "Respetar etiquetas, dosificación adecuada y no trasvasar químicos a envases de comida/bebida.",
+        "Separar residuos según su fracción y normativa."
+      ],
+      trampa: "Nunca usar botellas de agua o refrescos para guardar productos de limpieza."
+    },
+    11: {
+      resumen: "Higiene personal, prevención de contaminación cruzada, control de temperaturas y conservación de alimentos.",
+      claves: [
+        "Lavado de manos frecuente y correcto antes de manipular alimentos o al cambiar de tarea.",
+        "Evitar la contaminación cruzada separando superficies, útiles y alimentos crudos/cocinados.",
+        "Respetar temperaturas de conservación, envases adecuados y rotación/fechas."
+      ],
+      trampa: "Heridas mal protegidas o síntomas gastrointestinales en manipuladores exigen actuar según protocolo de inmediato."
+    }
+  };
+
+  function detectarTemaActivo() {
+    var codeEl = document.getElementById("reader-code");
+    var titleEl = document.getElementById("reader-title");
+    var txt = ((codeEl && codeEl.textContent) || "") + " " + ((titleEl && titleEl.textContent) || "");
+    var m = txt.match(/Tema\s*(\d{1,2})/i);
+    if (m) {
+      var n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 11) return n;
+    }
+    var activeItem = document.querySelector(".topic-list .active, .topic-item.active, [aria-selected='true']");
+    if (activeItem) {
+      var m2 = (activeItem.textContent || "").match(/(\d{1,2})/);
+      if (m2) {
+        var n2 = parseInt(m2[1], 10);
+        if (n2 >= 1 && n2 <= 11) return n2;
+      }
+    }
+    return 1;
+  }
+
+  function construirTabsDeTema() {
+    var reader = document.getElementById("topic-reader");
+    if (!reader) return;
+
+    // Ocultamos el bloque global de las 11 tarjetas y el croquis flotante para que no corten la lectura del tema
+    var tvGlobal = document.getElementById("temario-visual-aula-v23");
+    if (tvGlobal) tvGlobal.style.display = "none";
+    var croquisFlotante = document.getElementById("croquis-flotante-jcyl");
+    if (croquisFlotante) croquisFlotante.style.display = "none";
+
+    var tNum = detectarTemaActivo();
+    var info = REPASO_POR_TEMA[tNum] || REPASO_POR_TEMA[1];
+    var nombreTema = NOMBRES_TEMAS[tNum] || ("Tema " + tNum);
+
+    var bar = document.getElementById("tema-local-tabs-v34");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "tema-local-tabs-v34";
+      bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:6px;background:#fff0f7;border:1px solid #f9b8dc;border-radius:14px;";
+      reader.insertBefore(bar, reader.firstChild);
+    }
+
+    var panelRepaso = document.getElementById("tema-local-repaso-v34");
+    if (!panelRepaso) {
+      panelRepaso = document.createElement("div");
+      panelRepaso.id = "tema-local-repaso-v34";
+      panelRepaso.style.cssText = "display:none;background:#ffffff;border:1.5px solid #f9b8dc;border-radius:14px;padding:14px;margin:10px 0;";
+      var footer = reader.querySelector(".reader-footer");
+      if (footer) reader.insertBefore(panelRepaso, footer);
+      else reader.appendChild(panelRepaso);
+    }
+
+    panelRepaso.innerHTML =
+      '<div style="font-size:0.95rem;font-weight:800;color:#9d174d;margin-bottom:6px;">🧠 Repaso exclusivo · Tema ' + tNum + ': ' + nombreTema + '</div>' +
+      '<p style="margin:0 0 8px;font-size:0.88rem;color:#334155;">' + info.resumen + '</p>' +
+      '<ul style="margin:0 0 10px 18px;padding:0;font-size:0.85rem;color:#1e293b;">' +
+        info.claves.map(function(c){ return '<li style="margin-bottom:4px;">' + c + '</li>'; }).join("") +
+      '</ul>' +
+      '<div style="background:#fdf2f8;border-left:4px solid #db2777;padding:8px 11px;border-radius:8px;font-size:0.83rem;color:#831843;font-weight:700;margin-bottom:12px;">⚠️ Trampa típica de examen: ' + info.trampa + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        '<a href="juegos.html?tema=' + tNum + '" style="display:inline-flex;align-items:center;gap:6px;background:#db2777;color:#ffffff;text-decoration:none;font-weight:800;font-size:0.84rem;padding:8px 13px;border-radius:10px;">🎮 Jugar Tema ' + tNum + '</a>' +
+        '<button type="button" id="btn-volver-leer-tema-v34" style="border:1px solid #f472b6;background:#fdf2f8;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 13px;border-radius:10px;cursor:pointer;">📖 Volver a leer el tema</button>' +
+      '</div>';
+
+    var elementosLectura = [".topic-lead", ".topic-svg-box", ".topic-schema-box", ".reader-body"];
+
+    function activarPestana(modo) {
+      var bLeer = document.getElementById("tab-t-leer-v34");
+      var bRep = document.getElementById("tab-t-rep-v34");
+      if (modo === "repaso") {
+        elementosLectura.forEach(function(sel) {
+          var el = reader.querySelector(sel);
+          if (el) el.style.display = "none";
+        });
+        panelRepaso.style.display = "block";
+        if (bRep) { bRep.style.background = "#db2777"; bRep.style.color = "#ffffff"; }
+        if (bLeer) { bLeer.style.background = "#ffffff"; bLeer.style.color = "#9d174d"; }
+      } else {
+        elementosLectura.forEach(function(sel) {
+          var el = reader.querySelector(sel);
+          if (el) el.style.display = "";
+        });
+        panelRepaso.style.display = "none";
+        if (bLeer) { bLeer.style.background = "#db2777"; bLeer.style.color = "#ffffff"; }
+        if (bRep) { bRep.style.background = "#ffffff"; bRep.style.color = "#9d174d"; }
+      }
+    }
+
+    bar.innerHTML =
+      '<button type="button" id="tab-t-leer-v34" style="flex:1;min-width:90px;border:1px solid #f472b6;background:#db2777;color:#ffffff;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;cursor:pointer;">📖 Tema ' + tNum + '</button>' +
+      '<button type="button" id="tab-t-rep-v34" style="flex:1;min-width:90px;border:1px solid #f472b6;background:#ffffff;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;cursor:pointer;">🧠 Repasar</button>' +
+      '<a href="juegos.html?tema=' + tNum + '" id="tab-t-jug-v34" style="flex:1;min-width:90px;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border:1px solid #db2777;background:#fff0f7;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;">🎮 Jugar</a>';
+
+    document.getElementById("tab-t-leer-v34").onclick = function() { activarPestana("leer"); };
+    document.getElementById("tab-t-rep-v34").onclick = function() { activarPestana("repaso"); };
+    var btnVolver = document.getElementById("btn-volver-leer-tema-v34");
+    if (btnVolver) btnVolver.onclick = function() { activarPestana("leer"); };
+
+    activarPestana("leer");
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    construirTabsDeTema();
+    setTimeout(construirTabsDeTema, 250);
+
+    document.addEventListener("click", function(e) {
+      var target = e.target;
+      if (!target) return;
+      if (target.closest && (target.closest(".topic-list") || target.closest("#next-topic-btn") || target.closest("[data-filter]"))) {
+        setTimeout(construirTabsDeTema, 120);
+      }
+    });
+  });
+})();
+</script>
+
+
+<script id="script-kawaii-sin-croquis-en-medio-v36">
+(function() {
+  function limpiarMedio() {
+    var tvGlobal = document.getElementById("temario-visual-aula-v23");
+    if (tvGlobal) tvGlobal.style.display = "none";
+    var croquisFlotante = document.getElementById("croquis-flotante-jcyl");
+    if (croquisFlotante) croquisFlotante.style.display = "none";
+    document.querySelectorAll(".croquis-card-v21, [id*='croquis']").forEach(function(el) {
+      if (el.id !== "script-kawaii-sin-croquis-en-medio-v36") {
+        el.style.display = "none";
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    limpiarMedio();
+    setTimeout(limpiarMedio, 200);
+    setTimeout(limpiarMedio, 600);
+    document.addEventListener("click", function() {
+      setTimeout(limpiarMedio, 100);
     });
   });
 })();
