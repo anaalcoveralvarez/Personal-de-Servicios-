@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aula Visual · Personal de Servicios JCYL (v10)</title>
+<title>Aula Visual · Personal de Servicios JCYL (v11 — Todo en Uno)</title>
 <style>
   :root {
     --bg: #f6f8fc;
@@ -30,50 +30,63 @@
     background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
-    padding-bottom: 48px;
+    padding-bottom: 56px;
   }
   header {
     background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
     color: #fff;
-    padding: 22px 18px 28px;
+    padding: 20px 16px 26px;
     border-bottom-left-radius: 26px;
     border-bottom-right-radius: 26px;
     box-shadow: 0 10px 28px rgba(29, 78, 216, 0.22);
   }
   .topbar {
-    max-width: 920px;
+    max-width: 940px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-  }
-  h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-  .subtitle { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
-  .hud {
-    max-width: 920px;
-    margin: 16px auto 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
     gap: 10px;
+  }
+  h1 { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { font-size: 0.88rem; opacity: 0.92; margin-top: 2px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .hud {
+    max-width: 940px;
+    margin: 14px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 9px;
   }
   .hud-box {
     background: rgba(255,255,255,0.15);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 14px;
-    padding: 10px 12px;
+    padding: 9px 11px;
   }
-  .hud-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.88; }
-  .hud-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
-  .container { max-width: 920px; margin: 18px auto 0; padding: 0 14px; }
+  .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
+  .hud-val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
+  .container { max-width: 940px; margin: 16px auto 0; padding: 0 14px; }
   .tabs {
     display: flex;
-    gap: 8px;
+    gap: 7px;
     overflow-x: auto;
     padding-bottom: 6px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -81,13 +94,12 @@
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--ink);
-    padding: 10px 14px;
+    padding: 9px 13px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.18s ease;
   }
   .tab-btn.active {
     background: var(--primary);
@@ -102,18 +114,17 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
+    padding: 16px;
     box-shadow: var(--shadow);
     margin-bottom: 14px;
   }
-  .card-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-  .muted { color: var(--muted); font-size: 0.9rem; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .muted { color: var(--muted); font-size: 0.88rem; }
   .pill {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 3px 9px;
     border-radius: 999px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
   }
   .pill-blue { background: var(--primary-soft); color: var(--primary); }
@@ -124,15 +135,14 @@
   .btn {
     border: none;
     border-radius: 12px;
-    padding: 10px 15px;
+    padding: 9px 14px;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     cursor: pointer;
-    transition: transform 0.12s ease, opacity 0.15s ease;
   }
-  .btn:active { transform: scale(0.98); }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-teal { background: var(--accent); color: #fff; }
+  .btn-violet { background: var(--violet); color: #fff; }
   .btn-soft { background: #eef2ff; color: var(--primary); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .opt-btn {
@@ -141,36 +151,56 @@
     background: #f8fafc;
     border: 1.5px solid var(--border);
     border-radius: 13px;
-    padding: 12px 14px;
-    font-size: 0.92rem;
+    padding: 11px 13px;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
     margin-top: 8px;
-    transition: all 0.15s ease;
   }
-  .opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
   .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
   .opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
   .feedback {
     margin-top: 12px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     border-radius: 13px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     display: none;
   }
   .feedback.show { display: block; }
   .feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
   .feedback.ko { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
-  th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+  .seq-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .seq-move { display: flex; gap: 6px; }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
   th { background: #f1f5f9; font-weight: 800; }
   .flashcard {
     background: linear-gradient(145deg, #ffffff, #f8faff);
     border: 2px solid #dbeafe;
     border-radius: 18px;
-    padding: 20px;
-    min-height: 150px;
+    padding: 18px;
+    min-height: 140px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -190,15 +220,19 @@
 <header>
   <div class="topbar">
     <div>
-      <h1>🚀 Aula Visual · Personal de Servicios (JCYL) — v10</h1>
-      <div class="subtitle">Trivial con trampas · Caza de errores · 60s Exprés · Chuletas visuales · Fallos rebeldes</div>
+      <h1>🎉 Zona Juegos y Chuletas · JCYL (v11)</h1>
+      <div class="subtitle">Mito o Realidad · Ordena la Secuencia · El Intruso · Trivial Trampa · Caza · 60s · Chuletas · Rebeldes</div>
     </div>
-    <span class="pill pill-amber" id="level-badge">Nivel 1 · Novato/a con ganas</span>
+    <a href="index.html" class="back-link">🏠 Volver al Aula</a>
   </div>
   <div class="hud">
     <div class="hud-box">
       <div class="hud-label">Puntos XP</div>
       <div class="hud-val" id="xp-val">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Récord 60s</div>
+      <div class="hud-val" id="record-val">0 🏆</div>
     </div>
     <div class="hud-box">
       <div class="hud-label">Racha actual</div>
@@ -208,110 +242,153 @@
       <div class="hud-label">Fallos rebeldes</div>
       <div class="hud-val" id="rebel-val">0 🎯</div>
     </div>
-    <div class="hud-box">
-      <div class="hud-label">Aciertos totales</div>
-      <div class="hud-val" id="hits-val">0 ✅</div>
-    </div>
   </div>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="trivial">🎭 Trivial Trampa</button>
-    <button class="tab-btn" data-tab="caza">🕵️ Caza de Errores</button>
+    <button class="tab-btn active" data-tab="mito">🔮 Mito o Realidad</button>
+    <button class="tab-btn" data-tab="secuencia">🧩 Ordena la Secuencia</button>
+    <button class="tab-btn" data-tab="intruso">🕵️‍♂️ El Intruso</button>
+    <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa</button>
+    <button class="tab-btn" data-tab="caza">🚨 Caza de Errores</button>
     <button class="tab-btn" data-tab="express">⚡ 60s Exprés</button>
     <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas Visuales</button>
     <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
   </div>
 
-  <!-- TAB 1: TRIVIAL TRAMPA -->
-  <section class="panel active" id="tab-trivial">
+  <!-- 1. MITO O REALIDAD -->
+  <section class="panel active" id="tab-mito">
     <div class="card">
-      <div class="card-title">🎭 Trivial de "Verdadero, Falso o Trampa de Examen" <span class="pill pill-violet">+15 XP</span></div>
-      <p class="muted">Lee con lupa: en los exámenes de oposición la trampa suele esconderse en un "siempre", "nunca", "exclusivamente" o en mezclar competencias.</p>
-      <div style="margin-top:14px;">
-        <span class="pill pill-blue" id="trivial-cat">Categoría</span>
-        <h3 style="margin-top:8px; font-size:1.05rem;" id="trivial-q">Cargando pregunta...</h3>
-        <div id="trivial-opts"></div>
-        <div class="feedback" id="trivial-fb"></div>
+      <div class="card-title">🔮 Duelo "Mito o Realidad" <span class="pill pill-violet">+15 XP</span></div>
+      <p class="muted">¿Es un mito popular que suena creíble o una regla real que conviene tener clara?</p>
+      <div id="mito-box" style="margin-top:12px;">
+        <span class="pill pill-blue" id="mito-tag">Tema</span>
+        <h3 style="margin-top:8px; font-size:1.03rem;" id="mito-q"></h3>
         <div class="btn-row">
-          <button class="btn btn-primary" id="trivial-next">Siguiente pregunta ➡️</button>
+          <button class="btn btn-primary" id="mito-btn-mito">🫧 Mito</button>
+          <button class="btn btn-teal" id="mito-btn-real">✅ Realidad</button>
+        </div>
+        <div class="feedback" id="mito-fb"></div>
+        <div class="btn-row">
+          <button class="btn btn-soft" id="mito-next">Siguiente reto ➡️</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: CAZA DE ERRORES -->
+  <!-- 2. ORDENA LA SECUENCIA -->
+  <section class="panel" id="tab-secuencia">
+    <div class="card">
+      <div class="card-title">🧩 Ordena la Secuencia <span class="pill pill-teal">+20 XP</span></div>
+      <p class="muted">Usa las flechas ⬆️ y ⬇️ para poner los pasos en el orden lógico del procedimiento.</p>
+      <h3 style="margin-top:10px; font-size:1.02rem;" id="seq-title"></h3>
+      <div id="seq-list"></div>
+      <div class="feedback" id="seq-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="seq-check">Comprobar orden ✅</button>
+        <button class="btn btn-soft" id="seq-next">Nueva secuencia 🔄</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EL INTRUSO -->
+  <section class="panel" id="tab-intruso">
+    <div class="card">
+      <div class="card-title">🕵️‍♂️ El Intruso del Grupo <span class="pill pill-amber">+15 XP</span></div>
+      <p class="muted">Tres elementos encajan en el grupo y uno es el "colado". ¡Descúbrelo!</p>
+      <h3 style="margin-top:10px; font-size:1.02rem;" id="intruso-q"></h3>
+      <div id="intruso-opts"></div>
+      <div class="feedback" id="intruso-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="intruso-next">Siguiente grupo ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRIVIAL TRAMPA -->
+  <section class="panel" id="tab-trivial">
+    <div class="card">
+      <div class="card-title">🎭 Trivial Trampa <span class="pill pill-violet">+15 XP</span></div>
+      <p class="muted">Caza el matiz trampa de examen antes de marcar tu respuesta.</p>
+      <span class="pill pill-blue" id="trivial-cat">Categoría</span>
+      <h3 style="margin-top:8px; font-size:1.03rem;" id="trivial-q"></h3>
+      <div id="trivial-opts"></div>
+      <div class="feedback" id="trivial-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="trivial-next">Siguiente pregunta ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CAZA DE ERRORES -->
   <section class="panel" id="tab-caza">
     <div class="card">
-      <div class="card-title">🕵️ Caza de Errores en el Servicio <span class="pill pill-teal">+25 XP</span></div>
-      <p class="muted">Escena cotidiana en centro público: detecta qué frase contiene el fallo de procedimiento o prevención.</p>
-      <div style="margin-top:12px;">
-        <div class="card" style="background:#f8fafc; margin-bottom:12px;" id="caza-escena"></div>
-        <div id="caza-opts"></div>
-        <div class="feedback" id="caza-fb"></div>
-        <div class="btn-row">
-          <button class="btn btn-teal" id="caza-next">Nuevo caso 🔍</button>
-        </div>
+      <div class="card-title">🚨 Caza de Errores en el Servicio <span class="pill pill-teal">+25 XP</span></div>
+      <p class="muted">Detecta qué punto de la escena presenta un fallo de seguridad o de orden.</p>
+      <div class="card" style="background:#f8fafc; margin-top:10px; margin-bottom:10px;" id="caza-escena"></div>
+      <div id="caza-opts"></div>
+      <div class="feedback" id="caza-fb"></div>
+      <div class="btn-row">
+        <button class="btn btn-teal" id="caza-next">Nuevo caso 🔍</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: 60s EXPRÉS -->
+  <!-- 6. 60s EXPRÉS -->
   <section class="panel" id="tab-express">
     <div class="card">
       <div class="card-title">
-        ⚡ Reto Contrarreloj 60s Exprés
+        ⚡ Reto 60s Exprés (¡Intenta batir tu récord!)
         <span class="timer-badge" id="timer-display">60s</span>
       </div>
-      <p class="muted">Ideal para ratos muertos o antes de dormir: responde rápido y suma XP extra.</p>
-      <div class="btn-row" style="margin-bottom:12px;">
+      <p class="muted">Responde rápido durante un minuto y suma XP extra.</p>
+      <div class="btn-row">
         <button class="btn btn-primary" id="start-timer-btn">▶️ Arrancar 60 segundos</button>
         <button class="btn btn-soft" id="reset-timer-btn">Reiniciar</button>
       </div>
-      <div id="express-box">
+      <div style="margin-top:12px;">
         <span class="pill pill-amber" id="express-score">Ronda: 0 aciertos</span>
-        <h3 style="margin-top:8px; font-size:1.03rem;" id="express-q">Pulsa "Arrancar 60 segundos" para empezar.</h3>
+        <h3 style="margin-top:8px; font-size:1.02rem;" id="express-q">Pulsa "Arrancar 60 segundos" para empezar.</h3>
         <div id="express-opts"></div>
         <div class="feedback" id="express-fb"></div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: CHULETAS VISUALES -->
+  <!-- 7. CHULETAS VISUALES -->
   <section class="panel" id="tab-chuletas">
     <div class="card">
-      <div class="card-title">🗺️ Chuleta Visual 1: Esto vs. Aquello (Prevención y Orden)</div>
-      <p class="muted">Vista rápida para no mezclar conceptos clave en un golpe de vista.</p>
+      <div class="card-title">🗺️ Chuleta "No Confundir" y Radar de Trampas</div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>Concepto</th>
-              <th>Idea clave visual</th>
-              <th>Trampa clásica de test</th>
+              <th>Pareja / Concepto</th>
+              <th>Idea visual clara</th>
+              <th>Ojo con la trampa</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Protección colectiva vs. EPI</strong></td>
-              <td>🛡️ Colectiva protege a todos; 🦺 EPI protege a quien lo lleva.</td>
-              <td>Usar el EPI como sustituto permanente cuando es viable proteger colectivamente.</td>
+              <td>🛡️ Colectiva = escudo común; 🦺 EPI = protección individual.</td>
+              <td>No tratar el EPI como sustituto automático de medidas colectivas viables.</td>
             </tr>
             <tr>
-              <td><strong>Manipulación manual de cargas</strong></td>
-              <td>🦵 Piernas flexionadas, carga pegada al cuerpo, sin giros bruscos.</td>
-              <td>Girar el tronco cargando peso o tirar de golpe con la espalda arqueada.</td>
+              <td><strong>Cargas y giros</strong></td>
+              <td>🦵 Piernas flexionadas + carga cerca + pies orientados.</td>
+              <td>Girar el tronco con peso o levantar tirando de cintura.</td>
             </tr>
             <tr>
-              <td><strong>Orden, limpieza y almacén</strong></td>
-              <td>📦 Lo pesado abajo, pasillos libres, etiquetas visibles, cero derrames.</td>
-              <td>Bloquear salidas/extintores o apilar cajas inestables en altura.</td>
+              <td><strong>Señalización y orden</strong></td>
+              <td>⚠️ Aviso inmediato + pasos libres + salidas/extintores despejados.</td>
+              <td>Dejar obstáculos en zonas de paso o tapar equipos de emergencia.</td>
             </tr>
             <tr>
-              <td><strong>Atención y trato en centro</strong></td>
-              <td>🤝 Trato correcto, discreción, comunicación clara y derivación si procede.</td>
-              <td>Improvisar decisiones fuera de función o dar información confidencial a la ligera.</td>
+              <td><strong>Palabras absolutas en test</strong></td>
+              <td>🔍 "Siempre", "nunca", "únicamente", "en todo caso".</td>
+              <td>Revisar si existen excepciones, prioridades o supuestos concretos.</td>
             </tr>
           </tbody>
         </table>
@@ -319,12 +396,11 @@
     </div>
 
     <div class="card">
-      <div class="card-title">🃏 Chuleta Visual 2: Tarjetas Giratorias de Repaso</div>
-      <p class="muted">Toca la tarjeta para darle la vuelta y ver la regla de oro.</p>
+      <div class="card-title">🃏 Tarjetas Giratorias de Repaso Rápido</div>
       <div class="flashcard" id="flash-card">
-        <span class="pill pill-blue" style="align-self:flex-start;" id="flash-tag">REGLA DE ORO #1</span>
-        <h3 style="margin-top:10px; font-size:1.08rem;" id="flash-text">¿Qué es lo primero ante un riesgo o incidencia en el puesto?</h3>
-        <p class="muted" style="margin-top:8px; font-size:0.82rem;" id="flash-hint">Toca para girar 🔄</p>
+        <span class="pill pill-blue" style="align-self:flex-start;" id="flash-tag">REGLA</span>
+        <h3 style="margin-top:10px; font-size:1.05rem;" id="flash-text"></h3>
+        <p class="muted" style="margin-top:8px; font-size:0.82rem;" id="flash-hint"></p>
       </div>
       <div class="btn-row">
         <button class="btn btn-soft" id="flash-prev">⬅️ Anterior</button>
@@ -333,22 +409,31 @@
     </div>
   </section>
 
-  <!-- TAB 5: FALLOS REBELDES -->
+  <!-- 8. FALLOS REBELDES -->
   <section class="panel" id="tab-rebeldes">
     <div class="card">
-      <div class="card-title">🎯 Caja de "Fallos Rebeldes"</div>
-      <p class="muted">Aquí caen automáticamente las preguntas que falles en el Trivial o en el 60s Exprés para darles su revancha.</p>
+      <div class="card-title">🎯 Caja de "Fallos Rebeldes" y Modo Revancha</div>
+      <p class="muted">Aquí se acumulan automáticamente las preguntas que falles para que les ganes la revancha.</p>
+      <div class="btn-row">
+        <button class="btn btn-violet" id="rebel-practice-btn">🔥 Practicar un fallo rebelde ahora</button>
+      </div>
+      <div id="rebel-practice-box" style="margin-top:10px;"></div>
       <div id="rebel-list" style="margin-top:12px;"></div>
     </div>
   </section>
 </div>
 
 <script>
+const STORAGE_KEY = "aula_visual_jcyl_v11_state";
 const state = {
   xp: 0,
+  record60: 0,
   streak: 0,
-  hits: 0,
   rebeldes: [],
+  mIdx: 0,
+  sIdx: 0,
+  sCurrent: [],
+  iIdx: 0,
   tIdx: 0,
   cIdx: 0,
   eIdx: 0,
@@ -359,106 +444,190 @@ const state = {
   fFlipped: false
 };
 
-const trivialQuestions = [
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      xp: state.xp,
+      record60: state.record60,
+      streak: state.streak,
+      rebeldes: state.rebeldes
+    }));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed.xp === "number") state.xp = parsed.xp;
+    if (typeof parsed.record60 === "number") state.record60 = parsed.record60;
+    if (typeof parsed.streak === "number") state.streak = parsed.streak;
+    if (Array.isArray(parsed.rebeldes)) state.rebeldes = parsed.rebeldes;
+  } catch (e) {}
+}
+
+const mitosData = [
   {
-    cat: "Prevención de Riesgos",
-    q: "¿Es cierto que el equipo de protección individual (EPI) debe utilizarse siempre como primera opción antes que las medidas de protección colectiva?",
-    opts: [
-      "Verdadero: el EPI es siempre la primera barrera.",
-      "Trampa: la protección colectiva es prioritaria; el EPI se usa cuando los riesgos no se pueden evitar o limitar suficientemente por medios colectivos.",
-      "Falso: los EPI nunca son obligatorios en centros públicos."
-    ],
-    ans: 1,
-    exp: "¡Trampa cazada! La prioridad preventiva sitúa las medidas colectivas por delante del EPI."
+    tag: "Prevención",
+    q: "Si llevo guantes o equipo de protección individual, ya no importa cómo sea la postura al levantar una carga pesada.",
+    isMito: true,
+    exp: "¡Mito! El EPI no sustituye a una buena ergonomía postural ni a una carga manejable."
   },
   {
-    cat: "Manipulación de Cargas",
-    q: "Al levantar una caja pesada del suelo, ¿qué postura protege mejor la columna?",
+    tag: "Orden y Seguridad",
+    q: "Mantener despejados los accesos a extintores, salidas y zonas de paso reduce riesgos en emergencias y traslados.",
+    isMito: false,
+    exp: "¡Realidad! Un acceso libre y visible es básico para actuar rápido y evitar tropiezos."
+  },
+  {
+    tag: "Preguntas Tipo Test",
+    q: "Cuando una opción de test incluye 'siempre' o 'nunca', conviene dudar y comprobar si hay excepciones.",
+    isMito: false,
+    exp: "¡Realidad! Las palabras absolutas son una pista clásica para revisar excepciones o límites."
+  }
+];
+
+const secuenciasData = [
+  {
+    title: "Ante un derrame líquido en una zona de paso:",
+    correct: [
+      "Avisar / señalizar la zona para evitar resbalones",
+      "Preparar los útiles adecuados según el tipo de vertido",
+      "Limpiar y secar dejando la superficie segura"
+    ],
+    shuffled: [
+      "Limpiar y secar dejando la superficie segura",
+      "Avisar / señalizar la zona para evitar resbalones",
+      "Preparar los útiles adecuados según el tipo de vertido"
+    ],
+    exp: "¡Orden clavado! Primero proteger/avisar la zona, luego preparar el medio y finalmente dejarla limpia y seca."
+  },
+  {
+    title: "Al levantar una caja pesada desde el suelo:",
+    correct: [
+      "Acercar la carga al cuerpo y colocar los pies con buen apoyo",
+      "Flexionar rodillas manteniendo la espalda lo más recta posible",
+      "Elevar con las piernas sin girar bruscamente el tronco"
+    ],
+    shuffled: [
+      "Elevar con las piernas sin girar bruscamente el tronco",
+      "Acercar la carga al cuerpo y colocar los pies con buen apoyo",
+      "Flexionar rodillas manteniendo la espalda lo más recta posible"
+    ],
+    exp: "¡Muy bien! Preparar postura y acercar la carga antes de empujar con las piernas cuida la espalda."
+  }
+];
+
+const intrusosData = [
+  {
+    q: "¿Cuál de estos elementos es el INTRUSO en materia de buena manipulación manual de cargas?",
     opts: [
-      "Mantener las piernas rectas y doblar la cintura al máximo.",
-      "Girar el torso mientras subes la caja para ahorrar pasos.",
-      "Aproximar la carga al cuerpo, separar pies, flexionar rodillas y mantener la espalda lo más recta posible."
+      "Acercar la carga al cuerpo",
+      "Flexionar las rodillas",
+      "Girar bruscamente la cintura con peso",
+      "Mantener buena estabilidad de los pies"
     ],
     ans: 2,
-    exp: "¡Clásico de examen! Acercar la carga y usar las piernas reduce drásticamente el esfuerzo lumbar."
+    exp: "¡Intruso cazado! Girar bruscamente la cintura cargando peso es justo lo que hay que evitar."
   },
   {
-    cat: "Organización y Servicio",
-    q: "Si observas un derrame de líquido en una zona de paso concurrida, ¿qué conviene hacer?",
+    q: "¿Cuál de estas situaciones es el INTRUSO en un almacén o zona de trabajo ordenada?",
     opts: [
-      "Dejarlo para el final de la jornada si no es mucha cantidad.",
-      "Señalizar/advertir de inmediato y proceder a limpiarlo o avisar según protocolo para evitar resbalones.",
-      "Taparlo con cartones sueltos sin avisar."
+      "Pasillos libres de obstáculos",
+      "Cajas pesadas en zonas bajas estables",
+      "Etiquetas visibles y orden lógico",
+      "Material apilado tapando un extintor"
+    ],
+    ans: 3,
+    exp: "¡Exacto! Tapar o bloquear un extintor es el intruso peligroso de la lista."
+  }
+];
+
+const trivialQuestions = [
+  {
+    cat: "Prevención",
+    q: "¿Es cierto que el equipo de protección individual (EPI) debe usarse siempre como primera opción antes que la protección colectiva?",
+    opts: [
+      "Verdadero: el EPI va siempre primero.",
+      "Trampa: la protección colectiva es prioritaria; el EPI se usa cuando los riesgos no se evitan o limitan bastante por medios colectivos.",
+      "Falso: los EPI nunca se usan en centros públicos."
     ],
     ans: 1,
-    exp: "¡Bien visto! Los resbalones y caídas en zonas de paso son un accidente típico que se evita actuando rápido y señalizando."
+    exp: "¡Trampa cazada! La prioridad preventiva sitúa la protección colectiva por delante del EPI."
   },
   {
-    cat: "Trampa de Palabras Absolutas",
-    q: "En preguntas tipo test, una afirmación que dice que un procedimiento 'nunca admite excepciones en ninguna circunstancia' suele ser...",
+    cat: "Cargas",
+    q: "Al levantar una caja pesada del suelo, ¿qué postura protege mejor la espalda?",
     opts: [
-      "Una pista para desconfiar y revisar si existen situaciones urgentes, normativas o de seguridad previstas.",
-      "Automáticamente verdadera en el 100% de los casos.",
-      "Una norma sin relación con el temario."
+      "Piernas rectas y doblar la cintura al máximo.",
+      "Girar el torso mientras subes la caja.",
+      "Aproximar la carga al cuerpo, flexionar rodillas y mantener la espalda recta dentro de lo posible."
+    ],
+    ans: 2,
+    exp: "¡Clásico! Acercar la carga y usar las piernas reduce el esfuerzo lumbar."
+  },
+  {
+    cat: "Trampas de Test",
+    q: "En preguntas tipo test, una afirmación que dice que un procedimiento 'nunca admite excepciones en ningún caso' suele ser...",
+    opts: [
+      "Una pista para desconfiar y revisar si existen situaciones urgentes o excepciones previstas.",
+      "Automáticamente cierta en el 100% de los casos.",
+      "Una regla sin relación con el temario."
     ],
     ans: 0,
-    exp: "¡Ojo clínico! Las palabras absolutas ('siempre', 'nunca', 'únicamente') son un clásico radar de trampas."
+    exp: "¡Radar activado! Las palabras absolutas suelen esconder excepciones o matices."
   }
 ];
 
 const cazaCasos = [
   {
-    escena: "En el almacén del centro: 1) Las cajas más pesadas están en las baldas bajas. 2) Hay una escalera de mano apoyada frente a un extintor. 3) Los pasillos de circulación están despejados.",
+    escena: "En el almacén: 1) Cajas pesadas en baldas bajas. 2) Una escalera apoyada delante de un extintor. 3) Pasillos despejados.",
     opts: [
-      "El error es el punto 1: lo pesado debe ir arriba.",
-      "El error es el punto 2: obstaculizar o dificultar el acceso a equipos de extinción/emergencia es un fallo de seguridad.",
-      "No hay ningún error en la escena."
+      "El error es el punto 1.",
+      "El error es el punto 2: obstaculizar un extintor es un fallo de seguridad.",
+      "No hay ningún error."
     ],
     ans: 1,
-    exp: "¡Detective acertado! Nunca se deben bloquear extintores, bocas de incendio ni salidas."
+    exp: "¡Detective acertado! Nunca se deben bloquear extintores ni salidas."
   },
   {
-    escena: "Durante el traslado de material: 1) Se revisa que el recorrido no tenga obstáculos. 2) Se transporta una pila tan alta que impide ver hacia adelante. 3) Se pide ayuda si el bulto es voluminoso o pesado.",
+    escena: "Traslado de material: 1) Revisar el recorrido. 2) Llevar una pila tan alta que impide ver hacia adelante. 3) Pedir ayuda si pesa o abulta mucho.",
     opts: [
-      "El error es el punto 2: llevar una carga que impide la visibilidad aumenta el riesgo de tropiezos y choques.",
-      "El error es el punto 3: pedir ayuda siempre está prohibido.",
-      "El error es el punto 1: no hace falta mirar el recorrido."
+      "El error es el punto 2: perder visibilidad frontal aumenta el riesgo de tropiezos y choques.",
+      "El error es el punto 3.",
+      "El error es el punto 1."
     ],
     ans: 0,
-    exp: "¡Exacto! Perder la visibilidad frontal al cargar es un fallo directo de seguridad."
+    exp: "¡Exacto! Ver por dónde vas al cargar es clave para evitar accidentes."
   }
 ];
 
 const flashcards = [
   {
-    tag: "REGLA DE ORO · PREVENCIÓN",
-    q: "¿Qué orden lógico manda en seguridad?",
-    a: "Primero evitar riesgos, evaluar lo que no se pueda evitar, combatir en origen y priorizar protección colectiva antes que EPI."
+    tag: "NO CONFUNDIR · PREVENCIÓN",
+    q: "¿Colectiva o EPI primero?",
+    a: "Primero evitar/evaluar y priorizar protección colectiva; el EPI complementa o protege cuando no basta lo colectivo."
   },
   {
-    tag: "REGLA DE ORO · POSTURA",
-    q: "¿Cuál es el error más repetido al mover cargas?",
-    a: "Girar el tronco con carga en las manos y alejar el bulto del cuerpo."
+    tag: "NO CONFUNDIR · CARGAS",
+    q: "¿Cuál es el gesto más arriesgado al mover cajas?",
+    a: "Girar el tronco con la carga separada del cuerpo en vez de mover los pies y acercar el bulto."
   },
   {
-    tag: "REGLA DE ORO · EXAMEN TEST",
-    q: "¿Cómo ganar segundos en preguntas largas?",
-    a: "Subraya mentalmente el verbo principal, las negaciones ('no', 'excepto') y las palabras extremas ('siempre', 'ningún')."
+    tag: "NO CONFUNDIR · EXAMEN",
+    q: "¿Qué palabras piden doble lectura en un test?",
+    a: "'Siempre', 'nunca', 'únicamente', 'exclusivamente' y las negaciones ('no', 'excepto')."
   }
 ];
 
 function updateHUD() {
   document.getElementById("xp-val").textContent = state.xp;
+  document.getElementById("record-val").textContent = `${state.record60} 🏆`;
   document.getElementById("streak-val").textContent = `${state.streak} 🔥`;
   document.getElementById("rebel-val").textContent = `${state.rebeldes.length} 🎯`;
-  document.getElementById("hits-val").textContent = `${state.hits} ✅`;
-
-  let badge = "Nivel 1 · Novato/a con ganas";
-  if (state.xp >= 180) badge = "Nivel 4 · Leyenda del Servicio 🏆";
-  else if (state.xp >= 110) badge = "Nivel 3 · Cazatrampos Pro ⚡";
-  else if (state.xp >= 50) badge = "Nivel 2 · Explorador/a Ágil 🌟";
-  document.getElementById("level-badge").textContent = badge;
   renderRebeldes();
+  saveState();
 }
 
 function addRebelde(item) {
@@ -471,6 +640,133 @@ function removeRebelde(qText) {
   state.rebeldes = state.rebeldes.filter(r => r.q !== qText);
 }
 
+function renderMito() {
+  const item = mitosData[state.mIdx % mitosData.length];
+  document.getElementById("mito-tag").textContent = item.tag;
+  document.getElementById("mito-q").textContent = item.q;
+  const fb = document.getElementById("mito-fb");
+  fb.className = "feedback";
+  fb.textContent = "";
+
+  const handle = (userSaysMito) => {
+    const ok = userSaysMito === item.isMito;
+    if (ok) {
+      state.xp += 15;
+      state.streak += 1;
+      removeRebelde(item.q);
+      fb.className = "feedback show ok";
+      fb.textContent = `✅ ${item.exp} (+15 XP)`;
+    } else {
+      state.streak = 0;
+      addRebelde({ cat: item.tag, q: item.q, exp: item.exp });
+      fb.className = "feedback show ko";
+      fb.textContent = `❌ ${item.exp} (Añadida a Fallos Rebeldes)`;
+    }
+    updateHUD();
+  };
+
+  document.getElementById("mito-btn-mito").onclick = () => handle(true);
+  document.getElementById("mito-btn-real").onclick = () => handle(false);
+}
+
+function renderSecuencia() {
+  const item = secuenciasData[state.sIdx % secuenciasData.length];
+  state.sCurrent = [...item.shuffled];
+  document.getElementById("seq-title").textContent = item.title;
+  document.getElementById("seq-fb").className = "feedback";
+  drawSeqList();
+}
+
+function drawSeqList() {
+  const list = document.getElementById("seq-list");
+  list.innerHTML = "";
+  state.sCurrent.forEach((step, idx) => {
+    const row = document.createElement("div");
+    row.className = "seq-item";
+    const span = document.createElement("span");
+    span.textContent = `${idx + 1}. ${step}`;
+    const moves = document.createElement("div");
+    moves.className = "seq-move";
+
+    const up = document.createElement("button");
+    up.className = "mini-btn";
+    up.textContent = "⬆️";
+    up.onclick = () => {
+      if (idx > 0) {
+        [state.sCurrent[idx - 1], state.sCurrent[idx]] = [state.sCurrent[idx], state.sCurrent[idx - 1]];
+        drawSeqList();
+      }
+    };
+
+    const down = document.createElement("button");
+    down.className = "mini-btn";
+    down.textContent = "⬇️";
+    down.onclick = () => {
+      if (idx < state.sCurrent.length - 1) {
+        [state.sCurrent[idx + 1], state.sCurrent[idx]] = [state.sCurrent[idx], state.sCurrent[idx + 1]];
+        drawSeqList();
+      }
+    };
+
+    moves.appendChild(up);
+    moves.appendChild(down);
+    row.appendChild(span);
+    row.appendChild(moves);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("seq-check").onclick = () => {
+  const item = secuenciasData[state.sIdx % secuenciasData.length];
+  const fb = document.getElementById("seq-fb");
+  const ok = item.correct.every((val, i) => val === state.sCurrent[i]);
+  if (ok) {
+    state.xp += 20;
+    state.streak += 1;
+    fb.className = "feedback show ok";
+    fb.textContent = `🧩 ${item.exp} (+20 XP)`;
+  } else {
+    state.streak = 0;
+    fb.className = "feedback show ko";
+    fb.textContent = `❌ Aún no está en orden. Pista: ${item.exp}`;
+  }
+  updateHUD();
+};
+
+function renderIntruso() {
+  const item = intrusosData[state.iIdx % intrusosData.length];
+  document.getElementById("intruso-q").textContent = item.q;
+  const opts = document.getElementById("intruso-opts");
+  const fb = document.getElementById("intruso-fb");
+  opts.innerHTML = "";
+  fb.className = "feedback";
+
+  item.opts.forEach((txt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      opts.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      if (idx === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 15;
+        state.streak += 1;
+        removeRebelde(item.q);
+        fb.className = "feedback show ok";
+        fb.textContent = `🕵️‍♂️ ${item.exp} (+15 XP)`;
+      } else {
+        btn.classList.add("wrong");
+        state.streak = 0;
+        addRebelde({ cat: "El Intruso", q: item.q, exp: item.exp });
+        fb.className = "feedback show ko";
+        fb.textContent = `❌ ${item.exp} (Añadida a Fallos Rebeldes)`;
+      }
+      updateHUD();
+    };
+    opts.appendChild(btn);
+  });
+}
+
 function renderTrivial() {
   const item = trivialQuestions[state.tIdx % trivialQuestions.length];
   document.getElementById("trivial-cat").textContent = item.cat;
@@ -479,7 +775,6 @@ function renderTrivial() {
   const fbEl = document.getElementById("trivial-fb");
   optsEl.innerHTML = "";
   fbEl.className = "feedback";
-  fbEl.textContent = "";
 
   item.opts.forEach((txt, idx) => {
     const btn = document.createElement("button");
@@ -492,7 +787,6 @@ function renderTrivial() {
         btn.classList.add("correct");
         state.xp += 15;
         state.streak += 1;
-        state.hits += 1;
         removeRebelde(item.q);
         fbEl.className = "feedback show ok";
         fbEl.textContent = `✅ ${item.exp} (+15 XP)`;
@@ -502,7 +796,7 @@ function renderTrivial() {
         state.streak = 0;
         addRebelde(item);
         fbEl.className = "feedback show ko";
-        fbEl.textContent = `❌ Casi. ${item.exp} (Guardada en Fallos Rebeldes)`;
+        fbEl.textContent = `❌ ${item.exp} (Guardada en Fallos Rebeldes)`;
       }
       updateHUD();
     };
@@ -512,7 +806,7 @@ function renderTrivial() {
 
 function renderCaza() {
   const item = cazaCasos[state.cIdx % cazaCasos.length];
-  document.getElementById("caza-escena").innerHTML = `<strong>Escena del centro:</strong><br>${item.escena}`;
+  document.getElementById("caza-escena").innerHTML = `<strong>Escena:</strong><br>${item.escena}`;
   const optsEl = document.getElementById("caza-opts");
   const fbEl = document.getElementById("caza-fb");
   optsEl.innerHTML = "";
@@ -528,9 +822,8 @@ function renderCaza() {
         btn.classList.add("correct");
         state.xp += 25;
         state.streak += 1;
-        state.hits += 1;
         fbEl.className = "feedback show ok";
-        fbEl.textContent = `🕵️ ${item.exp} (+25 XP)`;
+        fbEl.textContent = `🚨 ${item.exp} (+25 XP)`;
       } else {
         btn.classList.add("wrong");
         state.streak = 0;
@@ -560,22 +853,22 @@ function renderExpress() {
       if (idx === item.ans) {
         btn.classList.add("correct");
         state.xp += 10;
-        state.hits += 1;
         state.eHits += 1;
+        if (state.eHits > state.record60) state.record60 = state.eHits;
         removeRebelde(item.q);
         fbEl.className = "feedback show ok";
-        fbEl.textContent = `⚡ ¡Rápido y bien! (+10 XP)`;
+        fbEl.textContent = `⚡ ¡Bien! (+10 XP)`;
       } else {
         btn.classList.add("wrong");
         addRebelde(item);
         fbEl.className = "feedback show ko";
-        fbEl.textContent = `⚡ ¡Fallito! Enviada a Fallos Rebeldes.`;
+        fbEl.textContent = `⚡ A Fallos Rebeldes.`;
       }
       updateHUD();
       setTimeout(() => {
         state.eIdx += 1;
         renderExpress();
-      }, 550);
+      }, 450);
     };
     optsEl.appendChild(btn);
   });
@@ -585,13 +878,13 @@ function renderFlashcard() {
   const card = flashcards[state.fIdx % flashcards.length];
   document.getElementById("flash-tag").textContent = card.tag;
   document.getElementById("flash-text").textContent = state.fFlipped ? card.a : card.q;
-  document.getElementById("flash-hint").textContent = state.fFlipped ? "Regla de oro visible · Toca para volver a la pregunta 🔄" : "Toca para girar 🔄";
+  document.getElementById("flash-hint").textContent = state.fFlipped ? "Respuesta visible · Toca para girar 🔄" : "Toca para ver la regla 🔄";
 }
 
 function renderRebeldes() {
   const box = document.getElementById("rebel-list");
   if (!state.rebeldes.length) {
-    box.innerHTML = `<p class="muted">🎉 ¡De momento no tienes fallos rebeldes pendientes! Si fallas alguna pregunta en Trivial o 60s Exprés, aparecerá aquí para que le ganes la revancha.</p>`;
+    box.innerHTML = `<p class="muted">🎉 ¡Cero fallos rebeldes pendientes! Si fallas alguno, aparecerá aquí para darle revancha.</p>`;
     return;
   }
   box.innerHTML = state.rebeldes.map((r, i) => `
@@ -603,6 +896,29 @@ function renderRebeldes() {
   `).join("");
 }
 
+document.getElementById("rebel-practice-btn").onclick = () => {
+  const pBox = document.getElementById("rebel-practice-box");
+  if (!state.rebeldes.length) {
+    pBox.innerHTML = `<p class="muted">No tienes fallos rebeldes ahora mismo. ¡Sigue así!</p>`;
+    return;
+  }
+  const r = state.rebeldes[0];
+  pBox.innerHTML = `
+    <div class="card" style="background:#f5f3ff; border-color:#ddd6fe;">
+      <strong>Revancha rápida:</strong>
+      <p style="margin-top:6px;">${r.q}</p>
+      <p class="muted" style="margin-top:6px;"><strong>Solución:</strong> ${r.exp}</p>
+      <button class="btn btn-teal" style="margin-top:10px;" id="rebel-clear-one">✅ Ya la domino (+15 XP)</button>
+    </div>
+  `;
+  document.getElementById("rebel-clear-one").onclick = () => {
+    removeRebelde(r.q);
+    state.xp += 15;
+    pBox.innerHTML = "";
+    updateHUD();
+  };
+};
+
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -612,6 +928,9 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
+document.getElementById("mito-next").onclick = () => { state.mIdx += 1; renderMito(); };
+document.getElementById("seq-next").onclick = () => { state.sIdx += 1; renderSecuencia(); };
+document.getElementById("intruso-next").onclick = () => { state.iIdx += 1; renderIntruso(); };
 document.getElementById("trivial-next").onclick = () => { state.tIdx += 1; renderTrivial(); };
 document.getElementById("caza-next").onclick = () => { state.cIdx += 1; renderCaza(); };
 
@@ -627,7 +946,7 @@ document.getElementById("start-timer-btn").onclick = () => {
     if (state.timerSec <= 0) {
       clearInterval(state.timerId);
       document.getElementById("timer-display").textContent = "¡Tiempo!";
-      document.getElementById("express-q").textContent = `¡Ronda terminada! Conseguiste ${state.eHits} aciertos en 60 segundos.`;
+      document.getElementById("express-q").textContent = `¡Ronda terminada! Aciertos: ${state.eHits} · Récord: ${state.record60}.`;
       document.getElementById("express-opts").innerHTML = "";
     }
   }, 1000);
@@ -657,6 +976,10 @@ document.getElementById("flash-prev").onclick = () => {
   renderFlashcard();
 };
 
+loadState();
+renderMito();
+renderSecuencia();
+renderIntruso();
 renderTrivial();
 renderCaza();
 renderFlashcard();
