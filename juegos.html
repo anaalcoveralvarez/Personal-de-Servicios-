@@ -282,8 +282,31 @@
 </header>
 
 <div class="container">
+
+<section class="panel active" id="tab-coche-carril" style="margin-bottom:16px;">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <div>
+        <span class="badge" style="background:var(--primary-soft);color:var(--primary);padding:4px 10px;border-radius:999px;font-size:0.76rem;font-weight:800;">🚗 Conducción · Izquierda / Derecha</span>
+        <h2 style="margin-top:6px;font-size:1.12rem;color:var(--ink);">Patrulla en Carretera (Izquierda y Derecha)</h2>
+      </div>
+      <span id="coche-hud" style="background:#f1f5f9;color:#0f172a;font-weight:800;font-size:0.82rem;padding:6px 11px;border-radius:10px;">Puntos: 0 · Fallos: 0/3</span>
+    </div>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:10px;">
+      Mueve el coche a la <b>izquierda</b> o a la <b>derecha</b> (tocando a los lados del carril o con los botones). Recoge <b>buenas prácticas</b> y esquiva <b>riesgos/trampas</b>.
+    </p>
+    <canvas id="canvas-coche-lr" width="760" height="240" style="width:100%;height:230px;border-radius:14px;border:1.5px solid #cbd5e1;background:#eef6ff;display:block;touch-action:none;"></canvas>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;">
+      <button type="button" id="coche-btn-izq" style="border:none;background:#2563eb;color:#fff;font-weight:800;font-size:0.84rem;padding:9px 14px;border-radius:10px;cursor:pointer;">⬅️ Izquierda</button>
+      <button type="button" id="coche-btn-der" style="border:none;background:#2563eb;color:#fff;font-weight:800;font-size:0.84rem;padding:9px 14px;border-radius:10px;cursor:pointer;">➡️ Derecha</button>
+      <button type="button" id="coche-btn-start" style="border:none;background:#0f766e;color:#fff;font-weight:800;font-size:0.84rem;padding:9px 14px;border-radius:10px;cursor:pointer;">▶️ Iniciar / Reiniciar</button>
+      <span id="coche-msg" style="font-size:0.82rem;font-weight:700;color:#0f766e;"></span>
+    </div>
+  </div>
+</section>
+
+
   <div class="tabs">
-    <button class="tab-btn active" data-tab="temario-visual">🧠 Temario Visual (11)</button>
     <button class="tab-btn" data-tab="mito">🔮 Mito o Realidad (16)</button>
     <button class="tab-btn" data-tab="secuencia">🧩 Secuencias (15)</button>
     <button class="tab-btn" data-tab="intruso">🕵️‍♂️ El Intruso (16)</button>
@@ -295,56 +318,6 @@
   </div>
 
   <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
-  <section class="panel active" id="tab-temario-visual">
-    <div class="card">
-      <div class="card-title">🧠 Mapa Visual de los 11 Temas (Comunes + Específicos)</div>
-      <p class="muted">Cada tema resumido en formato visual con icono, ancla mental, secuencia clave y trampa típica para repasar de un vistazo.</p>
-      <div class="filter-bar">
-        <button class="btn btn-primary" id="filter-todos">Todos (11)</button>
-        <button class="btn btn-soft" id="filter-comunes">Comunes (4)</button>
-        <button class="btn btn-soft" id="filter-especificos">Específicos (7)</button>
-      </div>
-      <div class="tema-grid" id="temario-visual-grid"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">🪧 Panel Visual Rápido: Iconos y Reglas de Oro en Servicio</div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Bloque / Área</th>
-              <th>Ancla Visual</th>
-              <th>Qué fijar en la memoria</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Común 1–2</strong></td>
-              <td>🏛️ CE 1978 · 📜 Estatuto CyL · ⚙️ Junta</td>
-              <td>Marco constitucional, autonomía de Castilla y León y organización administrativa.</td>
-            </tr>
-            <tr>
-              <td><strong>Común 3–4</strong></td>
-              <td>👥 TREBEP / Convenio · 🛡️ PRL / Igualdad</td>
-              <td>Derechos, deberes y organización del personal, prevención y trato igualitario.</td>
-            </tr>
-            <tr>
-              <td><strong>Específicos 1–3</strong></td>
-              <td>🧺 Lavado/Plancha · 🧹 Limpieza · 🍽️ Comedor</td>
-              <td>Clasificación y etiquetas textiles, higiene de superficies y servicio/puesta a punto.</td>
-            </tr>
-            <tr>
-              <td><strong>Específicos 4–7</strong></td>
-              <td>🚨 PAS/Cargas · 🏷️ Etiquetas/Residuos · 🥗 Alimentos</td>
-              <td>Seguridad laboral y emergencias, gestión de residuos y manipuladores de alimentos.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <!-- 1. MITO O REALIDAD (16) -->
   <section class="panel" id="tab-mito">
     <div class="card">
@@ -663,53 +636,21 @@ function loadState() {
   } catch (e) {}
 }
 
-function renderTemarioVisual() {
-  const grid = document.getElementById("temario-visual-grid");
-  const filtered = temarioVisualData.filter(item => {
-    if (state.temaFilter === "comunes") return item.tipo === "comun";
-    if (state.temaFilter === "especificos") return item.tipo === "especifico";
-    return true;
-  });
 
-  grid.innerHTML = filtered.map(t => `
-    <div class="tema-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <span class="pill ${t.tipo === "comun" ? "pill-blue" : "pill-teal"}">${t.badge}</span>
-        <span style="font-size:1.3rem;">${t.icono}</span>
-      </div>
-      <h3 style="font-size:0.98rem; font-weight:800;">${t.titulo}</h3>
-      <p class="muted" style="font-size:0.84rem;">${t.idea}</p>
-      <div class="mapa-pasos">
-        ${t.pasos.map(p => `<span class="paso-chip">${p}</span>`).join(" ➡️ ")}
-      </div>
-      <p style="font-size:0.8rem; color:#881337; background:#fff1f2; padding:7px 9px; border-radius:10px;">
-        <strong>Ojo a la trampa:</strong> ${t.trampa}
-      </p>
-    </div>
-  `).join("");
-}
 
-document.getElementById("filter-todos").onclick = () => {
-  state.temaFilter = "todos";
-  document.getElementById("filter-todos").className = "btn btn-primary";
-  document.getElementById("filter-comunes").className = "btn btn-soft";
-  document.getElementById("filter-especificos").className = "btn btn-soft";
-  renderTemarioVisual();
-};
+
 document.getElementById("filter-comunes").onclick = () => {
   state.temaFilter = "comunes";
   document.getElementById("filter-todos").className = "btn btn-soft";
   document.getElementById("filter-comunes").className = "btn btn-primary";
   document.getElementById("filter-especificos").className = "btn btn-soft";
-  renderTemarioVisual();
-};
+  };
 document.getElementById("filter-especificos").onclick = () => {
   state.temaFilter = "especificos";
   document.getElementById("filter-todos").className = "btn btn-soft";
   document.getElementById("filter-comunes").className = "btn btn-soft";
   document.getElementById("filter-especificos").className = "btn btn-primary";
-  renderTemarioVisual();
-};
+  };
 
 const mitosData = [
   { tag: "Prevención", q: "Si llevo guantes o equipo de protección individual, ya no importa cómo sea la postura al levantar una carga pesada.", isMito: true, exp: "¡Mito! El EPI no sustituye a una buena postura ni a una manipulación segura." },
@@ -1197,7 +1138,6 @@ document.getElementById("flash-prev").onclick = () => {
 };
 
 loadState();
-renderTemarioVisual();
 renderMito();
 renderSecuencia();
 renderIntruso();
@@ -1291,6 +1231,204 @@ updateHUD();
       }
     });
   });
+})();
+</script>
+
+
+<script id="script-coche-lr-v23">
+(function() {
+  var canvas = document.getElementById("canvas-coche-lr");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var hud = document.getElementById("coche-hud");
+  var msg = document.getElementById("coche-msg");
+
+  // 3 columnas horizontales (izquierda, centro, derecha) en pista clara
+  var colsX = [190, 380, 570];
+  var state = {
+    running: false,
+    col: 1,
+    pts: 0,
+    hits: 0,
+    items: [],
+    frame: 0
+  };
+
+  var buenos = ["PAS", "LIMPIA", "CARGA OK", "SEPARA"];
+  var malos = ["LEJÍA+AMON", "ASCENSOR", "GIRO BRUSCO", "CRUDO+COC"];
+
+  function syncHud() {
+    if (hud) hud.textContent = "Puntos: " + state.pts + " · Fallos: " + state.hits + "/3";
+  }
+
+  function startGame() {
+    state.running = true;
+    state.col = 1;
+    state.pts = 0;
+    state.hits = 0;
+    state.items = [];
+    state.frame = 0;
+    if (msg) msg.textContent = "¡En marcha! Esquiva lo rojo y recoge lo verde.";
+    syncHud();
+    if (window.sfx) window.sfx.clic();
+  }
+
+  function moveLeft() {
+    state.col = Math.max(0, state.col - 1);
+    if (!state.running) startGame();
+    else if (window.sfx) window.sfx.clic();
+  }
+
+  function moveRight() {
+    state.col = Math.min(2, state.col + 1);
+    if (!state.running) startGame();
+    else if (window.sfx) window.sfx.clic();
+  }
+
+  var bIzq = document.getElementById("coche-btn-izq");
+  var bDer = document.getElementById("coche-btn-der");
+  var bStart = document.getElementById("coche-btn-start");
+  if (bIzq) bIzq.addEventListener("click", moveLeft);
+  if (bDer) bDer.addEventListener("click", moveRight);
+  if (bStart) bStart.addEventListener("click", startGame);
+
+  window.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowLeft") moveLeft();
+    else if (e.key === "ArrowRight") moveRight();
+  });
+
+  canvas.addEventListener("pointerdown", function(e) {
+    var rect = canvas.getBoundingClientRect();
+    var relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+    if (relX < canvas.width * 0.42) moveLeft();
+    else if (relX > canvas.width * 0.58) moveRight();
+    else if (!state.running) startGame();
+  });
+
+  function drawRoad() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Fondo claro de campo / acera suave
+    ctx.fillStyle = "#e0f2fe";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Calzada clara gris-azulada
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(105, 0, canvas.width - 210, canvas.height);
+
+    // Bordes de calzada
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(105, 0, canvas.width - 210, canvas.height);
+
+    // Líneas divisorias de carril
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([12, 12]);
+    var offset = (state.frame * 4) % 24;
+    [285, 475].forEach(function(lx) {
+      ctx.beginPath();
+      ctx.moveTo(lx, -24 + offset);
+      ctx.lineTo(lx, canvas.height + 24);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+
+  function drawCar(x, y) {
+    // Carrocería azul clara/intensa con buen contraste sobre pista blanca
+    ctx.fillStyle = "#1d4ed8";
+    ctx.beginPath();
+    ctx.roundRect(x - 24, y - 30, 48, 60, 10);
+    ctx.fill();
+
+    // Parabrisas turquesa
+    ctx.fillStyle = "#99f6e4";
+    ctx.beginPath();
+    ctx.roundRect(x - 17, y - 16, 34, 18, 5);
+    ctx.fill();
+
+    // Ruedas
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(x - 28, y - 20, 5, 14);
+    ctx.fillRect(x + 23, y - 20, 5, 14);
+    ctx.fillRect(x - 28, y + 8, 5, 14);
+    ctx.fillRect(x + 23, y + 8, 5, 14);
+  }
+
+  function tick() {
+    drawRoad();
+
+    if (state.running) {
+      state.frame++;
+      if (state.frame % 48 === 0) {
+        var cIdx = Math.floor(Math.random() * 3);
+        var isGood = Math.random() > 0.44;
+        var label = isGood
+          ? buenos[Math.floor(Math.random() * buenos.length)]
+          : malos[Math.floor(Math.random() * malos.length)];
+        state.items.push({
+          col: cIdx,
+          y: -24,
+          vy: 3.6 + Math.min(3.2, state.pts * 0.06),
+          good: isGood,
+          label: label
+        });
+      }
+
+      for (var i = state.items.length - 1; i >= 0; i--) {
+        var it = state.items[i];
+        it.y += it.vy;
+        var ix = colsX[it.col];
+
+        ctx.fillStyle = it.good ? "#dcfce7" : "#ffe4e6";
+        ctx.strokeStyle = it.good ? "#16a34a" : "#e11d48";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(ix - 44, it.y - 14, 88, 28, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = it.good ? "#166534" : "#9f1239";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(it.label, ix, it.y + 4);
+
+        var carY = canvas.height - 46;
+        if (it.col === state.col && Math.abs(it.y - carY) < 34) {
+          if (it.good) {
+            state.pts += 10;
+            if (msg) msg.textContent = "✅ ¡Bien! +10 puntos (" + it.label + ")";
+            if (window.sfx) window.sfx.acierto();
+          } else {
+            state.hits += 1;
+            if (msg) msg.textContent = "⚠️ Ojo al fallo: " + it.label;
+            if (window.sfx) window.sfx.fallo();
+            if (state.hits >= 3) {
+              state.running = false;
+              if (msg) msg.textContent = "Fin de carrera (3 fallos). Pulsa Iniciar para repetir.";
+            }
+          }
+          syncHud();
+          state.items.splice(i, 1);
+          continue;
+        }
+
+        if (it.y > canvas.height + 30) {
+          state.items.splice(i, 1);
+        }
+      }
+    } else {
+      ctx.fillStyle = "#172033";
+      ctx.font = "bold 14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Toca Izquierda / Derecha o pulsa Iniciar para conducir", canvas.width / 2, 92);
+    }
+
+    drawCar(colsX[state.col], canvas.height - 46);
+    requestAnimationFrame(tick);
+  }
+
+  tick();
 })();
 </script>
 

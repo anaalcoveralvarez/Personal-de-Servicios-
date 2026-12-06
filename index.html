@@ -1838,5 +1838,141 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 })();
 </script>
 
+
+<div id="temario-visual-aula-v23" style="max-width:960px;margin:14px auto;padding:0 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="background:#ffffff;border:1.5px solid #e2e8f0;border-radius:18px;padding:15px 16px;box-shadow:0 6px 18px rgba(23,32,51,0.06);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div>
+        <div style="font-size:1.05rem;font-weight:800;color:#172033;">🧠 Temario Visual en el Aula (11 Temas)</div>
+        <div style="font-size:0.82rem;color:#5a6782;">Filtra por bloque y repasa las claves visuales de cada tema directamente en el aula.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" id="aula-tv-todos" style="border:none;background:#2563eb;color:#fff;font-weight:800;font-size:0.78rem;padding:6px 11px;border-radius:9px;cursor:pointer;">Todos (11)</button>
+        <button type="button" id="aula-tv-comunes" style="border:1px solid #cbd5e1;background:#f8fafc;color:#172033;font-weight:800;font-size:0.78rem;padding:6px 11px;border-radius:9px;cursor:pointer;">Comunes (4)</button>
+        <button type="button" id="aula-tv-especificos" style="border:1px solid #cbd5e1;background:#f8fafc;color:#172033;font-weight:800;font-size:0.78rem;padding:6px 11px;border-radius:9px;cursor:pointer;">Específicos (7)</button>
+      </div>
+    </div>
+    <div id="aula-tv-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
+  </div>
+</div>
+
+
+<script id="script-temario-visual-aula-v23">
+(function() {
+  var tarjetas = [
+    { b: "comun", tag: "Tema 1 · Común", t: "CE 1978 y Estatuto CyL", d: "Principios constitucionales, derechos y Estatuto de Autonomía (LO 14/2007)." },
+    { b: "comun", tag: "Tema 2 · Común", t: "Administración de CyL", d: "Organización de la Junta de Castilla y León y articulación de órganos." },
+    { b: "comun", tag: "Tema 3 · Común", t: "TREBEP y Convenio Laboral", d: "Estatuto básico del empleado público y convenio de personal laboral." },
+    { b: "comun", tag: "Tema 4 · Común", t: "PRL, Igualdad y Discapacidad", d: "Prevención de riesgos, igualdad efectiva, discapacidad y violencia de género." },
+    { b: "especifico", tag: "Tema 5 · Específico", t: "Lavado y Planchado de Ropa", d: "Clasificación por tejido/color/suciedad, lavado, secado y planchado." },
+    { b: "especifico", tag: "Tema 6 · Específico", t: "Limpieza de Instalaciones", d: "Preparación, EPI, limpiar primero y desinfectar después, orden y remate." },
+    { b: "especifico", tag: "Tema 7 · Específico", t: "Comedores y Servicio", d: "Montaje, servicio, recogida, orden y mantenimiento de accesos libres." },
+    { b: "especifico", tag: "Tema 8 · Específico", t: "PRL, PAS y Emergencias", d: "Manejo seguro de cargas, conducta PAS (Proteger, Avisar, Socorrer) y evacuación." },
+    { b: "especifico", tag: "Tema 9 · Específico", t: "Símbolos de Lavandería", d: "Pictogramas de lavado, blanqueo, secado, planchado y limpieza en seco." },
+    { b: "especifico", tag: "Tema 10 · Específico", t: "Etiquetado, Eco y Residuos", d: "Etiquetado químico, prohibición de mezclas peligrosas, dosificación y residuos." },
+    { b: "especifico", tag: "Tema 11 · Específico", t: "Higiene Alimentaria", d: "Higiene personal, evitar contaminación cruzada y conservación segura." }
+  ];
+
+  var filtro = "todos";
+  var grid = document.getElementById("aula-tv-grid");
+
+  function pintar() {
+    if (!grid) return;
+    var lista = tarjetas.filter(function(item) {
+      return filtro === "todos" || item.b === filtro;
+    });
+    grid.innerHTML = lista.map(function(item) {
+      var borderCol = item.b === "comun" ? "#2563eb" : "#0d9488";
+      var badgeBg = item.b === "comun" ? "#e8f0fe" : "#ccfbf1";
+      var badgeFg = item.b === "comun" ? "#1d4ed8" : "#0f766e";
+      return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid ' + borderCol + ';border-radius:12px;padding:10px 12px;">' +
+             '<span style="display:inline-block;background:' + badgeBg + ';color:' + badgeFg + ';font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:5px;">' + item.tag + '</span>' +
+             '<div style="font-size:0.9rem;font-weight:800;color:#172033;margin-bottom:3px;">' + item.t + '</div>' +
+             '<div style="font-size:0.8rem;color:#475569;">' + item.d + '</div>' +
+             '</div>';
+    }).join("");
+  }
+
+  function setActiveBtn(id) {
+    ["aula-tv-todos", "aula-tv-comunes", "aula-tv-especificos"].forEach(function(k) {
+      var el = document.getElementById(k);
+      if (!el) return;
+      if (k === id) {
+        el.style.background = "#2563eb";
+        el.style.color = "#ffffff";
+        el.style.border = "none";
+      } else {
+        el.style.background = "#f8fafc";
+        el.style.color = "#172033";
+        el.style.border = "1px solid #cbd5e1";
+      }
+    });
+  }
+
+  var bAll = document.getElementById("aula-tv-todos");
+  var bCom = document.getElementById("aula-tv-comunes");
+  var bEsp = document.getElementById("aula-tv-especificos");
+  if (bAll) bAll.addEventListener("click", function() { filtro = "todos"; setActiveBtn("aula-tv-todos"); pintar(); });
+  if (bCom) bCom.addEventListener("click", function() { filtro = "comunes"; setActiveBtn("aula-tv-comunes"); pintar(); });
+  if (bEsp) bEsp.addEventListener("click", function() { filtro = "especificos"; setActiveBtn("aula-tv-especificos"); pintar(); });
+
+  pintar();
+})();
+</script>
+
+
+<style id="pestana-juegos-garantizada-v24">
+  #btn-zona-juegos-jcyl,
+  .pestana-juegos-top-v24 {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    text-decoration: none !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+  }
+  #btn-zona-juegos-jcyl {
+    position: fixed !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 2147483647 !important;
+    background: #0f766e !important;
+    color: #ffffff !important;
+    font-size: 0.8rem !important;
+    line-height: 1 !important;
+    padding: 8px 12px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #ffffff !important;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35) !important;
+  }
+  .pestana-juegos-top-v24 {
+    background: #ffffff !important;
+    color: #0f766e !important;
+    font-size: 0.82rem !important;
+    padding: 6px 11px !important;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+</style>
+<a id="btn-zona-juegos-jcyl" href="juegos.html" title="Ir a la zona de juegos">🎮 Juegos</a>
+<script id="script-pestana-juegos-v24">
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    var topbar = document.querySelector("header .topbar, .topbar, header");
+    if (topbar && !document.getElementById("pestana-juegos-en-barra")) {
+      var a = document.createElement("a");
+      a.id = "pestana-juegos-en-barra";
+      a.href = "juegos.html";
+      a.className = "pestana-juegos-top-v24";
+      a.textContent = "🎮 Juegos";
+      topbar.appendChild(a);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
