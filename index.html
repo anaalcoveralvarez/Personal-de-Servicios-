@@ -559,6 +559,74 @@ body {
   }
 </style>
 
+
+<style id="fix-pestanas-sin-montarse-v39">
+  .tabs-bar, .main-tabs, .nav-tabs, [role="tablist"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    overflow: visible !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .tabs-bar button, .tabs-bar a,
+  .main-tabs button, .main-tabs a,
+  .nav-tabs button, .nav-tabs a,
+  .tab-btn, [role="tab"] {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    height: auto !important;
+    min-height: 38px !important;
+    line-height: 1.25 !important;
+    box-sizing: border-box !important;
+  }
+  .hero-badges {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+  }
+  .hero .pill, .hero .pill-btn {
+    max-width: 100% !important;
+    white-space: normal !important;
+    height: auto !important;
+    line-height: 1.25 !important;
+  }
+</style>
+
+
+<style id="fix-definitivo-pestanas-v40">
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .tabs-bar, .main-tabs, .nav-tabs, [role="tablist"], #tema-local-tabs-v34 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .tabs-bar > *, .main-tabs > *, .nav-tabs > *, [role="tablist"] > *, #tema-local-tabs-v34 > * {
+    flex: 1 1 130px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    height: auto !important;
+    min-height: 38px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+</style>
+
 </head>
 <body>
   <header class="hero">
@@ -2264,7 +2332,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 </script>
 
 
-<script id="script-pestanas-tema-y-croquis-v34">
+<script id="script-pestanas-tema-y-croquis-v38">
 (function() {
   var NOMBRES_TEMAS = {
     1: "CE 1978 y Estatuto CyL",
@@ -2382,31 +2450,66 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     }
   };
 
-  function detectarTemaActivo() {
-    var codeEl = document.getElementById("reader-code");
-    var titleEl = document.getElementById("reader-title");
-    var txt = ((codeEl && codeEl.textContent) || "") + " " + ((titleEl && titleEl.textContent) || "");
-    var m = txt.match(/Tema\s*(\d{1,2})/i);
+  var ultimoTemaDetectado = 1;
+
+  function extraerNumeroTemaDeTexto(txt) {
+    if (!txt) return null;
+    // Busca "Tema Común 1", "Tema Específico 4", "Tema 11", etc.
+    var m = txt.match(/(?:Tema(?:\s+(?:Com[uú]n|Espec[ií]fico))?\s*)(\d{1,2})/i);
     if (m) {
       var n = parseInt(m[1], 10);
       if (n >= 1 && n <= 11) return n;
     }
-    var activeItem = document.querySelector(".topic-list .active, .topic-item.active, [aria-selected='true']");
-    if (activeItem) {
-      var m2 = (activeItem.textContent || "").match(/(\d{1,2})/);
-      if (m2) {
-        var n2 = parseInt(m2[1], 10);
-        if (n2 >= 1 && n2 <= 11) return n2;
-      }
+    return null;
+  }
+
+  function detectarTemaActivo() {
+    var codeEl = document.getElementById("reader-code");
+    var titleEl = document.getElementById("reader-title");
+    var summaryEl = document.getElementById("reader-summary");
+
+    // 1) Prioridad máxima: lo que muestra el lector del tema activo en ese momento
+    var nCode = extraerNumeroTemaDeTexto(codeEl && codeEl.textContent);
+    if (nCode) {
+      ultimoTemaDetectado = nCode;
+      return nCode;
     }
-    return 1;
+
+    var nTitle = extraerNumeroTemaDeTexto(titleEl && titleEl.textContent);
+    if (nTitle) {
+      ultimoTemaDetectado = nTitle;
+      return nTitle;
+    }
+
+    // Coincidencia por título clave del tema
+    var tLower = ((titleEl && titleEl.textContent) || "").toLowerCase();
+    if (tLower) {
+      if (tLower.indexOf("constituci") !== -1 || tLower.indexOf("estatuto de autonom") !== -1) { ultimoTemaDetectado = 1; return 1; }
+      if (tLower.indexOf("administraci") !== -1 && tLower.indexOf("castilla y le") !== -1) { ultimoTemaDetectado = 2; return 2; }
+      if (tLower.indexOf("trebep") !== -1 || tLower.indexOf("convenio") !== -1 || tLower.indexOf("empleado p") !== -1) { ultimoTemaDetectado = 3; return 3; }
+      if (tLower.indexOf("igualdad") !== -1 || tLower.indexOf("discapacidad") !== -1) { ultimoTemaDetectado = 4; return 4; }
+      if (tLower.indexOf("lavado") !== -1 || tLower.indexOf("planchado") !== -1) { ultimoTemaDetectado = 5; return 5; }
+      if (tLower.indexOf("limpieza de instalaciones") !== -1 || (tLower.indexOf("limpieza") !== -1 && tLower.indexOf("superficies") !== -1)) { ultimoTemaDetectado = 6; return 6; }
+      if (tLower.indexOf("comedor") !== -1) { ultimoTemaDetectado = 7; return 7; }
+      if (tLower.indexOf("emergencia") !== -1 || tLower.indexOf("primeros auxilios") !== -1) { ultimoTemaDetectado = 8; return 8; }
+      if (tLower.indexOf("lavander") !== -1 || tLower.indexOf("símbolos") !== -1 || tLower.indexOf("simbolos") !== -1) { ultimoTemaDetectado = 9; return 9; }
+      if (tLower.indexOf("etiquetado") !== -1 || tLower.indexOf("residuos") !== -1 || tLower.indexOf("ecológica") !== -1 || tLower.indexOf("ecologica") !== -1) { ultimoTemaDetectado = 10; return 10; }
+      if (tLower.indexOf("alimentos") !== -1 || tLower.indexOf("higiene") !== -1) { ultimoTemaDetectado = 11; return 11; }
+    }
+
+    var nSum = extraerNumeroTemaDeTexto(summaryEl && summaryEl.textContent);
+    if (nSum) {
+      ultimoTemaDetectado = nSum;
+      return nSum;
+    }
+
+    return ultimoTemaDetectado || 1;
   }
 
   function construirTabsDeTema() {
     var reader = document.getElementById("topic-reader");
     if (!reader) return;
 
-    // Ocultamos el bloque global de las 11 tarjetas y el croquis flotante para que no corten la lectura del tema
     var tvGlobal = document.getElementById("temario-visual-aula-v23");
     if (tvGlobal) tvGlobal.style.display = "none";
     var croquisFlotante = document.getElementById("croquis-flotante-jcyl");
@@ -2440,10 +2543,10 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       '<ul style="margin:0 0 10px 18px;padding:0;font-size:0.85rem;color:#1e293b;">' +
         info.claves.map(function(c){ return '<li style="margin-bottom:4px;">' + c + '</li>'; }).join("") +
       '</ul>' +
-      '<div style="background:#fdf2f8;border-left:4px solid #db2777;padding:8px 11px;border-radius:8px;font-size:0.83rem;color:#831843;font-weight:700;margin-bottom:12px;">⚠️ Trampa típica de examen: ' + info.trampa + '</div>' +
+      '<div style="background:#fff7fb;border-left:4px solid #e11d74;padding:8px 11px;border-radius:8px;font-size:0.83rem;color:#831843;font-weight:700;margin-bottom:12px;">⚠️ Trampa típica de examen: ' + info.trampa + '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-        '<a href="juegos.html?tema=' + tNum + '" style="display:inline-flex;align-items:center;gap:6px;background:#db2777;color:#ffffff;text-decoration:none;font-weight:800;font-size:0.84rem;padding:8px 13px;border-radius:10px;">🎮 Jugar Tema ' + tNum + '</a>' +
-        '<button type="button" id="btn-volver-leer-tema-v34" style="border:1px solid #f472b6;background:#fdf2f8;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 13px;border-radius:10px;cursor:pointer;">📖 Volver a leer el tema</button>' +
+        '<a href="juegos.html?tema=' + tNum + '" style="display:inline-flex;align-items:center;gap:6px;background:#e11d74;color:#ffffff;text-decoration:none;font-weight:800;font-size:0.84rem;padding:8px 13px;border-radius:10px;">🎮 Jugar Tema ' + tNum + '</a>' +
+        '<button type="button" id="btn-volver-leer-tema-v34" style="border:1px solid #f472b6;background:#fff7fb;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 13px;border-radius:10px;cursor:pointer;">📖 Volver a leer el tema</button>' +
       '</div>';
 
     var elementosLectura = [".topic-lead", ".topic-svg-box", ".topic-schema-box", ".reader-body"];
@@ -2457,7 +2560,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
           if (el) el.style.display = "none";
         });
         panelRepaso.style.display = "block";
-        if (bRep) { bRep.style.background = "#db2777"; bRep.style.color = "#ffffff"; }
+        if (bRep) { bRep.style.background = "#e11d74"; bRep.style.color = "#ffffff"; }
         if (bLeer) { bLeer.style.background = "#ffffff"; bLeer.style.color = "#9d174d"; }
       } else {
         elementosLectura.forEach(function(sel) {
@@ -2465,15 +2568,15 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
           if (el) el.style.display = "";
         });
         panelRepaso.style.display = "none";
-        if (bLeer) { bLeer.style.background = "#db2777"; bLeer.style.color = "#ffffff"; }
+        if (bLeer) { bLeer.style.background = "#e11d74"; bLeer.style.color = "#ffffff"; }
         if (bRep) { bRep.style.background = "#ffffff"; bRep.style.color = "#9d174d"; }
       }
     }
 
     bar.innerHTML =
-      '<button type="button" id="tab-t-leer-v34" style="flex:1;min-width:90px;border:1px solid #f472b6;background:#db2777;color:#ffffff;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;cursor:pointer;">📖 Tema ' + tNum + '</button>' +
+      '<button type="button" id="tab-t-leer-v34" style="flex:1;min-width:90px;border:1px solid #f472b6;background:#e11d74;color:#ffffff;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;cursor:pointer;">📖 Tema ' + tNum + '</button>' +
       '<button type="button" id="tab-t-rep-v34" style="flex:1;min-width:90px;border:1px solid #f472b6;background:#ffffff;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;cursor:pointer;">🧠 Repasar</button>' +
-      '<a href="juegos.html?tema=' + tNum + '" id="tab-t-jug-v34" style="flex:1;min-width:90px;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border:1px solid #db2777;background:#fff0f7;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;">🎮 Jugar</a>';
+      '<a href="juegos.html?tema=' + tNum + '" id="tab-t-jug-v34" style="flex:1;min-width:90px;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border:1px solid #e11d74;background:#fff0f7;color:#9d174d;font-weight:800;font-size:0.84rem;padding:8px 10px;border-radius:10px;">🎮 Jugar</a>';
 
     document.getElementById("tab-t-leer-v34").onclick = function() { activarPestana("leer"); };
     document.getElementById("tab-t-rep-v34").onclick = function() { activarPestana("repaso"); };
@@ -2486,11 +2589,27 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
   document.addEventListener("DOMContentLoaded", function() {
     construirTabsDeTema();
     setTimeout(construirTabsDeTema, 250);
+    setTimeout(construirTabsDeTema, 700);
+
+    var readerEl = document.getElementById("topic-reader");
+    if (readerEl && typeof MutationObserver !== "undefined") {
+      var obs = new MutationObserver(function(mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var target = mutations[i].target;
+          if (target && (target.id === "tema-local-tabs-v34" || target.id === "tema-local-repaso-v34" || (target.closest && target.closest("#tema-local-tabs-v34")))) {
+            continue;
+          }
+          setTimeout(construirTabsDeTema, 40);
+          break;
+        }
+      });
+      obs.observe(readerEl, { childList: true, subtree: true, characterData: true });
+    }
 
     document.addEventListener("click", function(e) {
       var target = e.target;
       if (!target) return;
-      if (target.closest && (target.closest(".topic-list") || target.closest("#next-topic-btn") || target.closest("[data-filter]"))) {
+      if (target.closest && !target.closest("#tema-local-tabs-v34") && !target.closest("#tema-local-repaso-v34")) {
         setTimeout(construirTabsDeTema, 120);
       }
     });
