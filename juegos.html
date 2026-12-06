@@ -1,762 +1,532 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Zona Juegos y Chuletas · Personal de Servicios JCYL (v15)</title>
-<style>
-  :root {
-    --bg: #f6f8fc;
-    --card: #ffffff;
-    --ink: #172033;
-    --muted: #5a6782;
-    --primary: #2563eb;
-    --primary-soft: #e8f0fe;
-    --accent: #0d9488;
-    --accent-soft: #ccfbf1;
-    --amber: #d97706;
-    --amber-soft: #fef3c7;
-    --rose: #e11d48;
-    --rose-soft: #ffe4e6;
-    --violet: #7c3aed;
-    --violet-soft: #ede9fe;
-    --border: #e2e8f0;
-    --radius: 18px;
-    --shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.5;
-    padding-bottom: 56px;
-  }
-  header {
-    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
-    color: #fff;
-    padding: 20px 16px 26px;
-    border-bottom-left-radius: 26px;
-    border-bottom-right-radius: 26px;
-    box-shadow: 0 10px 28px rgba(29, 78, 216, 0.22);
-  }
-  .topbar {
-    max-width: 980px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .top-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  h1 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
-  .subtitle { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #ffffff;
-    color: #1d4ed8;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 0.84rem;
-    padding: 7px 13px;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
-  }
-  .sound-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.22);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.45);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font-weight: 800;
-    font-size: 0.84rem;
-    cursor: pointer;
-  }
-  .hud {
-    max-width: 980px;
-    margin: 14px auto 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-    gap: 9px;
-  }
-  .hud-box {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 14px;
-    padding: 9px 11px;
-  }
-  .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
-  .hud-val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
-  .container { max-width: 980px; margin: 16px auto 0; padding: 0 14px; }
-  .tabs {
-    display: flex;
-    gap: 7px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-    scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--ink);
-    padding: 9px 13px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    box-shadow: 0 6px 16px rgba(37,99,235,0.25);
-  }
-  .panel { display: none; }
-  .panel.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: var(--shadow);
-    margin-bottom: 14px;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
-  }
-  .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .muted { color: var(--muted); font-size: 0.88rem; }
-  .pill {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-  .pill-blue { background: var(--primary-soft); color: var(--primary); }
-  .pill-teal { background: var(--accent-soft); color: var(--accent); }
-  .pill-amber { background: var(--amber-soft); color: var(--amber); }
-  .pill-rose { background: var(--rose-soft); color: var(--rose); }
-  .pill-violet { background: var(--violet-soft); color: var(--violet); }
-  .btn {
-    border: none;
-    border-radius: 12px;
-    padding: 9px 14px;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
-  }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-teal { background: var(--accent); color: #fff; }
-  .btn-violet { background: var(--violet); color: #fff; }
-  .btn-soft { background: #eef2ff; color: var(--primary); }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .opt-btn {
-    width: 100%;
-    text-align: left;
-    background: #f8fafc;
-    border: 1.5px solid var(--border);
-    border-radius: 13px;
-    padding: 11px 13px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    margin-top: 8px;
-    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-  }
-  .opt-btn:hover:not(:disabled) { transform: translateX(2px); border-color: #93c5fd; background: #eff6ff; }
-  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; animation: popOk 0.25s ease; }
-  .opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
-  @keyframes popOk {
-    0% { transform: scale(0.98); }
-    60% { transform: scale(1.015); }
-    100% { transform: scale(1); }
-  }
-  .feedback {
-    margin-top: 12px;
-    padding: 11px 13px;
-    border-radius: 13px;
-    font-size: 0.88rem;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-  .feedback.ko { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
-
-  /* Juego tipo nave / carro lateral */
-  .ship-stage {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    height: 360px;
-    margin: 12px auto 0;
-    background: linear-gradient(180deg, #eff6ff 0%, #f0fdfa 100%);
-    border: 2px solid #bfdbfe;
-    border-radius: 20px;
-    overflow: hidden;
-    touch-action: none;
-    box-shadow: inset 0 2px 10px rgba(37, 99, 235, 0.08);
-  }
-  .ship-hud-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: rgba(255,255,255,0.85);
-    border-bottom: 1px solid #dbeafe;
-    font-size: 0.82rem;
-    font-weight: 800;
-  }
-  .ship-player {
-    position: absolute;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 56px;
-    height: 44px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #2563eb, #0d9488);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
-    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
-    user-select: none;
-  }
-  .ship-item {
-    position: absolute;
-    top: -40px;
-    min-width: 46px;
-    height: 42px;
-    padding: 0 8px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-size: 0.82rem;
-    font-weight: 800;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
-    user-select: none;
-  }
-  .ship-item.good {
-    background: #dcfce7;
-    border: 1.5px solid #16a34a;
-    color: #14532d;
-  }
-  .ship-item.bad {
-    background: #ffe4e6;
-    border: 1.5px solid #e11d48;
-    color: #881337;
-  }
-  .ship-controls {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 10px;
-  }
-  .move-btn {
-    width: 68px;
-    height: 46px;
-    border-radius: 14px;
-    border: 1.5px solid #93c5fd;
-    background: #eff6ff;
-    color: #1d4ed8;
-    font-size: 1.2rem;
-    font-weight: 900;
-    cursor: pointer;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zona de Juegos · Personal de Servicios JCYL</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f7fb;
+      color: #172033;
+      padding: 14px 14px 48px;
+    }
+    .top-bar {
+      max-width: 980px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 4px 14px rgba(23, 32, 51, 0.05);
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-snd {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(23, 32, 51, 0.05);
+    }
+    h1 { margin: 0; font-size: 1.2rem; }
+    h2 { margin: 0 0 8px; font-size: 1.05rem; color: #0f766e; }
+    p.sub { margin: 0 0 12px; color: #475569; font-size: 0.88rem; }
+    canvas.game-c {
+      width: 100%;
+      height: 230px;
+      border-radius: 14px;
+      background: #0f172a;
+      display: block;
+      touch-action: none;
+    }
+    .pad-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .pad-btn {
+      border: none;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .pad-btn.sec {
+      background: #0f766e;
+    }
+    .stat-pill {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+    .q-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #172033;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="topbar">
-    <div>
-      <h1>🚀 Zona Juegos y Chuletas · JCYL (v15)</h1>
-      <div class="subtitle">Incluye juego tipo nave/carro lateral + todos tus retos y chuletas</div>
+  <div class="top-bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <a href="index.html" class="btn-nav">⬅️ Volver al Aula</a>
+      <h1>🎮 Zona de Juegos · Repaso Activo</h1>
     </div>
-    <div class="top-actions">
-      <button id="btn-sonido" class="sound-btn" type="button">🔊 Sonido: ON</button>
-      <a href="index.html" class="back-link">🏠 Volver al Aula</a>
-    </div>
-  </div>
-  <div class="hud">
-    <div class="hud-box">
-      <div class="hud-label">Puntos XP</div>
-      <div class="hud-val" id="xp-val">0</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Récord Nave</div>
-      <div class="hud-val" id="ship-record-val">0 🚀</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Racha actual</div>
-      <div class="hud-val" id="streak-val">0 🔥</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Fallos rebeldes</div>
-      <div class="hud-val" id="rebel-val">0 🎯</div>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="nave">🚀 Patrulla de Servicio (Nave)</button>
-    <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa</button>
-    <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
+    <button type="button" id="snd-toggle" class="btn-snd">🔊 Sonidos suaves: ON</button>
   </div>
 
-  <!-- JUEGO TIPO NAVE ADAPTADO A PERSONAL DE SERVICIOS -->
-  <section class="panel active" id="tab-nave">
-    <div class="card">
-      <div class="card-title">🚀 Patrulla de Servicio (Juego tipo Nave) <span class="pill pill-teal">+XP</span></div>
-      <p class="muted">
-        Mueve tu <strong>carro/nave de servicio</strong> de lado a lado (arrastrando con el dedo, tocando los lados o con los botones ⬅️ ➡️):
-        <strong>recoge</strong> las ayudas/buenas prácticas (🧼, 🦺, 📋, ♻️) y <strong>esquiva</strong> los riesgos/trampas (⚠️, 🧪, 🚫, 🛗).
-      </p>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="ship-start-btn">▶️ Empezar partida</button>
-        <button class="btn btn-soft" id="ship-stop-btn">Pausar</button>
+  <div class="wrap">
+    <!-- Juego 1: Nave lateral -->
+    <section class="card">
+      <h2>🚀 1. Patrulla de Servicio (Nave Lateral)</h2>
+      <p class="sub">Mueve tu nave arriba y abajo (toca o arrastra en el canvas o usa los botones). Recoge <b>✅ Buenas prácticas</b> y esquiva <b>⚠️ Trampas/Riesgos</b>.</p>
+      <canvas id="canvas-nave" class="game-c" width="760" height="230"></canvas>
+      <div class="pad-row">
+        <button type="button" id="nave-start" class="pad-btn sec">▶️ Iniciar / Reiniciar</button>
+        <button type="button" id="nave-up" class="pad-btn">⬆️ Subir</button>
+        <button type="button" id="nave-down" class="pad-btn">⬇️ Bajar</button>
+        <span id="nave-hud" class="stat-pill">Puntos: 0 · Vidas: 3</span>
       </div>
+    </section>
 
-      <div class="ship-stage" id="ship-stage">
-        <div class="ship-hud-bar">
-          <span id="ship-score-lbl">Puntos: 0</span>
-          <span id="ship-lives-lbl">Vidas: ❤️❤️❤️</span>
-          <span id="ship-msg-lbl">¡Listo para patrullar!</span>
+    <!-- Juego 2: Carrera de 3 carriles -->
+    <section class="card">
+      <h2>🏃 2. Carrera de Carriles (Cargas, Limpieza y PAS)</h2>
+      <p class="sub">Cambia de carril (Izquierda / Centro / Derecha o tocando el canvas) para recoger aciertos y evitar errores de examen.</p>
+      <canvas id="canvas-carril" class="game-c" width="760" height="230"></canvas>
+      <div class="pad-row">
+        <button type="button" id="carril-start" class="pad-btn sec">▶️ Iniciar / Reiniciar</button>
+        <button type="button" id="carril-izq" class="pad-btn">⬅️ Izquierda</button>
+        <button type="button" id="carril-der" class="pad-btn">➡️ Derecha</button>
+        <span id="carril-hud" class="stat-pill">Puntos: 0 · Choque: 0/3</span>
+      </div>
+    </section>
+
+    <!-- Juego 3: Test de 12 preguntas de los temas -->
+    <section class="card">
+      <h2>📝 3. Reto de 12 Preguntas de los Temas (JCYL)</h2>
+      <p class="sub">12 preguntas de repaso sobre CE/Estatuto, Administración CyL, TREBEP/Convenio, PRL/Igualdad, Lavandería, Limpieza, Comedores, Símbolos, Residuos e Higiene Alimentaria.</p>
+      <div class="q-box">
+        <div id="q-progress" style="font-size:0.8rem;font-weight:800;color:#0f766e;margin-bottom:6px;">Pregunta 1 de 12 · Aciertos: 0</div>
+        <div id="q-title" style="font-size:0.98rem;font-weight:800;color:#172033;"></div>
+        <div id="q-options"></div>
+        <div id="q-fb" class="feedback"></div>
+        <div class="pad-row" style="margin-top:12px;">
+          <button type="button" id="q-next" class="pad-btn">Siguiente pregunta ➡️</button>
+          <button type="button" id="q-reset" class="pad-btn sec">🔄 Reiniciar 12 preguntas</button>
         </div>
-        <div class="ship-player" id="ship-player">🚐</div>
       </div>
+    </section>
+  </div>
 
-      <div class="ship-controls">
-        <button class="move-btn" id="ship-left-btn" type="button">⬅️</button>
-        <button class="move-btn" id="ship-right-btn" type="button">➡️</button>
-      </div>
-      <div class="feedback" id="ship-fb"></div>
-    </div>
-  </section>
+  <script>
+  (function() {
+    // Sistema de sonidos suaves con Web Audio API
+    var soundOn = true;
+    var audioCtx = null;
+    var sndBtn = document.getElementById("snd-toggle");
 
-  <!-- TRIVIAL TRAMPA -->
-  <section class="panel" id="tab-trivial">
-    <div class="card">
-      <div class="card-title">🎭 Trivial Trampa <span class="pill pill-violet">+15 XP</span></div>
-      <p class="muted">Detecta el matiz o trampa antes de responder.</p>
-      <h3 style="margin-top:8px; font-size:1.02rem;" id="trivial-q"></h3>
-      <div id="trivial-opts"></div>
-      <div class="feedback" id="trivial-fb"></div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="trivial-next">Siguiente pregunta ➡️</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- FALLOS REBELDES -->
-  <section class="panel" id="tab-rebeldes">
-    <div class="card">
-      <div class="card-title">🎯 Fallos Rebeldes</div>
-      <p class="muted">Tus fallos guardados para darles revancha.</p>
-      <div id="rebel-list" style="margin-top:10px;"></div>
-    </div>
-  </section>
-</div>
-
-<script>
-// --- SONIDO SUAVE PERO MÁS AUDIBLE (WEB AUDIO API) ---
-(function() {
-  let audioCtx = null;
-  let enabled = true;
-
-  function ensureCtx() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
-  }
-
-  function tone(freq, dur, type, peak, delay) {
-    if (!enabled) return;
-    const ctx = ensureCtx();
-    if (!ctx) return;
-    const t0 = ctx.currentTime + (delay || 0);
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type || "sine";
-    osc.frequency.setValueAtTime(freq, t0);
-
-    // Volumen más presente y claro pero suave y sin estridencias
-    gain.gain.setValueAtTime(0.0005, t0);
-    gain.gain.exponentialRampToValueAtTime(peak || 0.085, t0 + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.03);
-  }
-
-  window.sfx = {
-    clic: () => tone(560, 0.07, "sine", 0.055, 0),
-    recoge: () => {
-      tone(659.25, 0.11, "sine", 0.08, 0);
-      tone(987.77, 0.16, "sine", 0.085, 0.08);
-    },
-    golpe: () => {
-      tone(293.66, 0.15, "triangle", 0.085, 0);
-      tone(220.0, 0.2, "triangle", 0.08, 0.11);
-    },
-    toggle: () => {
-      enabled = !enabled;
-      const btn = document.getElementById("btn-sonido");
-      if (btn) btn.textContent = enabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
-      if (enabled) tone(740, 0.09, "sine", 0.075, 0);
-    }
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const b = document.getElementById("btn-sonido");
-    if (b) b.onclick = () => window.sfx.toggle();
-  });
-})();
-
-// --- ESTADO ---
-const STORAGE_KEY = "aula_visual_jcyl_v15_state";
-const state = {
-  xp: 0,
-  shipRecord: 0,
-  streak: 0,
-  rebeldes: [],
-  tIdx: 0
-};
-
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      xp: state.xp,
-      shipRecord: state.shipRecord,
-      streak: state.streak,
-      rebeldes: state.rebeldes
-    }));
-  } catch (e) {}
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const p = JSON.parse(raw);
-    if (typeof p.xp === "number") state.xp = p.xp;
-    if (typeof p.shipRecord === "number") state.shipRecord = p.shipRecord;
-    if (typeof p.streak === "number") state.streak = p.streak;
-    if (Array.isArray(p.rebeldes)) state.rebeldes = p.rebeldes;
-  } catch (e) {}
-}
-
-function updateHUD() {
-  document.getElementById("xp-val").textContent = state.xp;
-  document.getElementById("ship-record-val").textContent = `${state.shipRecord} 🚀`;
-  document.getElementById("streak-val").textContent = `${state.streak} 🔥`;
-  document.getElementById("rebel-val").textContent = `${state.rebeldes.length} 🎯`;
-  renderRebeldes();
-  saveState();
-}
-
-// --- JUEGO TIPO NAVE LATERAL (PATRULLA DE SERVICIO) ---
-(function() {
-  const stage = document.getElementById("ship-stage");
-  const player = document.getElementById("ship-player");
-  const scoreLbl = document.getElementById("ship-score-lbl");
-  const livesLbl = document.getElementById("ship-lives-lbl");
-  const msgLbl = document.getElementById("ship-msg-lbl");
-  const fb = document.getElementById("ship-fb");
-
-  const goodItems = [
-    { icon: "🧼", label: "Higiene", tip: "Higiene y limpieza al día" },
-    { icon: "🦺", label: "EPI", tip: "Equipo de protección adecuado" },
-    { icon: "📋", label: "Orden", tip: "Pasillos y accesos libres" },
-    { icon: "♻️", label: "Recicla", tip: "Residuos bien separados" }
-  ];
-  const badItems = [
-    { icon: "⚠️", label: "Charco", tip: "Suelo resbaladizo sin aviso" },
-    { icon: "🧪", label: "Mezcla", tip: "Mezcla química peligrosa" },
-    { icon: "🚫", label: "Bloqueo", tip: "Salida o extintor tapado" },
-    { icon: "🛗", label: "Ascensor", tip: "Ascensor en incendio (¡no!)" }
-  ];
-
-  let running = false;
-  let rafId = null;
-  let lastTs = 0;
-  let spawnTimer = 0;
-  let score = 0;
-  let lives = 3;
-  let playerX = 190;
-  let items = [];
-  let keys = { left: false, right: false };
-
-  function setPlayerX(x) {
-    const w = stage.clientWidth || 360;
-    const pw = player.offsetWidth || 56;
-    playerX = Math.max(8, Math.min(w - pw - 8, x));
-    player.style.left = `${playerX}px`;
-    player.style.transform = "none";
-  }
-
-  function resetPlayerCenter() {
-    const w = stage.clientWidth || 360;
-    const pw = player.offsetWidth || 56;
-    setPlayerX((w - pw) / 2);
-  }
-
-  function spawnItem() {
-    const isGood = Math.random() < 0.58;
-    const tpl = isGood
-      ? goodItems[Math.floor(Math.random() * goodItems.length)]
-      : badItems[Math.floor(Math.random() * badItems.length)];
-    const w = stage.clientWidth || 360;
-    const el = document.createElement("div");
-    el.className = `ship-item ${isGood ? "good" : "bad"}`;
-    el.textContent = `${tpl.icon} ${tpl.label}`;
-    stage.appendChild(el);
-    const iw = el.offsetWidth || 72;
-    const x = Math.max(8, Math.random() * Math.max(20, w - iw - 16));
-    const y = 38;
-    const speed = 115 + Math.random() * 65 + Math.min(90, score * 4);
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-    items.push({ el, x, y, w: iw, h: 42, speed, isGood, tpl });
-  }
-
-  function clearItems() {
-    items.forEach(it => it.el.remove());
-    items = [];
-  }
-
-  function endGame() {
-    running = false;
-    cancelAnimationFrame(rafId);
-    if (window.sfx) window.sfx.golpe();
-    if (score > state.shipRecord) state.shipRecord = score;
-    state.xp += score * 2;
-    updateHUD();
-    msgLbl.textContent = "¡Partida terminada!";
-    fb.className = "feedback show ok";
-    fb.textContent = `🚀 Fin de patrulla: ${score} puntos (+${score * 2} XP). ¡Pulsa "Empezar partida" para otra!`;
-  }
-
-  function loop(ts) {
-    if (!running) return;
-    if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-
-    const moveSpeed = 290;
-    if (keys.left) setPlayerX(playerX - moveSpeed * dt);
-    if (keys.right) setPlayerX(playerX + moveSpeed * dt);
-
-    spawnTimer += dt;
-    if (spawnTimer >= 0.95) {
-      spawnTimer = 0;
-      spawnItem();
-    }
-
-    const stageH = stage.clientHeight || 360;
-    const pw = player.offsetWidth || 56;
-    const ph = player.offsetHeight || 44;
-    const py = stageH - ph - 14;
-
-    const nextItems = [];
-    for (const it of items) {
-      it.y += it.speed * dt;
-      it.el.style.top = `${it.y}px`;
-
-      const hitX = it.x < playerX + pw - 4 && it.x + it.w > playerX + 4;
-      const hitY = it.y + it.h > py + 4 && it.y < py + ph - 4;
-
-      if (hitX && hitY) {
-        it.el.remove();
-        if (it.isGood) {
-          score += 1;
-          state.streak += 1;
-          if (window.sfx) window.sfx.recoge();
-          scoreLbl.textContent = `Puntos: ${score}`;
-          msgLbl.textContent = `✅ ${it.tpl.tip}`;
-        } else {
-          lives -= 1;
-          state.streak = 0;
-          if (window.sfx) window.sfx.golpe();
-          livesLbl.textContent = `Vidas: ${"❤️".repeat(Math.max(0, lives)) || "💔"}`;
-          msgLbl.textContent = `❌ ${it.tpl.tip}`;
-          if (lives <= 0) {
-            endGame();
-            return;
-          }
+    function playTone(freq, dur, type, vol) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
         }
-        updateHUD();
-      } else if (it.y > stageH + 10) {
-        it.el.remove();
-      } else {
-        nextItems.push(it);
-      }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol || 0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.14));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (dur || 0.14));
+      } catch (e) {}
     }
-    items = nextItems;
-    rafId = requestAnimationFrame(loop);
-  }
 
-  document.getElementById("ship-start-btn").onclick = () => {
-    if (window.sfx) window.sfx.clic();
-    clearItems();
-    score = 0;
-    lives = 3;
-    spawnTimer = 0.7;
-    lastTs = 0;
-    running = true;
-    fb.className = "feedback";
-    scoreLbl.textContent = "Puntos: 0";
-    livesLbl.textContent = "Vidas: ❤️❤️❤️";
-    msgLbl.textContent = "¡Esquiva riesgos y recoge ayudas!";
-    resetPlayerCenter();
-    cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(loop);
-  };
+    function sndGood() { playTone(587.33, 0.12, "triangle", 0.07); setTimeout(function(){ playTone(783.99, 0.16, "triangle", 0.07); }, 90); }
+    function sndBad() { playTone(246.94, 0.16, "sawtooth", 0.05); setTimeout(function(){ playTone(196.00, 0.20, "sawtooth", 0.05); }, 110); }
+    function sndMove() { playTone(440, 0.06, "sine", 0.04); }
 
-  document.getElementById("ship-stop-btn").onclick = () => {
-    if (window.sfx) window.sfx.clic();
-    running = false;
-    cancelAnimationFrame(rafId);
-    msgLbl.textContent = "En pausa";
-  };
+    sndBtn.addEventListener("click", function() {
+      soundOn = !soundOn;
+      sndBtn.textContent = soundOn ? "🔊 Sonidos suaves: ON" : "🔇 Sonidos suaves: OFF";
+      if (soundOn) sndMove();
+    });
 
-  // Controles táctiles / ratón / teclado
-  stage.addEventListener("pointermove", (e) => {
-    if (!running) return;
-    const rect = stage.getBoundingClientRect();
-    const relX = e.clientX - rect.left - (player.offsetWidth || 56) / 2;
-    setPlayerX(relX);
-  });
+    // --- JUEGO 1: NAVE LATERAL ---
+    var cNave = document.getElementById("canvas-nave");
+    var ctxN = cNave.getContext("2d");
+    var hudN = document.getElementById("nave-hud");
+    var naveState = { running: false, y: 115, pts: 0, lives: 3, items: [], frame: 0 };
 
-  const leftBtn = document.getElementById("ship-left-btn");
-  const rightBtn = document.getElementById("ship-right-btn");
-  leftBtn.onpointerdown = () => { keys.left = true; };
-  leftBtn.onpointerup = leftBtn.onpointerleave = () => { keys.left = false; };
-  rightBtn.onpointerdown = () => { keys.right = true; };
-  rightBtn.onpointerup = rightBtn.onpointerleave = () => { keys.right = false; };
+    function resetNave() {
+      naveState.running = true;
+      naveState.y = 115;
+      naveState.pts = 0;
+      naveState.lives = 3;
+      naveState.items = [];
+      naveState.frame = 0;
+      hudN.textContent = "Puntos: 0 · Vidas: 3";
+      sndGood();
+    }
 
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") keys.left = true;
-    if (e.key === "ArrowRight") keys.right = true;
-  });
-  window.addEventListener("keyup", (e) => {
-    if (e.key === "ArrowLeft") keys.left = false;
-    if (e.key === "ArrowRight") keys.right = false;
-  });
+    function moveNave(dy) {
+      naveState.y = Math.max(24, Math.min(cNave.height - 24, naveState.y + dy));
+      sndMove();
+    }
 
-  window.addEventListener("resize", resetPlayerCenter);
-  resetPlayerCenter();
-})();
+    document.getElementById("nave-start").addEventListener("click", resetNave);
+    document.getElementById("nave-up").addEventListener("click", function(){ moveNave(-28); });
+    document.getElementById("nave-down").addEventListener("click", function(){ moveNave(28); });
 
-// --- TRIVIAL Y REBELDES ---
-const trivialData = [
-  {
-    q: "¿Qué debe primar como regla general frente al equipo de protección individual (EPI)?",
-    opts: ["La protección colectiva cuando es viable.", "Usar el EPI para sustituir cualquier medida de prevención.", "Ignorar el orden y la limpieza."],
-    ans: 0,
-    exp: "La protección colectiva es prioritaria frente al EPI."
-  },
-  {
-    q: "En caso de incendio al evacuar un edificio, ¿qué está prohibido?",
-    opts: ["Seguir las rutas señalizadas.", "Utilizar los ascensores.", "Mantener la calma y actuar con orden."],
-    ans: 1,
-    exp: "Nunca debe usarse el ascensor en una evacuación por incendio."
-  }
-];
+    cNave.addEventListener("pointerdown", function(e) {
+      var rect = cNave.getBoundingClientRect();
+      var relY = ((e.clientY - rect.top) / rect.height) * cNave.height;
+      naveState.y = Math.max(24, Math.min(cNave.height - 24, relY));
+      if (!naveState.running) resetNave();
+      else sndMove();
+    });
 
-function renderTrivial() {
-  const item = trivialData[state.tIdx % trivialData.length];
-  document.getElementById("trivial-q").textContent = item.q;
-  const optsEl = document.getElementById("trivial-opts");
-  const fbEl = document.getElementById("trivial-fb");
-  optsEl.innerHTML = "";
-  fbEl.className = "feedback";
-  item.opts.forEach((txt, i) => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.textContent = txt;
-    btn.onclick = () => {
-      optsEl.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
-      if (i === item.ans) {
-        btn.classList.add("correct");
-        state.xp += 15;
-        state.streak += 1;
-        if (window.sfx) window.sfx.recoge();
-        fbEl.className = "feedback show ok";
-        fbEl.textContent = `✅ ${item.exp} (+15 XP)`;
-      } else {
-        btn.classList.add("wrong");
-        state.streak = 0;
-        if (!state.rebeldes.some(r => r.q === item.q)) state.rebeldes.push({ q: item.q, exp: item.exp });
-        if (window.sfx) window.sfx.golpe();
-        fbEl.className = "feedback show ko";
-        fbEl.textContent = `❌ ${item.exp}`;
+    function stepNave() {
+      ctxN.clearRect(0, 0, cNave.width, cNave.height);
+      ctxN.fillStyle = "#0f172a";
+      ctxN.fillRect(0, 0, cNave.width, cNave.height);
+
+      // Estrella/rejilla suave
+      ctxN.fillStyle = "rgba(148,163,184,0.25)";
+      for (var s = 0; s < 14; s++) {
+        var sx = ((s * 67 + naveState.frame * 2) % cNave.width);
+        var sy = ((s * 37) % cNave.height);
+        ctxN.fillRect(sx, sy, 2, 2);
       }
-      updateHUD();
-    };
-    optsEl.appendChild(btn);
-  });
-}
 
-function renderRebeldes() {
-  const box = document.getElementById("rebel-list");
-  if (!state.rebeldes.length) {
-    box.innerHTML = `<p class="muted">🎉 ¡Sin fallos rebeldes pendientes!</p>`;
-    return;
-  }
-  box.innerHTML = state.rebeldes.map(r => `
-    <div class="card" style="background:#fffafb; border-color:#fecdd3; margin-bottom:8px;">
-      <p style="font-weight:700;">${r.q}</p>
-      <p class="muted" style="margin-top:4px;">${r.exp}</p>
-    </div>
-  `).join("");
-}
+      // Nave
+      ctxN.fillStyle = "#38bdf8";
+      ctxN.beginPath();
+      ctxN.moveTo(78, naveState.y);
+      ctxN.lineTo(42, naveState.y - 16);
+      ctxN.lineTo(50, naveState.y);
+      ctxN.lineTo(42, naveState.y + 16);
+      ctxN.closePath();
+      ctxN.fill();
 
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (window.sfx) window.sfx.clic();
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-  });
-});
+      if (naveState.running) {
+        naveState.frame++;
+        if (naveState.frame % 46 === 0) {
+          var isGood = Math.random() > 0.42;
+          naveState.items.push({
+            x: cNave.width + 20,
+            y: 28 + Math.random() * (cNave.height - 56),
+            vx: 4.2 + Math.min(3.5, naveState.pts * 0.08),
+            good: isGood,
+            lbl: isGood ? "PAS/LIMPIO" : "MEZCLA/RIESGO"
+          });
+        }
 
-document.getElementById("trivial-next").onclick = () => {
-  if (window.sfx) window.sfx.clic();
-  state.tIdx += 1;
-  renderTrivial();
-};
+        for (var i = naveState.items.length - 1; i >= 0; i--) {
+          var it = naveState.items[i];
+          it.x -= it.vx;
 
-loadState();
-renderTrivial();
-updateHUD();
-</script>
+          ctxN.fillStyle = it.good ? "#10b981" : "#f43f5e";
+          ctxN.beginPath();
+          ctxN.arc(it.x, it.y, 14, 0, Math.PI * 2);
+          ctxN.fill();
+
+          ctxN.fillStyle = "#ffffff";
+          ctxN.font = "bold 9px sans-serif";
+          ctxN.textAlign = "center";
+          ctxN.fillText(it.good ? "✓" : "!", it.x, it.y + 3);
+
+          var dx = Math.abs(it.x - 62);
+          var dy = Math.abs(it.y - naveState.y);
+          if (dx < 24 && dy < 22) {
+            if (it.good) {
+              naveState.pts += 10;
+              sndGood();
+            } else {
+              naveState.lives -= 1;
+              sndBad();
+              if (naveState.lives <= 0) {
+                naveState.running = false;
+              }
+            }
+            hudN.textContent = "Puntos: " + naveState.pts + " · Vidas: " + Math.max(0, naveState.lives);
+            naveState.items.splice(i, 1);
+            continue;
+          }
+
+          if (it.x < -25) naveState.items.splice(i, 1);
+        }
+      } else {
+        ctxN.fillStyle = "#f8fafc";
+        ctxN.font = "bold 16px sans-serif";
+        ctxN.textAlign = "center";
+        ctxN.fillText(naveState.lives <= 0 ? "Fin de partida — Pulsa Iniciar para reintentar" : "Pulsa Iniciar o toca el panel para jugar", cNave.width / 2, cNave.height / 2);
+      }
+
+      requestAnimationFrame(stepNave);
+    }
+    stepNave();
+
+    // --- JUEGO 2: CARRERA DE 3 CARRILES ---
+    var cCar = document.getElementById("canvas-carril");
+    var ctxC = cCar.getContext("2d");
+    var hudC = document.getElementById("carril-hud");
+    var lanesY = [52, 115, 178];
+    var carState = { running: false, lane: 1, pts: 0, hits: 0, obs: [], frame: 0 };
+
+    function resetCar() {
+      carState.running = true;
+      carState.lane = 1;
+      carState.pts = 0;
+      carState.hits = 0;
+      carState.obs = [];
+      carState.frame = 0;
+      hudC.textContent = "Puntos: 0 · Choque: 0/3";
+      sndGood();
+    }
+
+    function shiftLane(delta) {
+      carState.lane = Math.max(0, Math.min(2, carState.lane + delta));
+      sndMove();
+    }
+
+    document.getElementById("carril-start").addEventListener("click", resetCar);
+    document.getElementById("carril-izq").addEventListener("click", function(){ shiftLane(-1); });
+    document.getElementById("carril-der").addEventListener("click", function(){ shiftLane(1); });
+
+    cCar.addEventListener("pointerdown", function(e) {
+      if (!carState.running) { resetCar(); return; }
+      var rect = cCar.getBoundingClientRect();
+      var relY = ((e.clientY - rect.top) / rect.height) * cCar.height;
+      if (relY < 85) carState.lane = 0;
+      else if (relY < 150) carState.lane = 1;
+      else carState.lane = 2;
+      sndMove();
+    });
+
+    function stepCar() {
+      ctxC.clearRect(0, 0, cCar.width, cCar.height);
+      ctxC.fillStyle = "#1e293b";
+      ctxC.fillRect(0, 0, cCar.width, cCar.height);
+
+      // Líneas de carriles
+      ctxC.strokeStyle = "rgba(226,232,240,0.25)";
+      ctxC.setLineDash([10, 10]);
+      [84, 146].forEach(function(ly) {
+        ctxC.beginPath();
+        ctxC.moveTo(0, ly);
+        ctxC.lineTo(cCar.width, ly);
+        ctxC.stroke();
+      });
+      ctxC.setLineDash([]);
+
+      // Jugador
+      var py = lanesY[carState.lane];
+      ctxC.fillStyle = "#14b8a6";
+      ctxC.beginPath();
+      ctxC.arc(70, py, 16, 0, Math.PI * 2);
+      ctxC.fill();
+      ctxC.fillStyle = "#ffffff";
+      ctxC.font = "bold 11px sans-serif";
+      ctxC.textAlign = "center";
+      ctxC.fillText("TÚ", 70, py + 4);
+
+      if (carState.running) {
+        carState.frame++;
+        if (carState.frame % 50 === 0) {
+          var lIdx = Math.floor(Math.random() * 3);
+          var good = Math.random() > 0.45;
+          carState.obs.push({
+            x: cCar.width + 20,
+            lane: lIdx,
+            vx: 4.4 + Math.min(3.5, carState.pts * 0.08),
+            good: good
+          });
+        }
+
+        for (var i = carState.obs.length - 1; i >= 0; i--) {
+          var o = carState.obs[i];
+          o.x -= o.vx;
+          var oy = lanesY[o.lane];
+
+          ctxC.fillStyle = o.good ? "#22c55e" : "#ef4444";
+          ctxC.fillRect(o.x - 14, oy - 14, 28, 28);
+          ctxC.fillStyle = "#ffffff";
+          ctxC.font = "bold 11px sans-serif";
+          ctxC.textAlign = "center";
+          ctxC.fillText(o.good ? "+10" : "X", o.x, oy + 4);
+
+          if (Math.abs(o.x - 70) < 26 && o.lane === carState.lane) {
+            if (o.good) {
+              carState.pts += 10;
+              sndGood();
+            } else {
+              carState.hits += 1;
+              sndBad();
+              if (carState.hits >= 3) carState.running = false;
+            }
+            hudC.textContent = "Puntos: " + carState.pts + " · Choque: " + carState.hits + "/3";
+            carState.obs.splice(i, 1);
+            continue;
+          }
+          if (o.x < -25) carState.obs.splice(i, 1);
+        }
+      } else {
+        ctxC.fillStyle = "#f8fafc";
+        ctxC.font = "bold 15px sans-serif";
+        ctxC.textAlign = "center";
+        ctxC.fillText(carState.hits >= 3 ? "3 choques — Pulsa Iniciar para repetir" : "Pulsa Iniciar para correr por carriles", cCar.width / 2, cCar.height / 2);
+      }
+
+      requestAnimationFrame(stepCar);
+    }
+    stepCar();
+
+    // --- JUEGO 3: 12 PREGUNTAS DE LOS TEMAS ---
+    var banco12 = [
+      { q: "1. ¿En qué fecha entró en vigor la Constitución Española de 1978?", opts: ["29 de diciembre de 1978", "6 de diciembre de 1978", "25 de noviembre de 2007"], ok: 0, exp: "Entró en vigor el 29 de diciembre de 1978, el mismo día de su publicación." },
+      { q: "2. ¿Qué norma recoge el Estatuto de Autonomía de Castilla y León?", opts: ["Ley Orgánica 14/2007", "Ley 7/2007 del TREBEP", "Ley 31/1995 de PRL"], ok: 0, exp: "El Estatuto de Autonomía de Castilla y León es la Ley Orgánica 14/2007." },
+      { q: "3. ¿Cuál es el orden correcto de la conducta PAS ante una emergencia?", opts: ["Proteger, Avisar y Socorrer", "Avisar, Socorrer y Proteger", "Socorrer, Proteger y Avisar"], ok: 0, exp: "PAS significa Proteger el lugar, Avisar (112) y Socorrer." },
+      { q: "4. En limpieza de superficies, ¿qué debe hacerse primero?", opts: ["Limpiar y después desinfectar", "Desinfectar y después limpiar", "Aplicar desinfectante sin retirar suciedad"], ok: 0, exp: "Primero se limpia para retirar suciedad/materia orgánica y luego se desinfecta." },
+      { q: "5. ¿Qué mezcla química NO debe realizarse nunca?", opts: ["Lejía con amoníaco ni con ácidos", "Agua con jabón neutro", "Agua tibia con detergente suave"], ok: 0, exp: "Mezclar lejía con amoníaco o ácidos libera gases tóxicos." },
+      { q: "6. Al manipular cargas manualmente, ¿qué postura protege mejor la espalda?", opts: ["Carga cerca del cuerpo y piernas flexionadas", "Espalda curvada y giro de cintura", "Sostener la carga con los brazos estirados"], ok: 0, exp: "Mantén la carga cerca del cuerpo, flexiona las piernas y evita giros bruscos." },
+      { q: "7. Durante una evacuación por incendio, ¿qué está totalmente desaconsejado?", opts: ["Utilizar el ascensor", "Bajar por las escaleras indicadas", "Mantener libres las vías de evacuación"], ok: 0, exp: "Nunca debe usarse el ascensor en una evacuación por incendio." },
+      { q: "8. En lavado y ropa, ¿qué conviene revisar antes de introducir prendas?", opts: ["Etiquetas, color, tejido y suciedad", "Solo el color de la prenda", "Nada, se lavan todas igual"], ok: 0, exp: "Clasificar por tejido, color, etiqueta y grado/tipo de suciedad evita daños." },
+      { q: "9. En higiene alimentaria, ¿qué ayuda a evitar la contaminación cruzada?", opts: ["Separar crudos y cocinados y desinfectar útiles", "Usar el mismo trapo en todas las zonas", "Dejar alimentos a temperatura ambiente"], ok: 0, exp: "Separar alimentos crudos y cocinados y limpiar/desinfectar utensilios previene la contaminación cruzada." },
+      { q: "10. En limpieza ecológica y gestión de residuos, ¿qué es clave?", opts: ["Dosificar según indicación y separar residuos", "Echar más producto del indicado siempre", "Mezclar todos los residuos sin separar"], ok: 0, exp: "Respetar dosificaciones y separar residuos según su naturaleza protege el entorno y cumple la normativa." },
+      { q: "11. ¿Qué norma básica regula la Prevención de Riesgos Laborales en España?", opts: ["Ley 31/1995, de Prevención de Riesgos Laborales", "Ley Orgánica 3/2007", "Real Decreto Legislativo 5/2015"], ok: 0, exp: "La Ley 31/1995 es la norma marco de Prevención de Riesgos Laborales." },
+      { q: "12. ¿Qué norma aprueba el texto refundido del Estatuto Básico del Empleado Público?", opts: ["Real Decreto Legislativo 5/2015 (TREBEP)", "Ley Orgánica 14/2007", "Ley 31/1995"], ok: 0, exp: "El TREBEP está aprobado por el Real Decreto Legislativo 5/2015." }
+    ];
+
+    var qPos = 0;
+    var qHits = 0;
+    var qAnswered = false;
+
+    var qProg = document.getElementById("q-progress");
+    var qTitle = document.getElementById("q-title");
+    var qOpts = document.getElementById("q-options");
+    var qFb = document.getElementById("q-fb");
+
+    function renderQ() {
+      qAnswered = false;
+      qFb.textContent = "";
+      var item = banco12[qPos];
+      qProg.textContent = "Pregunta " + (qPos + 1) + " de " + banco12.length + " · Aciertos: " + qHits;
+      qTitle.textContent = item.q;
+      qOpts.innerHTML = "";
+      item.opts.forEach(function(txtOpt, idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.textContent = txtOpt;
+        b.addEventListener("click", function() {
+          if (qAnswered) return;
+          qAnswered = true;
+          if (idx === item.ok) {
+            qHits++;
+            b.style.background = "#dcfce7";
+            b.style.borderColor = "#16a34a";
+            qFb.style.color = "#166534";
+            qFb.textContent = "✅ ¡Correcto! " + item.exp;
+            sndGood();
+          } else {
+            b.style.background = "#ffe4e6";
+            b.style.borderColor = "#e11d48";
+            qFb.style.color = "#9f1239";
+            qFb.textContent = "❌ Repasa: " + item.exp;
+            sndBad();
+          }
+          qProg.textContent = "Pregunta " + (qPos + 1) + " de " + banco12.length + " · Aciertos: " + qHits;
+        });
+        qOpts.appendChild(b);
+      });
+    }
+
+    document.getElementById("q-next").addEventListener("click", function() {
+      qPos = (qPos + 1) % banco12.length;
+      renderQ();
+      sndMove();
+    });
+
+    document.getElementById("q-reset").addEventListener("click", function() {
+      qPos = 0;
+      qHits = 0;
+      renderQ();
+      sndGood();
+    });
+
+    renderQ();
+  })();
+  </script>
 </body>
 </html>

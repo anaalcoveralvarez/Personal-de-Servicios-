@@ -1407,7 +1407,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 
 </script>
 
-<style id="estilo-v20-jcyl">
+<style id="estilo-v21-jcyl">
   #btn-zona-juegos-jcyl {
     position: fixed !important;
     top: 8px !important;
@@ -1432,19 +1432,19 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
   }
 
   #croquis-flotante-jcyl {
-    max-width: 920px;
+    max-width: 960px;
     margin: 14px auto;
     padding: 0 14px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  .croquis-card-v20 {
+  .croquis-card-v21 {
     background: #ffffff;
     border: 1.5px solid #dbeafe;
     border-radius: 18px;
     padding: 14px 16px;
     box-shadow: 0 6px 18px rgba(23, 32, 51, 0.06);
   }
-  .croquis-top-v20 {
+  .croquis-top-v21 {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -1452,12 +1452,12 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     gap: 10px;
     margin-bottom: 10px;
   }
-  .croquis-grid-v20 {
+  .croquis-grid-v21 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
     gap: 8px;
   }
-  .croquis-box-v20 {
+  .croquis-box-v21 {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-left: 4px solid #2563eb;
@@ -1477,8 +1477,8 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     right: auto;
     left: 12px;
   }
-  .muneco-panel-v20 {
-    width: 270px;
+  .muneco-panel-v21 {
+    width: 275px;
     max-width: calc(100vw - 24px);
     background: #ffffff;
     border: 2px solid #0d9488;
@@ -1490,16 +1490,16 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     color: #172033;
     display: none;
   }
-  .muneco-panel-v20.abierto {
+  .muneco-panel-v21.abierto {
     display: block;
   }
-  .muneco-bar-v20 {
+  .muneco-bar-v21 {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 5px;
   }
-  #asistente-limpieza-jcyl.lado-izq .muneco-bar-v20 {
+  #asistente-limpieza-jcyl.lado-izq .muneco-bar-v21 {
     justify-content: flex-start;
   }
   .muneco-btn-mini {
@@ -1530,13 +1530,13 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
   #asistente-limpieza-jcyl.plegado #muneco-lado-btn {
     display: none;
   }
-  .muneco-chips-v20 {
+  .muneco-chips-v21 {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
     margin-top: 8px;
   }
-  .muneco-chip-v20 {
+  .muneco-chip-v21 {
     border: none;
     background: #ccfbf1;
     color: #0f766e;
@@ -1546,7 +1546,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     border-radius: 8px;
     cursor: pointer;
   }
-  .muneco-opt-v20 {
+  .muneco-opt-v21 {
     display: block;
     width: 100%;
     text-align: left;
@@ -1565,10 +1565,10 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 <a id="btn-zona-juegos-jcyl" href="juegos.html">🎮 Juegos</a>
 
 <div id="croquis-flotante-jcyl">
-  <div class="croquis-card-v20">
-    <div class="croquis-top-v20">
+  <div class="croquis-card-v21">
+    <div class="croquis-top-v21">
       <div style="font-size:1rem;font-weight:800;color:#172033;">📐 Croquis Rapido del Tema</div>
-      <select id="selector-croquis-v20" style="padding:7px 11px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#172033;font-weight:700;font-size:0.84rem;max-width:100%;">
+      <select id="selector-croquis-v21" style="padding:7px 11px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#172033;font-weight:700;font-size:0.84rem;max-width:100%;">
         <option value="0">Comun 1 - CE 1978 y Estatuto CyL</option>
         <option value="1">Comun 2 - Administracion de Castilla y Leon</option>
         <option value="2">Comun 3 - TREBEP y Convenio Personal Laboral</option>
@@ -1581,24 +1581,24 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
         <option value="9">Especifico 7 - Higiene en Contacto con Alimentos</option>
       </select>
     </div>
-    <div id="contenido-croquis-v20" class="croquis-grid-v20"></div>
+    <div id="contenido-croquis-v21" class="croquis-grid-v21"></div>
   </div>
 </div>
 
 <div id="asistente-limpieza-jcyl" class="plegado">
-  <div id="muneco-panel-v20" class="muneco-panel-v20">
+  <div id="muneco-panel-v21" class="muneco-panel-v21">
     <div style="font-weight:800;color:#0f766e;margin-bottom:4px;">🧹 Don Escoba · Repaso Rapido</div>
-    <div id="muneco-salida-v20">Pulsa un boton para ver resumen, trampas, trucos o un minitest.</div>
-    <div class="muneco-chips-v20">
-      <button type="button" id="m-btn-resumen" class="muneco-chip-v20">📌 Resumen</button>
-      <button type="button" id="m-btn-trampa" class="muneco-chip-v20">⚠️ Trampa</button>
-      <button type="button" id="m-btn-truco" class="muneco-chip-v20">💡 Truco</button>
-      <button type="button" id="m-btn-test" class="muneco-chip-v20">⚡ Minitest</button>
+    <div id="muneco-salida-v21">Pulsa un boton para ver resumen, trampas, trucos o un minitest.</div>
+    <div class="muneco-chips-v21">
+      <button type="button" id="m-btn-resumen" class="muneco-chip-v21">📌 Resumen</button>
+      <button type="button" id="m-btn-trampa" class="muneco-chip-v21">⚠️ Trampa</button>
+      <button type="button" id="m-btn-truco" class="muneco-chip-v21">💡 Truco</button>
+      <button type="button" id="m-btn-test" class="muneco-chip-v21">⚡ Minitest</button>
     </div>
     <div id="m-test-zona" style="margin-top:8px;"></div>
   </div>
 
-  <div class="muneco-bar-v20">
+  <div class="muneco-bar-v21">
     <button type="button" id="muneco-lado-btn" class="muneco-btn-mini" title="Cambiar de lado">↔️</button>
     <button type="button" id="muneco-plegar-btn" class="muneco-btn-mini" title="Abrir o plegar">➕</button>
     <button type="button" id="muneco-abrir-btn" class="muneco-main-btn" title="Don Escoba">
@@ -1608,8 +1608,20 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
   </div>
 </div>
 
-<script id="script-v20-jcyl">
+<script id="script-v21-jcyl">
 (function() {
+  // 1) Al tocar un tema en el listado en movil o pantalla estrecha, baja suave hasta el lector del tema
+  document.addEventListener("click", function(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".topic-item-btn") : null;
+    if (!btn) return;
+    setTimeout(function() {
+      var reader = document.querySelector(".reader-card, .topic-reader, #topic-reader, main article, .reader-top");
+      if (reader && reader.scrollIntoView) {
+        reader.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 90);
+  }, true);
+
   var temas = [
     [
       { c: "#2563eb", t: "1. Base Constitucional", d: "CE 1978: principios, derechos y garantias." },
@@ -1677,32 +1689,20 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     "PAS = Proteger, Avisar, Socorrer. Primero aseguras y avisas, luego socorres.",
     "Nunca mezcles lejia con amoniaco ni con acidos/salfuman.",
     "Cargas: pegadas al cuerpo, flexionando piernas y sin girar la cintura.",
-    "En evacuacion por incendio: nunca usar ascensores ni tapar salidas."
+    "En evacuacion por incendio: nunca usar ascensores ni tapar salidas.",
+    "Limpieza primero y desinfeccion despues: la suciedad resta eficacia al desinfectante."
   ];
 
   var preguntas = [
-    {
-      q: "Que significa la A en la conducta PAS?",
-      o: ["Avisar (112)", "Aislar el edificio", "Apagar luces"],
-      ok: 0,
-      why: "PAS = Proteger, Avisar, Socorrer."
-    },
-    {
-      q: "Que se debe hacer antes de desinfectar una superficie sucia?",
-      o: ["Limpiarla primero", "Taparla con plastico", "Aplicar calor directo"],
-      ok: 0,
-      why: "Primero se limpia la suciedad y despues se desinfecta."
-    },
-    {
-      q: "Que no debes mezclar nunca con lejia?",
-      o: ["Agua", "Amoniaco o acidos", "Jabon neutro"],
-      ok: 1,
-      why: "Mezclar lejia con amoniaco o acidos genera gases peligrosos."
-    }
+    { q: "Que significa la A en la conducta PAS?", o: ["Avisar (112)", "Aislar el edificio", "Apagar luces"], ok: 0, why: "PAS = Proteger, Avisar, Socorrer." },
+    { q: "Que se hace antes de desinfectar una superficie sucia?", o: ["Limpiarla primero", "Taparla con plastico", "Aplicar calor directo"], ok: 0, why: "Primero se limpia la suciedad y despues se desinfecta." },
+    { q: "Que no debes mezclar nunca con lejia?", o: ["Agua", "Amoniaco o acidos", "Jabon neutro"], ok: 1, why: "Lejia + amoniaco o acidos genera gases toxicos." },
+    { q: "En manejo manual de cargas, ¿como es mas seguro?", o: ["Carga cerca y piernas flexionadas", "Espalda arqueada y giro rapido", "Carga lejos del cuerpo"], ok: 0, why: "Carga pegada al cuerpo, piernas flexionadas y sin giros bruscos." },
+    { q: "Durante un incendio en el edificio, ¿que debes evitar?", o: ["Usar el ascensor", "Mantener vias libres", "Seguir indicaciones de evacuacion"], ok: 0, why: "Nunca debe usarse el ascensor en una evacuacion por incendio." }
   ];
 
-  var sel = document.getElementById("selector-croquis-v20");
-  var box = document.getElementById("contenido-croquis-v20");
+  var sel = document.getElementById("selector-croquis-v21");
+  var box = document.getElementById("contenido-croquis-v21");
 
   function getActual() {
     var idx = sel ? (parseInt(sel.value, 10) || 0) : 6;
@@ -1717,7 +1717,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     var html = "";
     for (var i = 0; i < cur.nodes.length; i++) {
       var n = cur.nodes[i];
-      html += '<div class="croquis-box-v20" style="border-left-color:' + n.c + ';">' +
+      html += '<div class="croquis-box-v21" style="border-left-color:' + n.c + ';">' +
               '<div style="font-weight:800;color:#172033;margin-bottom:3px;">' + n.t + '</div>' +
               '<div style="color:#475569;font-size:0.79rem;">' + n.d + '</div>' +
               '</div>';
@@ -1729,8 +1729,8 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
   renderCroquis();
 
   var wrap = document.getElementById("asistente-limpieza-jcyl");
-  var panel = document.getElementById("muneco-panel-v20");
-  var salida = document.getElementById("muneco-salida-v20");
+  var panel = document.getElementById("muneco-panel-v21");
+  var salida = document.getElementById("muneco-salida-v21");
   var testZona = document.getElementById("m-test-zona");
   var abrirBtn = document.getElementById("muneco-abrir-btn");
   var plegarBtn = document.getElementById("muneco-plegar-btn");
@@ -1758,13 +1758,11 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       }
     });
   }
-
   if (plegarBtn) {
     plegarBtn.addEventListener("click", function() {
       setPlegado(!wrap.classList.contains("plegado"));
     });
   }
-
   if (ladoBtn) {
     ladoBtn.addEventListener("click", function() {
       wrap.classList.toggle("lado-izq");
@@ -1805,7 +1803,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
       (function(idx) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "muneco-opt-v20";
+        b.className = "muneco-opt-v21";
         b.textContent = item.o[idx];
         b.addEventListener("click", function() {
           var all = testZona.querySelectorAll("button");
@@ -1824,7 +1822,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
           }
           var nextB = document.createElement("button");
           nextB.type = "button";
-          nextB.className = "muneco-chip-v20";
+          nextB.className = "muneco-chip-v21";
           nextB.style.marginTop = "6px";
           nextB.textContent = "Otra pregunta";
           nextB.addEventListener("click", showMiniQ);
