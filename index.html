@@ -1414,7 +1414,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     right: 8px !important;
     left: auto !important;
     bottom: auto !important;
-    z-index: 2147483647 !important;
+    z-index: 20 !important;
     background: #0f766e !important;
     color: #ffffff !important;
     text-decoration: none !important;
@@ -1561,8 +1561,6 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     cursor: pointer;
   }
 </style>
-
-<a id="btn-zona-juegos-jcyl" href="juegos.html">🎮 Juegos</a>
 
 <div id="croquis-flotante-jcyl">
   <div class="croquis-card-v21">
@@ -1922,8 +1920,8 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 
 
 <style id="pestana-juegos-garantizada-v24">
-  #btn-zona-juegos-jcyl,
-  .pestana-juegos-top-v24 {
+  
+   {
     display: inline-flex !important;
     align-items: center !important;
     gap: 5px !important;
@@ -1938,7 +1936,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     right: 10px !important;
     left: auto !important;
     bottom: auto !important;
-    z-index: 2147483647 !important;
+    z-index: 20 !important;
     background: #0f766e !important;
     color: #ffffff !important;
     font-size: 0.8rem !important;
@@ -1948,7 +1946,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     border: 1.5px solid #ffffff !important;
     box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35) !important;
   }
-  .pestana-juegos-top-v24 {
+   {
     background: #ffffff !important;
     color: #0f766e !important;
     font-size: 0.82rem !important;
@@ -1957,22 +1955,10 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     border: 1px solid #cbd5e1 !important;
   }
 </style>
-<a id="btn-zona-juegos-jcyl" href="juegos.html" title="Ir a la zona de juegos">🎮 Juegos</a>
-<script id="script-pestana-juegos-v24">
-(function() {
-  document.addEventListener("DOMContentLoaded", function() {
-    var topbar = document.querySelector("header .topbar, .topbar, header");
-    if (topbar && !document.getElementById("pestana-juegos-en-barra")) {
-      var a = document.createElement("a");
-      a.id = "pestana-juegos-en-barra";
-      a.href = "juegos.html";
-      a.className = "pestana-juegos-top-v24";
-      a.textContent = "🎮 Juegos";
-      topbar.appendChild(a);
-    }
-  });
-})();
-</script>
+
+<div id="barra-juegos-inferior-v27" style="max-width:960px;margin:14px auto 24px;padding:0 14px;">
+  <a href="juegos.html" style="display:inline-flex;align-items:center;gap:7px;background:#ffffff;color:#172033;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:800;font-size:0.88rem;padding:10px 16px;border-radius:14px;border:1px solid #cbd5e1;box-shadow:0 6px 16px rgba(15,23,42,0.12);">🎮 Juegos</a>
+</div>
 
 </body>
 </html>
