@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aula Visual · Personal de Servicios JCYL (v12 — 15+ por juego)</title>
+<title>Aula Visual · Personal de Servicios JCYL (v13 — Temario Visual + 15+ Juegos)</title>
 <style>
   :root {
     --bg: #f6f8fc;
@@ -41,7 +41,7 @@
     box-shadow: 0 10px 28px rgba(29, 78, 216, 0.22);
   }
   .topbar {
-    max-width: 960px;
+    max-width: 980px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -65,7 +65,7 @@
     border: 1px solid rgba(255,255,255,0.35);
   }
   .hud {
-    max-width: 960px;
+    max-width: 980px;
     margin: 14px auto 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
@@ -80,7 +80,7 @@
   }
   .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
   .hud-val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
-  .container { max-width: 960px; margin: 16px auto 0; padding: 0 14px; }
+  .container { max-width: 980px; margin: 16px auto 0; padding: 0 14px; }
   .tabs {
     display: flex;
     gap: 7px;
@@ -214,14 +214,50 @@
     background: var(--amber-soft);
     color: var(--amber);
   }
+  .tema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tema-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mapa-pasos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .paso-chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="topbar">
     <div>
-      <h1>🎉 Zona Juegos y Chuletas · JCYL (v12 — +15 retos por juego)</h1>
-      <div class="subtitle">15+ Mitos · 15+ Secuencias · 15+ Intrusos · 15+ Trivial Trampa · 15+ Caza Errores · 60s Exprés · Chuletas · Rebeldes</div>
+      <h1>🎨 Temario Visual y Zona Juegos · JCYL (v13)</h1>
+      <div class="subtitle">Mapas visuales de los 11 temas · Símbolos y esquemas · 15+ retos en cada juego</div>
     </div>
     <a href="index.html" class="back-link">🏠 Volver al Aula</a>
   </div>
@@ -247,18 +283,70 @@
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="mito">🔮 Mito o Realidad (16)</button>
+    <button class="tab-btn active" data-tab="temario-visual">🧠 Temario Visual (11)</button>
+    <button class="tab-btn" data-tab="mito">🔮 Mito o Realidad (16)</button>
     <button class="tab-btn" data-tab="secuencia">🧩 Secuencias (15)</button>
     <button class="tab-btn" data-tab="intruso">🕵️‍♂️ El Intruso (16)</button>
     <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa (16)</button>
     <button class="tab-btn" data-tab="caza">🚨 Caza Errores (15)</button>
-    <button class="tab-btn" data-tab="express">⚡ 60s Exprés (16+)</button>
-    <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15 tarjetas)</button>
+    <button class="tab-btn" data-tab="express">⚡ 60s Exprés</button>
+    <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15)</button>
     <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
   </div>
 
+  <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
+  <section class="panel active" id="tab-temario-visual">
+    <div class="card">
+      <div class="card-title">🧠 Mapa Visual de los 11 Temas (Comunes + Específicos)</div>
+      <p class="muted">Cada tema resumido en formato visual con icono, ancla mental, secuencia clave y trampa típica para repasar de un vistazo.</p>
+      <div class="filter-bar">
+        <button class="btn btn-primary" id="filter-todos">Todos (11)</button>
+        <button class="btn btn-soft" id="filter-comunes">Comunes (4)</button>
+        <button class="btn btn-soft" id="filter-especificos">Específicos (7)</button>
+      </div>
+      <div class="tema-grid" id="temario-visual-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🪧 Panel Visual Rápido: Iconos y Reglas de Oro en Servicio</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Bloque / Área</th>
+              <th>Ancla Visual</th>
+              <th>Qué fijar en la memoria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Común 1–2</strong></td>
+              <td>🏛️ CE 1978 · 📜 Estatuto CyL · ⚙️ Junta</td>
+              <td>Marco constitucional, autonomía de Castilla y León y organización administrativa.</td>
+            </tr>
+            <tr>
+              <td><strong>Común 3–4</strong></td>
+              <td>👥 TREBEP / Convenio · 🛡️ PRL / Igualdad</td>
+              <td>Derechos, deberes y organización del personal, prevención y trato igualitario.</td>
+            </tr>
+            <tr>
+              <td><strong>Específicos 1–3</strong></td>
+              <td>🧺 Lavado/Plancha · 🧹 Limpieza · 🍽️ Comedor</td>
+              <td>Clasificación y etiquetas textiles, higiene de superficies y servicio/puesta a punto.</td>
+            </tr>
+            <tr>
+              <td><strong>Específicos 4–7</strong></td>
+              <td>🚨 PAS/Cargas · 🏷️ Etiquetas/Residuos · 🥗 Alimentos</td>
+              <td>Seguridad laboral y emergencias, gestión de residuos y manipuladores de alimentos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- 1. MITO O REALIDAD (16) -->
-  <section class="panel active" id="tab-mito">
+  <section class="panel" id="tab-mito">
     <div class="card">
       <div class="card-title">🔮 Duelo "Mito o Realidad" <span class="pill pill-violet">+15 XP</span> <span class="pill pill-blue" id="mito-counter">1 / 16</span></div>
       <p class="muted">¿Mito popular o regla real del temario y del día a día en centros de la JCYL?</p>
@@ -344,7 +432,7 @@
   <section class="panel" id="tab-express">
     <div class="card">
       <div class="card-title">
-        ⚡ Reto 60s Exprés (16+ preguntas rotativas)
+        ⚡ Reto 60s Exprés (16 preguntas rotativas)
         <span class="timer-badge" id="timer-display">60s</span>
       </div>
       <p class="muted">Responde rápido durante un minuto, suma XP y bate tu récord.</p>
@@ -429,12 +517,13 @@
 </div>
 
 <script>
-const STORAGE_KEY = "aula_visual_jcyl_v12_state";
+const STORAGE_KEY = "aula_visual_jcyl_v13_state";
 const state = {
   xp: 0,
   record60: 0,
   streak: 0,
   rebeldes: [],
+  temaFilter: "todos",
   mIdx: 0,
   sIdx: 0,
   sCurrent: [],
@@ -448,6 +537,108 @@ const state = {
   fIdx: 0,
   fFlipped: false
 };
+
+const temarioVisualData = [
+  {
+    tipo: "comun",
+    badge: "Común 1",
+    icono: "🏛️",
+    titulo: "CE 1978 y Estatuto de Autonomía de Castilla y León",
+    idea: "Principios constitucionales, derechos fundamentales y marco institucional básico de CyL.",
+    pasos: ["CE 1978 (base)", "Estatuto CyL (norma básica)", "Instituciones básicas"],
+    trampa: "Confundir órganos/competencias estatales con autonómicos o mezclar plazos/mayorías."
+  },
+  {
+    tipo: "comun",
+    badge: "Común 2",
+    icono: "⚙️",
+    titulo: "Administración de la Comunidad de Castilla y León",
+    idea: "Estructura orgánica y funcional de la Junta y la Administración autonómica.",
+    pasos: ["Presidencia / Junta", "Consejerías y órganos", "Servicio al ciudadano"],
+    trampa: "Mezclar funciones de dirección política con ejecución o gestión ordinaria."
+  },
+  {
+    tipo: "comun",
+    badge: "Común 3",
+    icono: "👥",
+    titulo: "TREBEP y Convenio Colectivo del Personal Laboral JCYL",
+    idea: "Derechos, deberes, permisos, jornada, régimen disciplinario y condiciones laborales.",
+    pasos: ["Estatuto básico / Convenio", "Derechos y deberes", "Organización y permisos"],
+    trampa: "Aplicar reglas sueltas sin distinguir condición o regulación específica del convenio."
+  },
+  {
+    tipo: "comun",
+    badge: "Común 4",
+    icono: "🤝",
+    titulo: "Seguridad y Salud, Igualdad, Discapacidad y Violencia de Género",
+    idea: "Enfoque preventivo, igualdad efectiva, accesibilidad y protección integral.",
+    pasos: ["Prevención y salud", "Igualdad y no discriminación", "Atención accesible"],
+    trampa: "Tratar igualdad o accesibilidad como mero trámite en vez de principio transversal."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 1",
+    icono: "🧺",
+    titulo: "Lavado y Planchado de Ropa",
+    idea: "Clasificación previa, temperaturas, detergentes y planchado según fibra y suciedad.",
+    pasos: ["Clasificar (suciedad/color/fibra)", "Lavado y aclarado", "Secado y planchado seguro"],
+    trampa: "Mezclar prendas con distinto riesgo higiénico o ignorar símbolos de cuidado."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 2",
+    icono: "🧹",
+    titulo: "Limpieza de Instalaciones, Útiles y Superficies",
+    idea: "Métodos de limpieza, desinfección, conservación de superficies y uso de útiles.",
+    pasos: ["Preparar útiles/EPI", "Limpiar y desinfectar", "Dejar seco y en orden"],
+    trampa: "Desinfectar superficies sucias sin limpieza previa o cruzar útiles sucios y limpios."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 3",
+    icono: "🍽️",
+    titulo: "Comedores: Entregas, Recogidas, Atención y Puesta a Punto",
+    idea: "Preparación de salas/menaje, reparto/recogida ordenada y trato correcto en comedor.",
+    pasos: ["Puesta a punto previa", "Servicio y atención", "Recogida e higienización"],
+    trampa: "Descuidar higiene, orden de pasos o trato en momentos de mayor afluencia."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 4",
+    icono: "🚨",
+    titulo: "Prevención de Riesgos Laborales, Primeros Auxilios y Emergencias",
+    idea: "Postura en cargas, prevención de caídas, conducta PAS y planes de emergencia/evacuación.",
+    pasos: ["Prevenir (postura/orden)", "PAS (Proteger-Avisar-Socorrer)", "Evacuar sin ascensor"],
+    trampa: "Usar ascensor en incendio o levantar cargas girando el tronco."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 5",
+    icono: "🏷️",
+    titulo: "Símbolos y Normas de Lavandería",
+    idea: "Lectura rápida de pictogramas textiles: lavado, lejía, secado, planchado y limpieza en seco.",
+    pasos: ["Leer etiqueta textil", "Comprobar símbolos clave", "Aplicar ciclo adecuado"],
+    trampa: "Confundir símbolos parecidos de lavado/secado o usar lejía cuando está prohibida."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 6",
+    icono: "♻️",
+    titulo: "Etiquetado de Productos, Limpieza Ecológica y Residuos",
+    idea: "Pictogramas de peligro, dosificación responsable, criterios ecológicos y segregación de residuos.",
+    pasos: ["Leer etiqueta y riesgos", "Dosificar / criterio ecológico", "Segregar residuos"],
+    trampa: "Mezclar químicos (lejía + amoníaco/ácidos) o verter/mezclar residuos indebidamente."
+  },
+  {
+    tipo: "especifico",
+    badge: "Específico 7",
+    icono: "🥗",
+    titulo: "Higiene del Personal en Contacto con Alimentos",
+    idea: "Prácticas higiénicas personales, prevención de contaminación cruzada y control sanitario.",
+    pasos: ["Higiene personal y ropa", "Evitar contaminación cruzada", "Control de conservación"],
+    trampa: "Tocar alimentos sin higiene previa o mezclar superficies/útiles contaminados."
+  }
+];
 
 function saveState() {
   try {
@@ -472,7 +663,54 @@ function loadState() {
   } catch (e) {}
 }
 
-// 16 MITOS O REALIDADES
+function renderTemarioVisual() {
+  const grid = document.getElementById("temario-visual-grid");
+  const filtered = temarioVisualData.filter(item => {
+    if (state.temaFilter === "comunes") return item.tipo === "comun";
+    if (state.temaFilter === "especificos") return item.tipo === "especifico";
+    return true;
+  });
+
+  grid.innerHTML = filtered.map(t => `
+    <div class="tema-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="pill ${t.tipo === "comun" ? "pill-blue" : "pill-teal"}">${t.badge}</span>
+        <span style="font-size:1.3rem;">${t.icono}</span>
+      </div>
+      <h3 style="font-size:0.98rem; font-weight:800;">${t.titulo}</h3>
+      <p class="muted" style="font-size:0.84rem;">${t.idea}</p>
+      <div class="mapa-pasos">
+        ${t.pasos.map(p => `<span class="paso-chip">${p}</span>`).join(" ➡️ ")}
+      </div>
+      <p style="font-size:0.8rem; color:#881337; background:#fff1f2; padding:7px 9px; border-radius:10px;">
+        <strong>Ojo a la trampa:</strong> ${t.trampa}
+      </p>
+    </div>
+  `).join("");
+}
+
+document.getElementById("filter-todos").onclick = () => {
+  state.temaFilter = "todos";
+  document.getElementById("filter-todos").className = "btn btn-primary";
+  document.getElementById("filter-comunes").className = "btn btn-soft";
+  document.getElementById("filter-especificos").className = "btn btn-soft";
+  renderTemarioVisual();
+};
+document.getElementById("filter-comunes").onclick = () => {
+  state.temaFilter = "comunes";
+  document.getElementById("filter-todos").className = "btn btn-soft";
+  document.getElementById("filter-comunes").className = "btn btn-primary";
+  document.getElementById("filter-especificos").className = "btn btn-soft";
+  renderTemarioVisual();
+};
+document.getElementById("filter-especificos").onclick = () => {
+  state.temaFilter = "especificos";
+  document.getElementById("filter-todos").className = "btn btn-soft";
+  document.getElementById("filter-comunes").className = "btn btn-soft";
+  document.getElementById("filter-especificos").className = "btn btn-primary";
+  renderTemarioVisual();
+};
+
 const mitosData = [
   { tag: "Prevención", q: "Si llevo guantes o equipo de protección individual, ya no importa cómo sea la postura al levantar una carga pesada.", isMito: true, exp: "¡Mito! El EPI no sustituye a una buena postura ni a una manipulación segura." },
   { tag: "Emergencias", q: "La conducta PAS significa Proteger, Avisar y Socorrer.", isMito: false, exp: "¡Realidad! Proteger el lugar, avisar (112) y socorrer es la secuencia básica PAS." },
@@ -492,7 +730,6 @@ const mitosData = [
   { tag: "Igualdad y Prevención", q: "La igualdad efectiva entre mujeres y hombres y la prevención de riesgos laborales son materias transversales en el sector público.", isMito: false, exp: "¡Realidad! Forman parte del marco normativo y de servicio público." }
 ];
 
-// 15 SECUENCIAS
 const secuenciasData = [
   { title: "1. Ante un derrame líquido en una zona de paso:", correct: ["Avisar / señalizar la zona para evitar resbalones", "Preparar los útiles adecuados según el tipo de vertido", "Limpiar y secar dejando la superficie segura"], shuffled: ["Limpiar y secar dejando la superficie segura", "Avisar / señalizar la zona para evitar resbalones", "Preparar los útiles adecuados según el tipo de vertido"], exp: "Primero avisar/señalizar, luego preparar útiles y finalmente limpiar y secar." },
   { title: "2. Al levantar una caja pesada desde el suelo:", correct: ["Acercar la carga al cuerpo y colocar los pies con buen apoyo", "Flexionar rodillas manteniendo la espalda lo más recta posible", "Elevar con las piernas sin girar bruscamente el tronco"], shuffled: ["Elevar con las piernas sin girar bruscamente el tronco", "Acercar la carga al cuerpo y colocar los pies con buen apoyo", "Flexionar rodillas manteniendo la espalda lo más recta posible"], exp: "Preparar postura y acercar carga antes de impulsar con las piernas." },
@@ -511,7 +748,6 @@ const secuenciasData = [
   { title: "15. Al terminar la jornada:", correct: ["Recoger, limpiar y guardar útiles y EPI en su lugar", "Dejar zonas y accesos ordenados y seguros", "Comunicar incidencias pendientes si las hubiera"], shuffled: ["Comunicar incidencias pendientes si las hubiera", "Recoger, limpiar y guardar útiles y EPI en su lugar", "Dejar zonas y accesos ordenados y seguros"], exp: "Recoger/guardar, dejar orden y comunicar incidencias." }
 ];
 
-// 16 INTRUSOS
 const intrusosData = [
   { q: "1. Intruso en buena manipulación de cargas:", opts: ["Acercar la carga al cuerpo", "Flexionar las rodillas", "Girar bruscamente la cintura con peso", "Mantener buen apoyo de pies"], ans: 2, exp: "Girar bruscamente la cintura con carga es el intruso." },
   { q: "2. Intruso en un almacén seguro:", opts: ["Pasillos libres", "Cargas pesadas abajo", "Etiquetas visibles", "Caja bloqueando un extintor"], ans: 3, exp: "Bloquear un extintor es el intruso peligroso." },
@@ -531,7 +767,6 @@ const intrusosData = [
   { q: "16. Intruso en higiene alimentaria:", opts: ["Superficies limpias", "Control de temperaturas/caducidades", "Evitar contaminación cruzada", "Dejar alimentos perecederos expuestos horas"], ans: 3, exp: "Dejar alimentos expuestos sin control es el intruso." }
 ];
 
-// 16 TRIVIAL TRAMPA
 const trivialQuestions = [
   { cat: "Prevención", q: "1. ¿Es cierto que el EPI debe usarse siempre como primera opción antes que la protección colectiva?", opts: ["Verdadero: el EPI va siempre primero.", "Trampa: la protección colectiva es prioritaria; el EPI se usa cuando no basta lo colectivo.", "Falso: los EPI nunca son obligatorios."], ans: 1, exp: "La protección colectiva tiene prioridad frente al EPI." },
   { cat: "Cargas", q: "2. Al levantar una caja pesada del suelo, ¿qué protege mejor la espalda?", opts: ["Piernas rectas y doblar la cintura.", "Girar el torso subiendo el peso.", "Acercar la carga al cuerpo, flexionar rodillas y mantener postura estable."], ans: 2, exp: "Acercar la carga y flexionar rodillas reduce el esfuerzo lumbar." },
@@ -551,7 +786,6 @@ const trivialQuestions = [
   { cat: "Seguridad", q: "16. Si detectas un riesgo o avería peligrosa en tu puesto, ¿qué debes hacer?", opts: ["Callarlo para no molestar.", "Comunicarlo y tomar medidas preventivas dentro de tus funciones.", "Seguir forzando el equipo averiado."], ans: 1, exp: "Comunicar incidencias y actuar con prudencia previene accidentes." }
 ];
 
-// 15 CAZA DE ERRORES
 const cazaCasos = [
   { escena: "1) Cajas pesadas en baldas bajas. 2) Escalera apoyada delante de un extintor. 3) Pasillos libres.", opts: ["Error en 1.", "Error en 2: se bloquea o dificulta el acceso a un extintor.", "Sin error."], ans: 1, exp: "Nunca se debe obstaculizar un extintor." },
   { escena: "1) Suelo mojado señalizado con cartel. 2) Carro de limpieza bien aparcado. 3) Cable eléctrico cruzando el pasillo.", opts: ["Error en 1.", "Error en 2.", "Error en 3: cable cruzando una zona de paso supone riesgo de tropiezo."], ans: 2, exp: "Un cable atravesando un paso genera riesgo de caída." },
@@ -570,7 +804,6 @@ const cazaCasos = [
   { escena: "1) Registro de incidencia anotado. 2) Enchufe con cable pelado usado sin avisar. 3) Zona seca.", opts: ["Error en 1.", "Error en 2: un cable o toma en mal estado supone riesgo eléctrico.", "Error en 3."], ans: 1, exp: "Los fallos eléctricos deben notificarse y no usarse." }
 ];
 
-// 15 TARJETAS GIRATORIAS
 const flashcards = [
   { tag: "TARJETA 1 · PREVENCIÓN", q: "¿Colectiva o EPI primero?", a: "Prioriza siempre la protección colectiva antes que el EPI; el EPI protege a quien lo lleva cuando lo colectivo no basta." },
   { tag: "TARJETA 2 · CARGAS", q: "¿Tres claves al levantar cargas?", a: "Acercar carga al cuerpo, flexionar rodillas y evitar giros bruscos del tronco." },
@@ -964,6 +1197,7 @@ document.getElementById("flash-prev").onclick = () => {
 };
 
 loadState();
+renderTemarioVisual();
 renderMito();
 renderSecuencia();
 renderIntruso();
