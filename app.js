@@ -16,7 +16,7 @@ tabButtons.forEach((btn) => {
   });
 });
 
-// Temario con búsqueda y progreso
+// Temario con ilustración única por tema y esquema de 4 bloques
 const topicListEl = document.getElementById("topic-list");
 const topicSearchEl = document.getElementById("topic-search");
 const readerBadge = document.getElementById("reader-badge");
@@ -24,6 +24,7 @@ const readerCode = document.getElementById("reader-code");
 const readerTitle = document.getElementById("reader-title");
 const readerSummary = document.getElementById("reader-summary");
 const readerIllustration = document.getElementById("reader-illustration");
+const readerSchema = document.getElementById("reader-schema");
 const readerBody = document.getElementById("reader-body");
 const markReadBtn = document.getElementById("mark-read-btn");
 const progressText = document.getElementById("progress-text");
@@ -39,26 +40,6 @@ function updateProgress() {
   const total = TEMARIO_OFICIAL.length;
   progressText.textContent = `${count} / ${total} temas`;
   progressBar.style.width = `${Math.round((count / total) * 100)}%`;
-}
-
-function getTopicSvg(block) {
-  if (block === "comun") {
-    return `<svg viewBox="0 0 350 110" aria-hidden="true">
-      <rect x="10" y="10" width="330" height="90" rx="14" fill="#fff1f2" stroke="#fda4af"/>
-      <rect x="28" y="26" width="84" height="58" rx="8" fill="#ffffff" stroke="#9f1239" stroke-width="2"/>
-      <line x1="40" y1="44" x2="100" y2="44" stroke="#9f1239" stroke-width="2.5"/>
-      <line x1="40" y1="58" x2="94" y2="58" stroke="#fda4af" stroke-width="2.5"/>
-      <text x="222" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#881337">BLOQUE COMÚN (1–4)</text>
-      <text x="222" y="70" text-anchor="middle" font-size="11.5" fill="#9f1239">Constitución · Estatuto · JCYL · Igualdad</text>
-    </svg>`;
-  }
-  return `<svg viewBox="0 0 350 110" aria-hidden="true">
-    <rect x="10" y="10" width="330" height="90" rx="14" fill="#fef3c7" stroke="#fcd34d"/>
-    <circle cx="62" cy="55" r="24" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-    <text x="62" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">ESP</text>
-    <text x="222" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">BLOQUE ESPECÍFICO (1–7)</text>
-    <text x="222" y="70" text-anchor="middle" font-size="11.5" fill="#b45309">Lavandería · Limpieza · Comedores · PRL</text>
-  </svg>`;
 }
 
 function renderMarkdownLite(md) {
@@ -140,7 +121,16 @@ function renderTopicReader(topic) {
   readerCode.textContent = topic.code;
   readerTitle.textContent = topic.title;
   readerSummary.textContent = topic.summary || "";
-  readerIllustration.innerHTML = getTopicSvg(topic.block);
+  readerIllustration.innerHTML = topic.svg || "";
+
+  readerSchema.innerHTML = "";
+  (topic.schema || []).forEach((s) => {
+    const box = document.createElement("div");
+    box.className = "schema-node";
+    box.innerHTML = `<strong>${escapeHtml(s.node)}</strong><span>${escapeHtml(s.detail)}</span>`;
+    readerSchema.appendChild(box);
+  });
+
   readerBody.innerHTML = renderMarkdownLite(topic.markdown);
   markReadBtn.textContent = readTopics.has(topic.id) ? "✓ Tema marcado como leído" : "Marcar tema como leído";
 }
@@ -168,6 +158,35 @@ document.querySelectorAll(".filter-chip").forEach((chip) => {
 
 updateProgress();
 renderTopicList();
+
+// Tarjetas de memoria interactivas (Pestaña Esquemas y Tarjetas)
+const FLASHCARDS_DATA = [
+  { tag: "Común 1 · Constitución", front: "¿Cuándo entró en vigor la Constitución Española de 1978?", back: "El 29 de diciembre de 1978 (día de su publicación en el BOE). Forma política: Monarquía parlamentaria." },
+  { tag: "Común 1 · Estatuto CyL", front: "¿Cuál es la Ley Orgánica del Estatuto de Autonomía vigente de CyL?", back: "Ley Orgánica 14/2007, de 30 de noviembre. Instituciones básicas: Cortes, Presidente y Junta de CyL." },
+  { tag: "Común 2 · Administración CyL", front: "¿Cómo se llaman los órganos periféricos de la Junta en cada provincia?", back: "Delegaciones Territoriales (9 en total, una por cada provincia de Castilla y León)." },
+  { tag: "Específico 2 · Limpieza", front: "¿Qué se hace primero: limpiar o desinfectar?", back: "Siempre limpiar primero (para eliminar suciedad y materia orgánica) y desinfectar después." },
+  { tag: "Específico 6 · Seguridad Química", front: "¿Qué ocurre si mezclas lejía con amoniaco o con ácidos?", back: "Con amoniaco libera cloramina (gas muy tóxico); con ácidos/salfumán libera gas cloro." },
+  { tag: "Específico 4 · Primeros Auxilios", front: "¿Qué significan las siglas PAS en primeros auxilios?", back: "Proteger el entorno, Avisar a emergencias (112) y Socorrer a la persona afectada." },
+  { tag: "Específico 5 · Lavandería", front: "¿Qué indica una tina de lavado tachada en una prenda?", back: "Que no debe lavarse con agua. Un círculo dentro de un cuadrado indica secadora." },
+  { tag: "Específico 7 · Higiene Alimentaria", front: "¿Qué normas básicas de indumentaria rigen en contacto con alimentos?", back: "Ropa limpia exclusiva, cabello recogido/cubierto, uñas cortas sin esmalte y cero joyas o relojes." }
+];
+
+const flashcardsGrid = document.getElementById("flashcards-grid");
+FLASHCARDS_DATA.forEach((fc) => {
+  const card = document.createElement("div");
+  card.className = "flashcard";
+  let flipped = false;
+  const renderCard = () => {
+    card.classList.toggle("flipped", flipped);
+    card.innerHTML = `<small>${escapeHtml(fc.tag)} · ${flipped ? "Respuesta (toca para volver)" : "Pregunta (toca para girar)"}</small><p>${escapeHtml(flipped ? fc.back : fc.front)}</p>`;
+  };
+  card.addEventListener("click", () => {
+    flipped = !flipped;
+    renderCard();
+  });
+  renderCard();
+  flashcardsGrid.appendChild(card);
+});
 
 // Exámenes anteriores con tiempo y respuestas
 const examCardsEl = document.getElementById("exam-cards");
@@ -351,15 +370,15 @@ function answerBot(query) {
   if (!clean) return;
   appendBotMsg(clean, "user");
   const q = clean.toLowerCase();
-  let reply = "Tienes los 11 temas desarrollados en la pestaña Temario Completo, exámenes cronometrados en Exámenes y Respuestas y enlaces de descarga oficial en Descargas Oficiales.";
+  let reply = "Cada uno de los 11 temas incluye su dibujo, un esquema de 4 bloques y la teoría desarrollada. Además tienes tarjetas giratorias en Esquemas y Tarjetas.";
   if (q.includes("descargar") || q.includes("pdf") || q.includes("eclap") || q.includes("oficial")) {
-    reply = "El desarrollo oficial de las materias específicas de Personal de Servicios lo publica ECLAP (eclap.jcyl.es) y las bases/anexos están en empleopublico.jcyl.es, además de la normativa en BOE y BOCYL.";
+    reply = "En ECLAP (eclap.jcyl.es) puedes descargar los PDF oficiales de las 7 materias específicas de Personal de Servicios; las bases y el Anexo II están en empleopublico.jcyl.es.";
   } else if (q.includes("lejia") || q.includes("lejía") || q.includes("amoniaco") || q.includes("limpieza")) {
-    reply = "En limpieza: limpia siempre antes de desinfectar y nunca mezcles lejía con amoniaco ni con ácidos/salfumán.";
+    reply = "En limpieza: limpia siempre antes de desinfectar y nunca mezcles lejía con amoniaco (cloramina) ni con ácidos/salfumán (gas cloro).";
+  } else if (q.includes("simbolo") || q.includes("símbolo") || q.includes("lavanderia") || q.includes("lavandería") || q.includes("ropa")) {
+    reply = "Símbolos textiles: tina = lavado con agua (tachada = no lavar con agua), triángulo = blanqueo, cuadrado con círculo = secadora, plancha = temperatura por puntos y círculo = limpieza en seco.";
   } else if (q.includes("alimento") || q.includes("higiene") || q.includes("comedor")) {
-    reply = "En higiene alimentaria y comedores: higiene de manos constante, vestimenta limpia y exclusiva, cabello recogido y sin mezclar útiles de limpieza/residuos con alimentos.";
-  } else if (q.includes("examen") || q.includes("tiempo") || q.includes("respuesta")) {
-    reply = "En Exámenes y Respuestas puedes elegir simulacro, practicar con cronómetro y activar la corrección inmediata o ver todas las respuestas explicadas.";
+    reply = "En higiene alimentaria y comedores: lavado frecuente de manos, vestimenta exclusiva, cabello recogido y sin joyas ni relojes.";
   }
   appendBotMsg(reply, "ai");
 }
