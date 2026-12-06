@@ -1451,7 +1451,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 
 </script>
 
-<style id="btn-juegos-limpio-v13">
+<style id="croquis-esquema-index-v14">
   #btn-zona-juegos-jcyl {
     position: fixed !important;
     top: 8px !important;
@@ -1473,10 +1473,174 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     display: inline-flex !important;
     align-items: center !important;
     gap: 4px !important;
-    opacity: 0.92 !important;
+    opacity: 0.94 !important;
   }
+  #croquis-flotante-jcyl {
+    max-width: 920px;
+    margin: 14px auto;
+    padding: 0 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .croquis-card-jcyl {
+    background: #ffffff;
+    border: 1.5px solid #dbeafe;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 18px rgba(23, 32, 51, 0.06);
+  }
+  .croquis-header-jcyl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .croquis-title-jcyl {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #172033;
+  }
+  .croquis-select-jcyl {
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #172033;
+    font-weight: 700;
+    font-size: 0.84rem;
+    max-width: 100%;
+  }
+  .croquis-diagrama-jcyl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .croquis-nodo-jcyl {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+  }
+  .croquis-nodo-jcyl.teal { border-left-color: #0d9488; }
+  .croquis-nodo-jcyl.amber { border-left-color: #d97706; }
+  .croquis-nodo-jcyl.rose { border-left-color: #e11d48; }
+  .croquis-nodo-titulo { font-weight: 800; color: #172033; margin-bottom: 3px; }
+  .croquis-nodo-texto { color: #475569; font-size: 0.79rem; }
 </style>
+
 <a id="btn-zona-juegos-jcyl" href="juegos.html" title="Abrir zona de juegos y chuletas">🎮 Juegos</a>
+
+<div id="croquis-flotante-jcyl" aria-label="Croquis visual por tema">
+  <div class="croquis-card-jcyl">
+    <div class="croquis-header-jcyl">
+      <div class="croquis-title-jcyl">📐 Croquis Rápido del Tema (Vista Esquema)</div>
+      <select id="selector-croquis-tema" class="croquis-select-jcyl">
+        <option value="0">Común 1 · CE 1978 y Estatuto CyL</option>
+        <option value="1">Común 2 · Administración de Castilla y León</option>
+        <option value="2">Común 3 · TREBEP y Convenio Personal Laboral</option>
+        <option value="3">Común 4 · PRL, Igualdad, Discapacidad y Violencia Género</option>
+        <option value="4">Específico 1 · Lavado y Planchado de Ropa</option>
+        <option value="5">Específico 2 · Limpieza de Instalaciones y Superficies</option>
+        <option value="6" selected>Específico 3/4 · Comedores y PRL / PAS / Emergencias</option>
+        <option value="7">Específico 5 · Símbolos y Normas de Lavandería</option>
+        <option value="8">Específico 6 · Etiquetado, Limpieza Ecológica y Residuos</option>
+        <option value="9">Específico 7 · Higiene en Contacto con Alimentos</option>
+      </select>
+    </div>
+    <div id="contenido-croquis-tema" class="croquis-diagrama-jcyl"></div>
+  </div>
+</div>
+
+<script id="script-croquis-index-v14">
+(function() {
+  const croquisTemas = [
+    [
+      { cls: "", t: "1. Base Constitucional", d: "CE 1978: principios, derechos y garantías." },
+      { cls: "teal", t: "2. Norma Autonómica", d: "Estatuto de Autonomía de Castilla y León." },
+      { cls: "amber", t: "3. Clave de Repaso", d: "Diferenciar marco estatal y autonómico." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Cruzar órganos o plazos sin fijar la norma." }
+    ],
+    [
+      { cls: "", t: "1. Estructura", d: "Junta de Castilla y León y organización." },
+      { cls: "teal", t: "2. Funciones", d: "Dirección política y gestión administrativa." },
+      { cls: "amber", t: "3. Clave de Repaso", d: "Cómo se articulan órganos y centros." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Confundir funciones o niveles de decisión." }
+    ],
+    [
+      { cls: "", t: "1. Marco Laboral", d: "TREBEP + Convenio Colectivo Personal Laboral JCYL." },
+      { cls: "teal", t: "2. Día a Día", d: "Derechos, deberes, permisos y jornada." },
+      { cls: "amber", t: "3. Clave de Repaso", d: "Requisitos y límites generales del puesto." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Generalizar excepciones o reglas concretas." }
+    ],
+    [
+      { cls: "", t: "1. Salud Laboral", d: "Prevención de riesgos y entorno seguro." },
+      { cls: "teal", t: "2. Igualdad y Trato", d: "Igualdad efectiva, discapacidad y violencia de género." },
+      { cls: "amber", t: "3. Clave de Repaso", d: "Respeto, accesibilidad y prevención activa." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Ver igualdad o accesibilidad como algo secundario." }
+    ],
+    [
+      { cls: "", t: "1. Clasificación", d: "Suciedad, color y tipo de tejido antes de empezar." },
+      { cls: "teal", t: "2. Lavado y Secado", d: "Temperaturas, detergentes y secado acorde." },
+      { cls: "amber", t: "3. Planchado", d: "Ajuste al tejido y orden de prendas." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Mezclar ropa contaminada o ignorar etiquetas." }
+    ],
+    [
+      { cls: "", t: "1. Preparación", d: "Útiles limpios y EPI adecuado a la superficie." },
+      { cls: "teal", t: "2. Ejecución", d: "Limpiar y desinfectar según procedimiento." },
+      { cls: "amber", t: "3. Remate", d: "Secado, orden y recogida de útiles." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Desinfectar sin limpiar antes o cruzar útiles." }
+    ],
+    [
+      { cls: "", t: "1. Cargas y Postura", d: "Carga cerca, piernas flexionadas, sin giros bruscos." },
+      { cls: "teal", t: "2. Emergencias PAS", d: "Proteger · Avisar (112) · Socorrer." },
+      { cls: "amber", t: "3. Comedor y Orden", d: "Puesta a punto, servicio, recogida y accesos libres." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Usar ascensor en incendio o bloquear salidas/extintores." }
+    ],
+    [
+      { cls: "", t: "1. Lavado", d: "Cubeta y valores/límites de temperatura." },
+      { cls: "teal", t: "2. Blanqueo / Secado", d: "Lejía sí/no, secadora y plancha." },
+      { cls: "amber", t: "3. Limpieza en Seco", d: "Símbolos específicos y restricciones." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Confundir pictogramas parecidos de lavado/secado." }
+    ],
+    [
+      { cls: "", t: "1. Etiquetado", d: "Pictogramas, indicaciones y uso seguro." },
+      { cls: "teal", t: "2. Limpieza Ecológica", d: "Dosificación y criterios medioambientales." },
+      { cls: "amber", t: "3. Residuos", d: "Separación y entrega según normativa." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Mezclar lejía + amoníaco/ácidos o tirar mal residuos." }
+    ],
+    [
+      { cls: "", t: "1. Higiene Personal", d: "Manos limpias, ropa adecuada y sin adornos indebidos." },
+      { cls: "teal", t: "2. Evitar Contaminación", d: "Separar crudos/cocinados y útiles limpios/sucios." },
+      { cls: "amber", t: "3. Conservación", d: "Temperaturas, caducidades y superficies sanas." },
+      { cls: "rose", t: "4. Trampa Típica", d: "Provocar contaminación cruzada por prisas." }
+    ]
+  ];
+
+  function pintarCroquis() {
+    const sel = document.getElementById("selector-croquis-tema");
+    const box = document.getElementById("contenido-croquis-tema");
+    if (!sel || !box) return;
+    const nodes = croquisTemas[Number(sel.value) || 0] || croquisTemas[6];
+    box.innerHTML = nodes.map(n => `
+      <div class="croquis-nodo-jcyl ${n.cls}">
+        <div class="croquis-nodo-titulo">${n.t}</div>
+        <div class="croquis-nodo-texto">${n.d}</div>
+      </div>
+    `).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const sel = document.getElementById("selector-croquis-tema");
+    if (sel) sel.addEventListener("change", pintarCroquis);
+    pintarCroquis();
+  });
+  pintarCroquis();
+})();
+</script>
 
 </body>
 </html>
