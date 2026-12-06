@@ -2124,5 +2124,75 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
   }
 </style>
 
+
+<script id="script-repaso-comunes-v32">
+(function() {
+  var extraComunes = {
+    1: {
+      claves: [
+        "Art. 1.1 CE: Estado social y democrático de Derecho; valores superiores: libertad, justicia, igualdad y pluralismo político.",
+        "Art. 9.3 CE: legalidad, jerarquía normativa, publicidad de las normas, irretroactividad sancionadora/restrictiva, seguridad jurídica y responsabilidad.",
+        "Estatuto CyL (LO 14/2007): marco institucional autonómico, competencias y organización de Castilla y León."
+      ],
+      trampa: "No confundir el Título I (derechos y deberes fundamentales) con el Título VIII (organización territorial del Estado)."
+    },
+    2: {
+      claves: [
+        "Instituciones básicas de Castilla y León: Las Cortes, el Presidente de la Junta y la Junta de Castilla y León.",
+        "La Junta ejerce la función ejecutiva y la potestad reglamentaria; el Presidente nombra y separa a los Consejeros.",
+        "Organización territorial periférica: Delegaciones Territoriales en las provincias."
+      ],
+      trampa: "Las Cortes ejercen la potestad legislativa; la Junta ejerce la función ejecutiva y reglamentaria."
+    },
+    3: {
+      claves: [
+        "TREBEP (RDL 5/2015): bases del régimen del empleo público; acceso según igualdad, mérito y capacidad.",
+        "Clases de empleados públicos: funcionarios de carrera, interinos, personal laboral (fijo, indefinido o temporal) y eventual.",
+        "Deberes y código de conducta: servicio al interés general, imparcialidad, diligencia y sigilo."
+      ],
+      trampa: "El personal laboral se rige además por legislación laboral y Convenio Colectivo, no solo por el régimen estatutario funcionarial."
+    },
+    4: {
+      claves: [
+        "PRL (Ley 31/1995): derecho a protección eficaz; prioridad de eliminar riesgos y medidas colectivas frente a protección individual.",
+        "Igualdad efectiva: prohibición de discriminación directa e indirecta y de acoso por razón de sexo, además de protección frente a la violencia de género.",
+        "Discapacidad: accesibilidad universal, inclusión y ajustes razonables."
+      ],
+      trampa: "La protección individual (EPI) no sustituye a las medidas de prevención o protección colectiva cuando estas son viables."
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // Inyectamos un bloque desplegable limpio dentro de la ficha de repaso si existe al pulsar Repasar
+    document.addEventListener("click", function(e) {
+      var target = e.target;
+      if (!target) return;
+      var txt = (target.textContent || "").trim();
+      if (txt.indexOf("Repasar") !== -1) {
+        setTimeout(function() {
+          for (var t = 1; t <= 4; t++) {
+            var cont = document.getElementById("ficha-repaso-tema") || document.querySelector("[data-repaso-panel], .ficha-repaso, #repaso-rapido");
+            var prevExtra = document.getElementById("extra-comunes-v32"); if (prevExtra) prevExtra.remove();
+              if (cont) {
+              var info = extraComunes[t];
+              if (!info) continue;
+              var box = document.createElement("div");
+              box.id = "extra-comunes-v32";
+              box.style.cssText = "margin-top:10px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;font-size:0.84rem;color:#0f172a;";
+              box.innerHTML =
+                '<div style="font-weight:800;color:#0f766e;margin-bottom:6px;">📚 Ampliación por capas · Bloque Comunes</div>' +
+                '<ul style="margin:0 0 8px 18px;padding:0;">' + info.claves.map(function(c){ return '<li style="margin-bottom:4px;">' + c + '</li>'; }).join("") + '</ul>' +
+                '<div style="font-weight:700;color:#991b1b;">⚠️ Ojo al test: ' + info.trampa + '</div>';
+              cont.appendChild(box);
+              break;
+            }
+          }
+        }, 60);
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
