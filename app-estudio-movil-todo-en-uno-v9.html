@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula Visual · Oposición Personal de Servicios JCYL (v9)</title>
+  <style>
+:root {
+  --brand: #9f1239;
+  --brand-dark: #881337;
+  --bg: #fff8f6;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #f1d5dc;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ko: #b91c1c;
+  --ko-bg: #fee2e2;
+  --base-size: 16px;
+}
+
+html { font-size: var(--base-size); }
+html.large-font { --base-size: 18.5px; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.hero {
+  background: linear-gradient(125deg, #881337 0%, #be1239 55%, #e11d48 100%);
+  color: #fff;
+  padding: 2.1rem 1.4rem 2.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.hero-content { max-width: 650px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; align-items: center; }
+
+.pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pill-gold { background: #fef3c7; color: #92400e; }
+.pill-btn { border: 1px solid rgba(255,255,255,0.6); color: #fff; cursor: pointer; }
+.pill-btn.active { background: #ffffff; color: var(--brand-dark); }
+
+.hero h1 { margin: 0 0 0.45rem; font-size: 1.85rem; }
+.hero p { margin: 0; color: #ffe4e6; font-size: 0.95rem; }
+
+.progress-strip {
+  margin-top: 1rem;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+}
+
+.progress-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem; }
+.progress-track { height: 8px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: #fde047; transition: width 0.25s ease; }
+
+.hero-art .scene-svg { width: 275px; height: auto; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22)); }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  max-width: 1140px;
+  margin: -1.25rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.tab-btn {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.68rem 1rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(136, 19, 55, 0.08);
+}
+
+.tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.container { max-width: 1140px; margin: 1.5rem auto 4.8rem; padding: 0 1rem; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.45rem;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.temario-layout {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 840px) {
+  .temario-layout { grid-template-columns: 1fr; }
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.filter-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+
+.filter-chip {
+  border: 1px solid var(--border);
+  background: #fff1f2;
+  color: var(--brand-dark);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-chip.active { background: var(--brand); color: #fff; }
+
+.topic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.topic-item-btn {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.topic-item-btn:hover { border-color: #fda4af; background: #fff1f2; }
+.topic-item-btn.active { background: #ffe4e6; border-color: var(--brand); font-weight: 700; }
+.topic-item-btn small { display: block; color: var(--muted); font-size: 0.74rem; }
+.read-check { color: var(--ok); font-weight: 800; margin-left: 0.35rem; }
+
+.reader-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+
+.badge {
+  background: #ffe4e6;
+  color: var(--brand-dark);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.topic-lead { color: var(--muted); margin-top: 0; }
+.muted { color: var(--muted); font-size: 0.88rem; }
+
+.topic-svg-box { margin: 0.85rem 0 1.1rem; display: flex; justify-content: center; }
+.topic-svg-box svg { width: 100%; max-width: 470px; height: auto; }
+
+.topic-schema-box {
+  background: #fffafb;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.schema-heading { margin: 0 0 0.7rem; font-size: 1rem; color: var(--brand-dark); }
+
+.schema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0.65rem;
+}
+
+.schema-node {
+  background: #ffffff;
+  border: 1px solid #fecdd3;
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+}
+
+.schema-node strong { display: block; font-size: 0.88rem; color: var(--brand-dark); margin-bottom: 0.25rem; }
+.schema-node span { font-size: 0.83rem; color: #334155; display: block; }
+
+.reader-body h2, .reader-body h3 { color: var(--brand-dark); margin-top: 1.1rem; }
+.reader-body ul { padding-left: 1.25rem; }
+.reader-footer {
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+}
+
+.sub-section-title { color: var(--brand-dark); margin: 0.6rem 0 0.8rem; font-size: 1.08rem; }
+
+.dict-grid, .timeline-grid, .flashcards-grid, .traps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.dict-item, .time-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  background: #fffafb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dict-svg { width: 88px; height: 64px; }
+.dict-item strong { color: var(--brand-dark); font-size: 0.96rem; }
+.dict-item span, .time-card p { font-size: 0.85rem; color: #334155; margin: 0; }
+.time-card h4 { margin: 0.2rem 0; color: var(--brand-dark); }
+.card-illus {
+  display: inline-block;
+  background: #ffe4e6;
+  color: var(--brand-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+}
+
+.flashcard, .trap-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.05rem;
+  background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.trap-card { background: linear-gradient(145deg, #ffffff 0%, #fefce8 100%); border-color: #fde047; }
+.flashcard:hover, .trap-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(159, 18, 57, 0.1); }
+.flashcard.flipped { background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%); border-color: #86efac; }
+.trap-card.revealed-false { background: linear-gradient(145deg, #fef2f2 0%, #fee2e2 100%); border-color: #fca5a5; }
+.trap-card.revealed-true { background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%); border-color: #86efac; }
+
+.fc-emoji { font-size: 1.65rem; margin-bottom: 0.3rem; }
+.flashcard small, .trap-card small { display: block; font-weight: 700; color: var(--brand); margin-bottom: 0.35rem; }
+.flashcard p, .trap-card p { margin: 0; font-weight: 600; font-size: 0.92rem; }
+
+.exam-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+.quick-test-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.exam-grid, .sources-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.exam-card, .source-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem;
+  background: #fffafb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.source-icon { font-size: 1.8rem; }
+
+.checklist-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.check-svg { width: 100px; height: 82px; flex-shrink: 0; }
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffafb;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.check-row.done { background: var(--ok-bg); border-color: #86efac; text-decoration: line-through; color: #166534; }
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.btn.primary { background: var(--brand); color: #fff; }
+.btn.primary:hover { background: var(--brand-dark); }
+.btn.secondary { background: #fef3c7; color: #92400e; }
+.btn.outline { background: #fff; border: 1px solid var(--brand); color: var(--brand); }
+.btn.ghost { background: #f1f5f9; color: var(--text); }
+
+.runner-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+.timer-box {
+  background: #881337;
+  color: #fff;
+  padding: 0.55rem 1rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.runner-actions-top { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+
+.q-block {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.9rem;
+  background: #fff;
+}
+
+.q-opts { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.6rem; }
+
+.q-opt-btn {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.q-opt-btn.selected { border-color: var(--brand); background: #fff1f2; font-weight: 700; }
+.q-opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; font-weight: 700; }
+.q-opt-btn.wrong { border-color: var(--ko); background: var(--ko-bg); color: #7f1d1d; }
+
+.q-exp {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border-left: 4px solid var(--brand);
+  font-size: 0.88rem;
+}
+
+.exam-summary {
+  margin-top: 1.2rem;
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: #fff1f2;
+  border: 1px solid #fda4af;
+}
+
+.score-big { font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); margin: 0.3rem 0; }
+.hidden { display: none !important; }
+
+/* Muñeco flotante minimizable */
+.bot-widget { position: fixed; right: 18px; bottom: 18px; z-index: 1000; }
+
+@keyframes botFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.bot-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--brand);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(136, 19, 55, 0.3);
+  animation: botFloat 3.2s ease-in-out infinite;
+}
+
+.bot-svg { width: 38px; height: 38px; }
+
+.bot-panel {
+  width: 330px;
+  max-width: calc(100vw - 28px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.bot-header {
+  background: var(--brand);
+  color: #fff;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bot-header-info { display: flex; align-items: center; gap: 0.55rem; }
+.bot-badge-emoji { font-size: 1.4rem; }
+.bot-header-info small { display: block; font-size: 0.72rem; opacity: 0.9; }
+
+.bot-min-btn {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.bot-messages {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #fffafb;
+}
+
+.bot-msg { padding: 0.55rem 0.7rem; border-radius: 10px; font-size: 0.84rem; white-space: pre-line; }
+.bot-msg-ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+.bot-msg-user { background: var(--brand); color: #fff; align-self: flex-end; }
+
+.bot-quick-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.45rem 0.75rem 0.2rem; }
+.q-chip {
+  background: #ffe4e6;
+  color: var(--brand-dark);
+  border: none;
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bot-form { display: flex; gap: 0.4rem; padding: 0.6rem 0.75rem 0.75rem; }
+.bot-form input { flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+.bot-send { padding: 0.45rem 0.75rem; font-size: 0.82rem; }
+
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="pill">Junta de Castilla y León</span>
+        <span class="pill pill-gold">395 Plazas · Acceso Libre</span>
+        <span class="pill">⏳ Plazo hasta 22 dic 2026</span>
+        <button id="font-toggle-btn" type="button" class="pill pill-btn" title="Cambiar tamaño de letra">Aa+ Letra grande</button>
+      </div>
+      <h1>Personal de Servicios · Aula Visual</h1>
+      <p>11 temas ilustrados paso a paso, diccionario gráfico de símbolos y contenedores, tarjetas visuales, simulacros por bloque y guardado automático en tu móvil.</p>
+      <div class="progress-strip">
+        <div class="progress-label">
+          <span>Progreso guardado en tu móvil</span>
+          <strong id="progress-text">0 / 11 temas</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 300 195" class="scene-svg">
+        <defs>
+          <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff1f2"/>
+            <stop offset="50%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="288" height="183" rx="26" fill="url(#heroBg)" stroke="#fbcfe8" stroke-width="2.5"/>
+        <circle cx="256" cy="36" r="15" fill="#fde047"/>
+        <path d="M20 156 Q150 132 280 156 L280 176 Q150 162 20 176 Z" fill="#fecdd3"/>
+        <!-- Edificio institucional -->
+        <rect x="26" y="48" width="84" height="98" rx="10" fill="#ffffff" stroke="#881337" stroke-width="2.5"/>
+        <polygon points="68,24 22,48 114,48" fill="#9f1239"/>
+        <rect x="40" y="60" width="18" height="16" rx="3" fill="#fde68a" stroke="#881337" stroke-width="1.5"/>
+        <rect x="76" y="60" width="18" height="16" rx="3" fill="#fde68a" stroke="#881337" stroke-width="1.5"/>
+        <rect x="40" y="86" width="18" height="16" rx="3" fill="#bae6fd" stroke="#881337" stroke-width="1.5"/>
+        <rect x="76" y="86" width="18" height="16" rx="3" fill="#bae6fd" stroke="#881337" stroke-width="1.5"/>
+        <rect x="57" y="114" width="22" height="32" rx="4" fill="#be1239"/>
+        <!-- Cuaderno de estudio + Trofeo plaza -->
+        <rect x="128" y="42" width="122" height="98" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="146" y1="64" x2="232" y2="64" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="146" y1="82" x2="220" y2="82" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="146" y1="100" x2="206" y2="100" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+        <text x="188" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#9f1239">¡A por tu plaza!</text>
+        <!-- Medalla / Reloj -->
+        <circle cx="242" cy="134" r="26" fill="#9f1239" stroke="#ffffff" stroke-width="3"/>
+        <text x="242" y="141" text-anchor="middle" font-size="22">🏆</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones de estudio">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-temario">📖 Temario (11)</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-diccionario">🎨 Diccionario Ilustrado</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-esquemas">🃏 Tarjetas y Trampas</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-examenes">📝 Exámenes y 5 min</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-checklist">✅ Recta Final y PDF</button>
+  </nav>
+
+  <main class="container">
+    <!-- PESTAÑA 1: TEMARIO -->
+    <section id="tab-temario" class="tab-panel active" role="tabpanel">
+      <div class="temario-layout">
+        <aside class="topic-sidebar card">
+          <h2>Programa Oficial (11 Temas)</h2>
+          <input id="topic-search" type="search" class="search-input" placeholder="Buscar tema o palabra clave..." />
+          <div class="filter-pills">
+            <button class="filter-chip active" data-filter="all">Todos (11)</button>
+            <button class="filter-chip" data-filter="comun">Comunes (4)</button>
+            <button class="filter-chip" data-filter="especifico">Específicos (7)</button>
+          </div>
+          <ul id="topic-list" class="topic-list"></ul>
+        </aside>
+
+        <article id="topic-reader" class="card topic-reader">
+          <div class="reader-top">
+            <span id="reader-badge" class="badge">Bloque</span>
+            <span id="reader-code" class="muted">Tema</span>
+          </div>
+          <h2 id="reader-title">Selecciona un tema</h2>
+          <p id="reader-summary" class="topic-lead"></p>
+
+          <div id="reader-illustration" class="topic-svg-box"></div>
+
+          <div class="topic-schema-box">
+            <h3 class="schema-heading">🧭 Esquema Visual del Tema</h3>
+            <div id="reader-schema" class="schema-grid"></div>
+          </div>
+
+          <div id="reader-body" class="reader-body"></div>
+
+          <div class="reader-footer">
+            <button id="mark-read-btn" type="button" class="btn secondary">✓ Marcar tema como leído</button>
+            <button id="next-topic-btn" type="button" class="btn primary">Siguiente tema →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: DICCIONARIO ILUSTRADO DE SÍMBOLOS, CONTENEDORES Y MAPA CYL -->
+    <section id="tab-diccionario" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Diccionario Ilustrado: Símbolos, Contenedores y Órganos de CyL</h2>
+        <p class="muted">Dibujos claros para memorizar de un vistazo lo que más preguntan.</p>
+
+        <h3 class="sub-section-title">🧺 1. Los 5 Símbolos de Lavandería (y cómo no confundirlos)</h3>
+        <div class="dict-grid">
+          <div class="dict-item">
+            <svg viewBox="0 0 90 66" class="dict-svg"><path d="M18 18 L25 48 L65 48 L72 18" fill="#dbeafe" stroke="#2563eb" stroke-width="3.5"/><path d="M22 30 Q45 24 68 30" fill="none" stroke="#1d4ed8" stroke-width="2"/></svg>
+            <strong>Tina con agua</strong>
+            <span>Lavado con agua. El número marca °C máximos; línea abajo = ciclo suave; tachada = no lavar con agua.</span>
+          </div>
+          <div class="dict-item">
+            <svg viewBox="0 0 90 66" class="dict-svg"><polygon points="45,12 18,52 72,52" fill="#cffafe" stroke="#0891b2" stroke-width="3.5"/></svg>
+            <strong>Triángulo</strong>
+            <span>Blanqueo/lejía. Vacío = admite lejía; con rayas = solo oxigenado; tachado = prohibido blanquear.</span>
+          </div>
+          <div class="dict-item">
+            <svg viewBox="0 0 90 66" class="dict-svg"><rect x="24" y="12" width="42" height="42" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><circle cx="45" cy="33" r="15" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/></svg>
+            <strong>Cuadrado con círculo</strong>
+            <span>Secadora. 1 punto = baja temperatura; 2 puntos = normal; tachado = no usar secadora.</span>
+          </div>
+          <div class="dict-item">
+            <svg viewBox="0 0 90 66" class="dict-svg"><path d="M18 46 L72 46 L62 24 L28 24" fill="#fce7f3" stroke="#db2777" stroke-width="3.5"/><circle cx="40" cy="36" r="3" fill="#db2777"/><circle cx="50" cy="36" r="3" fill="#db2777"/></svg>
+            <strong>Plancha</strong>
+            <span>1 punto = baja (110 °C), 2 puntos = media (150 °C), 3 puntos = alta (200 °C); tachada = no planchar.</span>
+          </div>
+          <div class="dict-item">
+            <svg viewBox="0 0 90 66" class="dict-svg"><circle cx="45" cy="33" r="20" fill="#f1f5f9" stroke="#475569" stroke-width="3.5"/><text x="45" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">P</text></svg>
+            <strong>Círculo</strong>
+            <span>Limpieza profesional / en seco. Las letras interiores indican el disolvente para tintorería.</span>
+          </div>
+        </div>
+
+        <h3 class="sub-section-title" style="margin-top:1.5rem;">♻️ 2. Contenedores de Residuos Ilustrados</h3>
+        <div class="dict-grid">
+          <div class="dict-item" style="border-top: 5px solid #2563eb;">
+            <svg viewBox="0 0 90 66" class="dict-svg">
+              <rect x="26" y="18" width="38" height="40" rx="5" fill="#2563eb"/>
+              <rect x="22" y="12" width="46" height="8" rx="3" fill="#1d4ed8"/>
+              <text x="45" y="43" text-anchor="middle" font-size="14" fill="#ffffff">📄</text>
+            </svg>
+            <strong>Contenedor Azul</strong>
+            <span>Papel y cartón limpios (cajas plegadas, folios, periódicos, revistas).</span>
+          </div>
+          <div class="dict-item" style="border-top: 5px solid #eab308;">
+            <svg viewBox="0 0 90 66" class="dict-svg">
+              <rect x="26" y="18" width="38" height="40" rx="5" fill="#eab308"/>
+              <rect x="22" y="12" width="46" height="8" rx="3" fill="#ca8a04"/>
+              <text x="45" y="43" text-anchor="middle" font-size="14" fill="#1e293b">🧴</text>
+            </svg>
+            <strong>Contenedor Amarillo</strong>
+            <span>Envases ligeros: botellas y botes de plástico, latas de conserva/refresco y briks.</span>
+          </div>
+          <div class="dict-item" style="border-top: 5px solid #16a34a;">
+            <svg viewBox="0 0 90 66" class="dict-svg">
+              <path d="M24 56 L24 34 Q24 14 45 14 Q66 14 66 34 L66 56 Z" fill="#16a34a"/>
+              <circle cx="45" cy="30" r="7" fill="#14532d"/>
+            </svg>
+            <strong>Contenedor Verde (Iglú)</strong>
+            <span>Envases de vidrio (botellas, tarros y frascos sin tapas metálicas ni corchos).</span>
+          </div>
+          <div class="dict-item" style="border-top: 5px solid #dc2626;">
+            <svg viewBox="0 0 90 66" class="dict-svg">
+              <polygon points="45,10 74,56 16,56" fill="#fee2e2" stroke="#dc2626" stroke-width="3.5"/>
+              <text x="45" y="47" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">!</text>
+            </svg>
+            <strong>Residuos Peligrosos / RAEE</strong>
+            <span>Pilas, fluorescentes, tóner, aparatos eléctricos y envases químicos peligrosos: gestor autorizado.</span>
+          </div>
+        </div>
+
+        <h3 class="sub-section-title" style="margin-top:1.5rem;">🏛️ 3. Línea del Tiempo y Quién Hace Qué en Castilla y León</h3>
+        <div class="timeline-grid">
+          <div class="time-card">
+            <div class="card-illus">📅 31 oct → 6 dic → 27 dic → 29 dic 1978</div>
+            <h4>Constitución Española de 1978</h4>
+            <p>Aprobada por Cortes (31-O), referéndum (6-D), sancionada (27-D) y <strong>entrada en vigor el 29 de diciembre de 1978</strong>.</p>
+          </div>
+          <div class="time-card">
+            <div class="card-illus">🏰 LO 14/2007 · 9 Provincias</div>
+            <h4>Estatuto e Instituciones de CyL</h4>
+            <p><strong>Cortes de CyL</strong> (legislan y controlan), <strong>Presidente</strong> (suprema representación) y <strong>Junta de CyL</strong> (gobierno y potestad reglamentaria).</p>
+          </div>
+          <div class="time-card">
+            <div class="card-illus">🏢 Central vs. 🗺️ Periférica</div>
+            <h4>Consejerías y Delegaciones</h4>
+            <p><strong>Consejerías</strong> dirigen cada sector en el nivel central; las <strong>9 Delegaciones Territoriales</strong> coordinan cada provincia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: TARJETAS GIRATORIAS Y TRAMPAS -->
+    <section id="tab-esquemas" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Tarjetas Ilustradas y Detector de Trampas de Tribunal</h2>
+        <p class="muted">Toca cualquier tarjeta para girarla y comprobar si caes en la trampa o dominas la regla.</p>
+
+        <h3 class="sub-section-title">🃏 Tarjetas de Memoria Rápida (Toca para girar)</h3>
+        <div id="flashcards-grid" class="flashcards-grid"></div>
+
+        <h3 class="sub-section-title" style="margin-top: 1.5rem;">⚠️ Detector de Trampas de Examen (¿Verdadero o Falso?)</h3>
+        <div id="traps-grid" class="traps-grid"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: EXÁMENES POR BLOQUE, REPASO 5 MIN Y SOLO FALLOS -->
+    <section id="tab-examenes" class="tab-panel" role="tabpanel">
+      <div id="exam-setup" class="card">
+        <div class="exam-top-bar">
+          <div>
+            <h2>Exámenes Anteriores, Reto 5 min y Repaso de Fallos</h2>
+            <p class="muted">Practica exámenes completos, haz una ronda exprés de 5 minutos o repite tus fallos guardados.</p>
+          </div>
+          <div class="quick-test-btns">
+            <button id="test-5min-btn" type="button" class="btn primary">⚡ Reto 5 min (5 preguntas)</button>
+            <button id="test-comunes-btn" type="button" class="btn outline">Solo Comunes</button>
+            <button id="test-especificos-btn" type="button" class="btn outline">Solo Específicos</button>
+            <button id="practice-mistakes-btn" type="button" class="btn secondary">🔁 Repasar solo fallos (0)</button>
+          </div>
+        </div>
+        <div id="exam-cards" class="exam-grid"></div>
+      </div>
+
+      <div id="exam-runner" class="card hidden">
+        <div class="runner-bar">
+          <div>
+            <span id="exam-runner-badge" class="badge">Examen</span>
+            <h2 id="exam-runner-title">Título del examen</h2>
+          </div>
+          <div class="timer-box" id="exam-timer">⏱️ 25:00</div>
+        </div>
+
+        <div class="runner-actions-top">
+          <button id="toggle-instant-mode" type="button" class="btn secondary">Corrección: Inmediata</button>
+          <button id="reveal-all-answers-btn" type="button" class="btn outline">Mostrar todas las respuestas</button>
+          <button id="finish-exam-btn" type="button" class="btn primary">Entregar y calcular nota</button>
+          <button id="back-exams-btn" type="button" class="btn ghost">← Volver</button>
+        </div>
+
+        <div id="exam-questions-container" class="exam-questions"></div>
+
+        <div id="exam-summary" class="exam-summary hidden">
+          <h3>📊 Resultado del Simulacro</h3>
+          <p id="exam-score-text" class="score-big"></p>
+          <div id="exam-breakdown" class="breakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: RECTA FINAL (CHECKLIST) Y DESCARGAS OFICIALES -->
+    <section id="tab-checklist" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="checklist-banner">
+          <svg viewBox="0 0 110 90" class="check-svg" aria-hidden="true">
+            <rect x="10" y="10" width="90" height="70" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2.5"/>
+            <circle cx="38" cy="45" r="18" fill="#16a34a"/>
+            <path d="M30 45 L36 51 L47 39" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="64" y1="36" x2="88" y2="36" stroke="#9f1239" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="64" y1="52" x2="84" y2="52" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h2>Plan de Recta Final (Plazo hasta el 22 de diciembre de 2026)</h2>
+            <p class="muted">Marca cada paso conforme lo completes; queda guardado automáticamente en tu teléfono.</p>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="checklist-list"></div>
+
+        <h3 class="sub-section-title" style="margin-top: 1.5rem;">🌐 Dónde Descargar la Teoría y Documentación Oficial</h3>
+        <div class="sources-list">
+          <div class="source-item">
+            <div class="source-icon">📘</div>
+            <h3>1. ECLAP — Materias Específicas</h3>
+            <p>En <strong>eclap.jcyl.es</strong> (apartado de apoyo a oposiciones) puedes descargar los PDF oficiales de los <strong>7 temas específicos</strong> de Personal de Servicios.</p>
+          </div>
+          <div class="source-item">
+            <div class="source-icon">🏛️</div>
+            <h3>2. Portal de Empleo Público JCYL</h3>
+            <p>En <strong>empleopublico.jcyl.es</strong> se publican las bases, el Anexo II con el programa oficial, listas y trámites de solicitud.</p>
+          </div>
+          <div class="source-item">
+            <div class="source-icon">⚖️</div>
+            <h3>3. BOE y BOCYL (Normativa)</h3>
+            <p>Textos legales vigentes para los <strong>4 temas comunes</strong>: Constitución Española, Estatuto de Autonomía (LO 14/2007), TREBEP, Convenio Colectivo JCYL, PRL, igualdad y accesibilidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Muñeco flotante minimizable -->
+  <div id="bot-widget" class="bot-widget">
+    <button id="bot-fab" class="bot-fab" type="button" title="Abrir asistente de estudio">
+      <svg viewBox="0 0 48 48" class="bot-svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#ffffff"/>
+        <rect x="12" y="14" width="24" height="20" rx="8" fill="#9f1239"/>
+        <line x1="24" y1="7" x2="24" y2="14" stroke="#9f1239" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="6" r="3" fill="#f59e0b"/>
+        <circle cx="19" cy="24" r="3" fill="#ffffff"/>
+        <circle cx="29" cy="24" r="3" fill="#ffffff"/>
+        <path d="M19 29 Q24 33 29 29" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Asistente</span>
+    </button>
+
+    <aside id="bot-panel" class="bot-panel hidden" role="dialog" aria-label="Asistente de estudio">
+      <div class="bot-header">
+        <div class="bot-header-info">
+          <span class="bot-badge-emoji" aria-hidden="true">🤖</span>
+          <div>
+            <strong>ServiBot</strong>
+            <small>Resumen exprés, trucos y tests</small>
+          </div>
+        </div>
+        <button id="bot-min-btn" type="button" class="bot-min-btn" title="Minimizar">−</button>
+      </div>
+
+      <div id="bot-messages" class="bot-messages">
+        <div class="bot-msg bot-msg-ai">
+          ¡Hola! Pídeme resumir el tema que estás leyendo en 3 líneas, un truco de memoria o dónde descargar los PDF oficiales.
+        </div>
+      </div>
+
+      <div class="bot-quick-chips">
+        <button type="button" class="q-chip" data-ask="resume este tema">Resume este tema</button>
+        <button type="button" class="q-chip" data-ask="truco de memoria">Truco memoria</button>
+        <button type="button" class="q-chip" data-ask="donde descargar pdf">PDF / ECLAP</button>
+      </div>
+
+      <form id="bot-form" class="bot-form">
+        <input id="bot-input" type="text" placeholder="Escribe tu duda..." autocomplete="off" />
+        <button type="submit" class="btn primary bot-send">Enviar</button>
+      </form>
+    </aside>
+  </div>
+
+  <script>
+const TEMARIO_OFICIAL = [{"id": "c1", "block": "comun", "code": "Tema Común 1", "title": "Constitución Española de 1978 y Estatuto de Autonomía de Castilla y León", "file": "comun-01-constitucion-y-estatuto.md", "summary": "Estructura constitucional, valores superiores, derechos fundamentales e instituciones básicas de Castilla y León.", "tldr": "1) CE 1978: 169 artículos, entrada en vigor el 29 de diciembre de 1978; valores superiores (libertad, justicia, igualdad y pluralismo político) y Monarquía parlamentaria.\n2) Estatuto de Autonomía de CyL (LO 14/2007): 9 provincias.\n3) Instituciones básicas: Cortes de Castilla y León, Presidente de la Junta y Junta de Castilla y León.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#fff1f2\" stroke=\"#fda4af\" stroke-width=\"2.2\"/>\n          <!-- Edificio institucional -->\n          <polygon points=\"98,22 30,54 166,54\" fill=\"#9f1239\"/>\n          <circle cx=\"98\" cy=\"40\" r=\"7\" fill=\"#fde047\"/>\n          <rect x=\"40\" y=\"54\" width=\"116\" height=\"82\" fill=\"#ffffff\" stroke=\"#881337\" stroke-width=\"2\"/>\n          <rect x=\"52\" y=\"62\" width=\"11\" height=\"66\" rx=\"2\" fill=\"#fecdd3\"/>\n          <rect x=\"78\" y=\"62\" width=\"11\" height=\"66\" rx=\"2\" fill=\"#fecdd3\"/>\n          <rect x=\"104\" y=\"62\" width=\"11\" height=\"66\" rx=\"2\" fill=\"#fecdd3\"/>\n          <rect x=\"130\" y=\"62\" width=\"11\" height=\"66\" rx=\"2\" fill=\"#fecdd3\"/>\n          <rect x=\"30\" y=\"136\" width=\"136\" height=\"12\" rx=\"4\" fill=\"#881337\"/>\n          <text x=\"98\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#881337\">CE 1978 · Cortes y Leyes</text>\n          <!-- Tarjetas clave -->\n          <rect x=\"184\" y=\"22\" width=\"252\" height=\"148\" rx=\"14\" fill=\"#ffffff\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n          <text x=\"310\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#881337\">CLAVES DE EXAMEN · TEMA 1</text>\n          <rect x=\"198\" y=\"56\" width=\"108\" height=\"30\" rx=\"8\" fill=\"#ffe4e6\"/>\n          <text x=\"252\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9f1239\">169 Artículos</text>\n          <rect x=\"314\" y=\"56\" width=\"108\" height=\"30\" rx=\"8\" fill=\"#fef3c7\"/>\n          <text x=\"368\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">29 dic 1978</text>\n          <rect x=\"198\" y=\"94\" width=\"224\" height=\"30\" rx=\"8\" fill=\"#f0fdf4\"/>\n          <text x=\"310\" y=\"113\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\">Estatuto CyL: LO 14/2007 · 9 Provincias</text>\n          <text x=\"310\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Cortes CyL · Presidente · Junta de CyL</text>\n        </svg>", "schema": [{"icon": "📜", "node": "CE 1978 (29 dic 1978)", "detail": "Preámbulo + Título Preliminar (arts. 1-9) + 10 Títulos (169 arts.)."}, {"icon": "👑", "node": "Valores Superiores (Art. 1.1)", "detail": "Libertad, justicia, igualdad y pluralismo político. Monarquía parlamentaria (art. 1.3)."}, {"icon": "⚖️", "node": "Título I CE (Arts. 10-55)", "detail": "Derechos y deberes fundamentales; igualdad ante la ley (art. 14)."}, {"icon": "🏰", "node": "Estatuto CyL (LO 14/2007)", "detail": "9 provincias. Instituciones básicas: Cortes de CyL, Presidente y Junta de CyL."}], "markdown": "# Tema Común 1: Constitución Española de 1978 y Estatuto de Autonomía de Castilla y León\n\n## 1. La Constitución Española de 1978\n- **Fechas clave:** Aprobada por las Cortes el 31 de octubre de 1978, ratificada en referéndum el 6 de diciembre, sancionada el 27 de diciembre y publicada/entrada en vigor el **29 de diciembre de 1978**.\n- **Estructura:** Preámbulo, **169 artículos** (Título Preliminar + 10 Títulos), 4 Disposiciones Adicionales, 9 Transitorias, 1 Derogatoria y 1 Final.\n- **Título Preliminar (arts. 1–9):** Estado social y democrático de Derecho; valores superiores (**libertad, justicia, igualdad y pluralismo político**); soberanía nacional en el pueblo español; **Monarquía parlamentaria**; unidad e indisolubilidad de la Nación con derecho a la autonomía; castellano como lengua oficial; sujeción a la Constitución.\n- **Título I (arts. 10–55):** Dignidad de la persona (art. 10), igualdad ante la ley (art. 14), derechos fundamentales y deberes ciudadanos.\n\n## 2. Estatuto de Autonomía de Castilla y León (LO 14/2007)\n- **Norma institucional básica:** Reformada por la **Ley Orgánica 14/2007, de 30 de noviembre**, con 8 Títulos.\n- **Ámbito territorial:** Comprende los municipios de las **9 provincias** (Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora).\n- **Instituciones básicas:** **Cortes de Castilla y León** (potestad legislativa, presupuestos y control), **Presidente de la Junta** (suprema representación de la Comunidad y ordinaria del Estado) y **Junta de Castilla y León** (función ejecutiva y potestad reglamentaria).\n"}, {"id": "c2", "block": "comun", "code": "Tema Común 2", "title": "La Administración de la Comunidad de Castilla y León", "file": "comun-02-administracion-castilla-y-leon.md", "summary": "Principios de actuación, organización central (Consejerías) y periférica (Delegaciones Territoriales).", "tldr": "1) Principios: eficacia, jerarquía, descentralización, desconcentración, coordinación y servicio ciudadano.\n2) Organización central: Presidente, Vicepresidentes, Consejeros (Consejerías) y órganos directivos.\n3) Organización periférica: 9 Delegaciones Territoriales (una por provincia), encabezadas por el Delegado Territorial.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"2.2\"/>\n          <rect x=\"135\" y=\"18\" width=\"190\" height=\"38\" rx=\"10\" fill=\"#1d4ed8\"/>\n          <text x=\"230\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">JUNTA DE CASTILLA Y LEÓN</text>\n          <line x1=\"230\" y1=\"56\" x2=\"120\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <line x1=\"230\" y1=\"56\" x2=\"340\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <!-- Central -->\n          <rect x=\"26\" y=\"86\" width=\"188\" height=\"82\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <circle cx=\"52\" cy=\"112\" r=\"14\" fill=\"#dbeafe\"/>\n          <text x=\"52\" y=\"117\" text-anchor=\"middle\" font-size=\"14\">🏢</text>\n          <text x=\"132\" y=\"112\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e40af\">Nivel Central</text>\n          <text x=\"120\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Consejerías · Viceconsejerías</text>\n          <text x=\"120\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Direcciones Generales</text>\n          <!-- Periférica -->\n          <rect x=\"246\" y=\"86\" width=\"188\" height=\"82\" rx=\"12\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n          <circle cx=\"272\" cy=\"112\" r=\"14\" fill=\"#e0f2fe\"/>\n          <text x=\"272\" y=\"117\" text-anchor=\"middle\" font-size=\"14\">🗺️</text>\n          <text x=\"352\" y=\"112\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0369a1\">Nivel Periférico</text>\n          <text x=\"340\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">9 Delegaciones Territoriales</text>\n          <text x=\"340\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1 por cada provincia</text>\n        </svg>", "schema": [{"icon": "🧭", "node": "Principios de Actuación", "detail": "Eficacia, jerarquía, descentralización, desconcentración, coordinación y servicio ciudadano."}, {"icon": "🏛️", "node": "Administración Central", "detail": "Presidente, Vicepresidentes, Consejeros (Consejerías) y órganos directivos."}, {"icon": "📍", "node": "Administración Periférica", "detail": "Delegaciones Territoriales en cada una de las 9 provincias, dirigidas por el Delegado Territorial."}, {"icon": "⚙️", "node": "Administración Institucional", "detail": "Organismos autónomos y entes públicos vinculados o dependientes."}], "markdown": "# Tema Común 2: La Administración de la Comunidad de Castilla y León\n\n## 1. Principios de Organización y Actuación\n- Sometimiento pleno a la Constitución, al Estatuto de Autonomía, a la ley y al Derecho.\n- Principios de **eficacia, eficiencia, jerarquía, descentralización, desconcentración, coordinación, transparencia y servicio efectivo a los ciudadanos**.\n\n## 2. Organización Central\n- **Junta de Castilla y León:** Órgano colegiado integrado por el Presidente, Vicepresidentes (si los hay) y Consejeros.\n- **Consejerías:** Órganos superiores estructurados por áreas materiales de gestión.\n- **Órganos directivos:** Viceconsejerías, Secretarías Generales y Direcciones Generales.\n\n## 3. Organización Periférica y Entidades\n- **Delegaciones Territoriales:** Existen **9 Delegaciones Territoriales** (una por provincia), encabezadas por el **Delegado Territorial**, que representa a la Junta y coordina los servicios periféricos.\n- **Servicios Territoriales / Centros:** Ejecutan las competencias en el ámbito provincial y gestionan centros públicos (residencias, centros educativos, oficinas).\n"}, {"id": "c3", "block": "comun", "code": "Tema Común 3", "title": "TREBEP y Convenio Colectivo del Personal Laboral de la JCYL", "file": "comun-03-trebep-y-convenio-colectivo.md", "summary": "Estatuto Básico del Empleado Público y condiciones laborales del personal laboral en la Junta.", "tldr": "1) TREBEP (RDL 5/2015): acceso por igualdad, mérito y capacidad; servicio a los intereses generales y código de conducta.\n2) Convenio Colectivo JCYL: regula categorías profesionales (Personal de Servicios), jornada, vacaciones, permisos y traslados.\n3) Régimen disciplinario: faltas leves, graves y muy graves.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#fefce8\" stroke=\"#fde047\" stroke-width=\"2.2\"/>\n          <rect x=\"24\" y=\"24\" width=\"194\" height=\"142\" rx=\"14\" fill=\"#ffffff\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n          <circle cx=\"121\" cy=\"54\" r=\"18\" fill=\"#fef9c3\"/>\n          <text x=\"121\" y=\"60\" text-anchor=\"middle\" font-size=\"18\">📋</text>\n          <text x=\"121\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#854d0e\">TREBEP (RDL 5/2015)</text>\n          <text x=\"121\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Igualdad · Mérito · Capacidad</text>\n          <text x=\"121\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Derechos y Código Conducta</text>\n          <text x=\"121\" y=\"150\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#a16207\">Base empleo público</text>\n\n          <rect x=\"242\" y=\"24\" width=\"194\" height=\"142\" rx=\"14\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <circle cx=\"339\" cy=\"54\" r=\"18\" fill=\"#ffedd5\"/>\n          <text x=\"339\" y=\"60\" text-anchor=\"middle\" font-size=\"18\">🤝</text>\n          <text x=\"339\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#92400e\">CONVENIO JCYL</text>\n          <text x=\"339\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Personal Laboral JCYL</text>\n          <text x=\"339\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Jornada · Permisos · Traslados</text>\n          <text x=\"339\" y=\"150\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b45309\">Personal de Servicios</text>\n        </svg>", "schema": [{"icon": "📘", "node": "TREBEP (RDL 5/2015)", "detail": "Bases del empleo público aplicables a funcionarios y, en lo previsto, al personal laboral."}, {"icon": "🎯", "node": "Acceso y Principios", "detail": "Igualdad, mérito, capacidad, publicidad y servicio a los intereses generales."}, {"icon": "🗓️", "node": "Convenio Colectivo JCYL", "detail": "Regula clasificación profesional, jornada, vacaciones, permisos, retribuciones y movilidad."}, {"icon": "⚖️", "node": "Régimen Disciplinario", "detail": "Deberes del trabajador, tipificación de faltas (leves, graves, muy graves) y sanciones."}], "markdown": "# Tema Común 3: TREBEP y Convenio Colectivo del Personal Laboral de la JCYL\n\n## 1. Estatuto Básico del Empleado Público (TREBEP — RDL 5/2015)\n- Establece las bases del régimen estatutario de los funcionarios públicos y las normas aplicables al **personal laboral** al servicio de las Administraciones Públicas.\n- **Principios de actuación y acceso:** Servicio a los ciudadanos y a los intereses generales, **igualdad, mérito y capacidad**, objetividad, imparcialidad, integridad y eficacia.\n- **Derechos y deberes:** Carrera profesional, retribuciones, formación continua, seguridad y salud laboral, negociación colectiva; deber de diligencia, obediencia debida, sigilo y respeto al código de conducta.\n\n## 2. Convenio Colectivo del Personal Laboral de la JCYL\n- Norma pactada entre la Administración autonómica y los sindicatos que regula las relaciones laborales del personal laboral de la JCYL.\n- **Materias principales:** Clasificación profesional y funciones de categorías (como Personal de Servicios), jornada y descansos, vacaciones, permisos y licencias, provisión de puestos/traslados, retribuciones y régimen disciplinario.\n"}, {"id": "c4", "block": "comun", "code": "Tema Común 4", "title": "Seguridad y Salud, Igualdad, Discapacidad y Violencia de Género", "file": "comun-04-seguridad-igualdad-discapacidad-violencia-genero.md", "summary": "Prevención laboral básica, igualdad efectiva entre mujeres y hombres, accesibilidad universal y protección frente a la violencia de género.", "tldr": "1) PRL (Ley 31/1995): evitar riesgos, evaluar inevitables y anteponer protección colectiva a individual.\n2) Igualdad y Violencia de Género: igualdad real y efectiva, no discriminación y protección integral.\n3) Discapacidad: accesibilidad universal y libre acceso con perro de asistencia a centros públicos de CyL.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#f0fdf4\" stroke=\"#86efac\" stroke-width=\"2.2\"/>\n          <rect x=\"22\" y=\"26\" width=\"130\" height=\"138\" rx=\"14\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n          <circle cx=\"87\" cy=\"62\" r=\"22\" fill=\"#dcfce7\"/>\n          <text x=\"87\" y=\"70\" text-anchor=\"middle\" font-size=\"22\">🛡️</text>\n          <text x=\"87\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">PRL Ley 31/95</text>\n          <text x=\"87\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Protección colectiva</text>\n          <text x=\"87\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">antes que individual</text>\n\n          <rect x=\"165\" y=\"26\" width=\"130\" height=\"138\" rx=\"14\" fill=\"#ffffff\" stroke=\"#9333ea\" stroke-width=\"2\"/>\n          <circle cx=\"230\" cy=\"62\" r=\"22\" fill=\"#f3e8ff\"/>\n          <text x=\"230\" y=\"70\" text-anchor=\"middle\" font-size=\"22\">⚖️</text>\n          <text x=\"230\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#6b21a8\">Igualdad y VG</text>\n          <text x=\"230\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Trato igualitario y</text>\n          <text x=\"230\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">protección integral</text>\n\n          <rect x=\"308\" y=\"26\" width=\"130\" height=\"138\" rx=\"14\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n          <circle cx=\"373\" cy=\"62\" r=\"22\" fill=\"#e0f2fe\"/>\n          <text x=\"373\" y=\"70\" text-anchor=\"middle\" font-size=\"22\">🐕‍🦺</text>\n          <text x=\"373\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Accesibilidad</text>\n          <text x=\"373\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Acceso libre con</text>\n          <text x=\"373\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">perro de asistencia</text>\n        </svg>", "schema": [{"icon": "🦺", "node": "Seguridad y Salud (LPRL)", "detail": "Evitar riesgos, evaluar los inevitables, anteponer protección colectiva a individual."}, {"icon": "🤝", "node": "Igualdad Efectiva", "detail": "Trato igualitario entre mujeres y hombres, lenguaje no sexista y conciliación."}, {"icon": "💜", "node": "Violencia de Género", "detail": "Prevención, sensibilización, atención integral y derechos laborales/sociales de protección."}, {"icon": "♿", "node": "Discapacidad y Accesibilidad", "detail": "Accesibilidad universal en centros públicos y libre acceso con perro de asistencia."}], "markdown": "# Tema Común 4: Seguridad y Salud, Igualdad, Discapacidad y Violencia de Género\n\n## 1. Seguridad y Salud en el Trabajo\n- Marco básico en la **Ley 31/1995, de Prevención de Riesgos Laborales**.\n- **Principios preventivos:** Evitar riesgos, evaluar los que no puedan evitarse, combatir los riesgos en su origen, adaptar el trabajo a la persona, **anteponer la protección colectiva a la individual** y dar instrucciones adecuadas.\n\n## 2. Igualdad entre Mujeres y Hombres y Violencia de Género\n- Garantía de **igualdad real y efectiva** (LO 3/2007 y normativa autonómica), eliminando discriminaciones directas e indirectas.\n- Sensibilización, prevención y protección integral frente a la **violencia de género**, asegurando atención respetuosa y confidencial.\n\n## 3. Discapacidad y Accesibilidad Universal\n- Promoción de la autonomía personal, no discriminación y **accesibilidad universal** en instalaciones y servicios públicos.\n- Derecho de las personas usuarias de **perros de asistencia** a acceder libremente con ellos a todos los edificios y dependencias públicas de Castilla y León.\n"}, {"id": "e1", "block": "especifico", "code": "Tema Específico 1", "title": "Lavado y Planchado de Ropa", "file": "especifico-01-lavado-y-planchado-ropa.md", "summary": "Clasificación previa, lavado, secado, planchado/calandrado y almacenamiento seguro de ropa.", "tldr": "1) Clasificar siempre antes de lavar por color, tejido y suciedad (sin arrastrar ni sacudir ropa sucia).\n2) Ajustar programa, temperatura y detergente al tejido; secar y planchar según etiqueta.\n3) Guardar la ropa limpia en lugar seco y ventilado, separada de la sucia.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#eff6ff\" stroke=\"#60a5fa\" stroke-width=\"2.2\"/>\n          <!-- Lavadora ilustrada -->\n          <rect x=\"26\" y=\"24\" width=\"106\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n          <circle cx=\"48\" cy=\"42\" r=\"5\" fill=\"#16a34a\"/>\n          <circle cx=\"64\" cy=\"42\" r=\"5\" fill=\"#f59e0b\"/>\n          <rect x=\"80\" y=\"37\" width=\"38\" height=\"10\" rx=\"5\" fill=\"#93c5fd\"/>\n          <circle cx=\"79\" cy=\"104\" r=\"34\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3.5\"/>\n          <path d=\"M53 104 Q79 88 105 104 Q79 124 53 104 Z\" fill=\"#3b82f6\"/>\n          <!-- 4 pasos -->\n          <text x=\"292\" y=\"44\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e3a8a\">CIRCUITO DE LAVANDERÍA</text>\n          <rect x=\"152\" y=\"58\" width=\"132\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.8\"/>\n          <text x=\"218\" y=\"77\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">1. Clasificar</text>\n          <text x=\"218\" y=\"93\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Color · Tejido · Suciedad</text>\n\n          <rect x=\"298\" y=\"58\" width=\"136\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.8\"/>\n          <text x=\"366\" y=\"77\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">2. Lavar y Secar</text>\n          <text x=\"366\" y=\"93\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Temperatura y dosis justa</text>\n\n          <rect x=\"152\" y=\"114\" width=\"132\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.8\"/>\n          <text x=\"218\" y=\"133\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">3. Planchar</text>\n          <text x=\"218\" y=\"149\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Calor según etiqueta</text>\n\n          <rect x=\"298\" y=\"114\" width=\"136\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.8\"/>\n          <text x=\"366\" y=\"133\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">4. Almacenar</text>\n          <text x=\"366\" y=\"149\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Seca y separada de sucia</text>\n        </svg>", "schema": [{"icon": "🧺", "node": "1. Recogida y Clasificación", "detail": "Separar por color, tipo de tejido y grado/tipo de suciedad; no arrastrar ni sacudir ropa sucia."}, {"icon": "🫧", "node": "2. Lavado y Secado", "detail": "Ajustar programa, temperatura y detergente al tejido; secar sin encoger ni deformar."}, {"icon": "♨️", "node": "3. Planchado / Calandrado", "detail": "Regular temperatura según fibra; alisar y mejorar presentación e higiene."}, {"icon": "🗄️", "node": "4. Almacenamiento", "detail": "Guardar doblada en lugar limpio, seco y ventilado, separada de la ropa sucia."}], "markdown": "# Tema Específico 1: Lavado y Planchado de Ropa\n\n## 1. Recogida, Transporte y Clasificación\n- Manipular la ropa sucia de forma higiénica, evitando arrastrarla por el suelo o sacudirla en áreas limpias.\n- **Clasificación previa:** Por **color** (blancos, claros, oscuros), por **tejido** (algodón, lana, sintéticos, delicados) y por **grado de suciedad**.\n\n## 2. Lavado, Secado y Planchado\n- Seleccionar temperatura, programa y dosificación de detergente adecuados al tejido y suciedad.\n- Secar en secadora o al aire respetando temperaturas para evitar encogimientos; planchar ajustando el calor a cada fibra.\n\n## 3. Almacenamiento\n- Almacenar la ropa limpia, seca y doblada en armarios o estanterías limpias y ventiladas, totalmente **separada de la ropa sucia**.\n"}, {"id": "e2", "block": "especifico", "code": "Tema Específico 2", "title": "Limpieza de Instalaciones, Útiles y Superficies", "file": "especifico-02-limpieza-instalaciones-utiles-superficies.md", "summary": "Regla de limpiar antes de desinfectar, elección de producto según superficie y cuidado de útiles.", "tldr": "1) Orden obligatorio: 1º limpiar (retirar suciedad y materia orgánica) y 2º desinfectar.\n2) Suelos de mármol y terrazo: usar detergentes neutros (nunca ácidos ni salfumán).\n3) Limpiar, aclarar, escurrir/secar y ordenar bayetas, fregonas y mopas tras su uso.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#fff1f2\" stroke=\"#fda4af\" stroke-width=\"2.2\"/>\n          <!-- Cubo y fregona -->\n          <path d=\"M48 76 L98 76 L92 142 L54 142 Z\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n          <path d=\"M48 76 Q73 52 98 76\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n          <line x1=\"115\" y1=\"30\" x2=\"115\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n          <path d=\"M103 122 L127 122 L133 146 L97 146 Z\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/>\n          <text x=\"86\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#881337\">Útiles limpios y secos</text>\n\n          <!-- Reglas clave -->\n          <rect x=\"156\" y=\"22\" width=\"280\" height=\"146\" rx=\"14\" fill=\"#ffffff\" stroke=\"#be1239\" stroke-width=\"2\"/>\n          <text x=\"296\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#881337\">REGLA DE ORO EN LIMPIEZA</text>\n          <rect x=\"172\" y=\"56\" width=\"248\" height=\"28\" rx=\"8\" fill=\"#ffe4e6\"/>\n          <text x=\"296\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#9f1239\">1º LIMPIAR (quitar materia orgánica)</text>\n          <rect x=\"172\" y=\"90\" width=\"248\" height=\"28\" rx=\"8\" fill=\"#dcfce7\"/>\n          <text x=\"296\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">2º DESINFECTAR (sobre superficie limpia)</text>\n          <text x=\"296\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">Mármol / Terrazo → Detergente NEUTRO (¡NO ácidos!)</text>\n        </svg>", "schema": [{"icon": "🧼", "node": "Limpiar vs. Desinfectar", "detail": "Limpiar retira suciedad y materia orgánica; desinfectar reduce microorganismos. Siempre limpiar antes."}, {"icon": "🪨", "node": "Superficies Delicadas", "detail": "Mármol y terrazo requieren detergentes neutros; los ácidos los dañan y quitan brillo."}, {"icon": "🚫", "node": "Prevención Contaminación", "detail": "Diferenciar útiles/bayetas por zonas (aseos frente a mobiliario/oficinas)."}, {"icon": "🧹", "node": "Mantenimiento de Útiles", "detail": "Lavar, aclarar, escurrir/secar y ordenar fregonas, mopas y bayetas tras cada uso."}], "markdown": "# Tema Específico 2: Limpieza de Instalaciones, Útiles y Superficies\n\n## 1. Principio Básico: Limpiar Antes de Desinfectar\n- **Limpiar:** Eliminar suciedad, polvo y materia orgánica con agua y detergente.\n- **Desinfectar:** Eliminar o reducir microorganismos patógenos.\n- Siempre se **limpia primero y se desinfecta después**, porque la materia orgánica inactiva muchos desinfectantes.\n\n## 2. Superficies y Útiles\n- **Mármol y terrazo:** Usar **detergentes neutros** (nunca ácidos ni salfumán).\n- **Aseos y zonas comunes:** Aplicar protocolos que eviten la contaminación cruzada entre zonas sucias y limpias.\n- **Cuidado de útiles:** Limpiar y secar bayetas, fregonas, mopas y maquinaria tras cada jornada.\n"}, {"id": "e3", "block": "especifico", "code": "Tema Específico 3", "title": "Comedores: Entregas y Recogidas, Atención y Puesta a Punto", "file": "especifico-03-comedores.md", "summary": "Preparación del comedor, servicio ordenado de entregas y recogidas, trato al usuario y limpieza posterior.", "tldr": "1) Antes: ventilar, revisar orden/limpieza y preparar mesas, sillas y menaje.\n2) Durante: entregas y recogidas seguras sin derrames y trato cordial y accesible.\n3) Después: retirar restos, clasificar residuos y limpiar/desinfectar superficies.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#fef3c7\" stroke=\"#fbbf24\" stroke-width=\"2.2\"/>\n          <!-- Plato y cubiertos -->\n          <circle cx=\"94\" cy=\"95\" r=\"46\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"3\"/>\n          <circle cx=\"94\" cy=\"95\" r=\"29\" fill=\"#fef9c3\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n          <line x1=\"34\" y1=\"54\" x2=\"34\" y2=\"136\" stroke=\"#92400e\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n          <line x1=\"154\" y1=\"54\" x2=\"154\" y2=\"136\" stroke=\"#92400e\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n          <!-- Fases -->\n          <rect x=\"178\" y=\"22\" width=\"258\" height=\"146\" rx=\"14\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <text x=\"307\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#92400e\">3 FASES DEL COMEDOR</text>\n          <rect x=\"192\" y=\"56\" width=\"230\" height=\"30\" rx=\"8\" fill=\"#fef9c3\"/>\n          <text x=\"307\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#854d0e\">1. Antes: ventilar, mesas y menaje limpio</text>\n          <rect x=\"192\" y=\"92\" width=\"230\" height=\"30\" rx=\"8\" fill=\"#ffedd5\"/>\n          <text x=\"307\" y=\"111\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9a3412\">2. Durante: servicio seguro y trato cordial</text>\n          <rect x=\"192\" y=\"128\" width=\"230\" height=\"30\" rx=\"8\" fill=\"#dcfce7\"/>\n          <text x=\"307\" y=\"147\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\">3. Después: recogida, residuos y desinfección</text>\n        </svg>", "schema": [{"icon": "🍽️", "node": "Antes del Servicio", "detail": "Ventilar, ordenar mobiliario y preparar menaje, cubertería y bandejas limpios."}, {"icon": "🚶", "node": "Durante el Servicio", "detail": "Entregas y recogidas seguras sin derrames; atención amable, respetuosa y ágil."}, {"icon": "💛", "node": "Atención a Usuarios", "detail": "Facilitar accesibilidad y apoyo a personas mayores o con discapacidad."}, {"icon": "✨", "node": "Después del Servicio", "detail": "Retirar restos, separar residuos y limpiar/desinfectar mesas, sillas y carros."}], "markdown": "# Tema Específico 3: Comedores — Entregas y Recogidas, Atención y Puesta a Punto\n\n## 1. Puesta a Punto del Comedor\n- Revisar limpieza, ventilación y orden del comedor antes del servicio.\n- Disponer mesas, sillas, menaje, cubertería, cristalería y bandejas limpios y listos.\n\n## 2. Entregas, Recogidas y Atención\n- Realizar entregas y recogidas de forma ordenada y segura para evitar caídas o derrames.\n- Dispensar un trato cordial, educado y atento a todas las personas usuarias.\n\n## 3. Limpieza Posterior\n- Retirar vajilla y restos, clasificar residuos y limpiar/desinfectar mesas, sillas y superficies de contacto.\n"}, {"id": "e4", "block": "especifico", "code": "Tema Específico 4", "title": "Prevención de Riesgos Laborales, Primeros Auxilios y Emergencias", "file": "especifico-04-prl-primeros-auxilios-emergencias.md", "summary": "Ergonomía en cargas, prevención de caídas, conducta PAS en primeros auxilios y evacuación.", "tldr": "1) Cargas: espalda recta, carga cerca del cuerpo y esfuerzo con las piernas (sin girar el tronco).\n2) Primeros auxilios: conducta PAS (Proteger, Avisar al 112, Socorrer).\n3) Emergencias: seguir salidas señalizadas al punto de reunión y NUNCA usar ascensores.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#f0fdf4\" stroke=\"#4ade80\" stroke-width=\"2.2\"/>\n          <!-- Escudo PAS -->\n          <rect x=\"24\" y=\"24\" width=\"128\" height=\"142\" rx=\"14\" fill=\"#16a34a\"/>\n          <text x=\"88\" y=\"66\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#ffffff\">PAS</text>\n          <text x=\"88\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dcfce7\">P · Proteger</text>\n          <text x=\"88\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dcfce7\">A · Avisar (112)</text>\n          <text x=\"88\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dcfce7\">S · Socorrer</text>\n\n          <rect x=\"168\" y=\"24\" width=\"268\" height=\"142\" rx=\"14\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n          <text x=\"302\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">SEGURIDAD Y EVACUACIÓN</text>\n          <text x=\"302\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">📦 Cargas: espalda recta + flexionar rodillas</text>\n          <text x=\"302\" y=\"98\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">⚠️ Suelos mojados: señalizar siempre</text>\n          <rect x=\"186\" y=\"114\" width=\"232\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/>\n          <text x=\"302\" y=\"136\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#b91c1c\">🚨 Incendio: NUNCA usar ascensores</text>\n        </svg>", "schema": [{"icon": "📦", "node": "Manipulación de Cargas", "detail": "Espalda recta, carga pegada al cuerpo, piernas flexionadas y sin girar el tronco."}, {"icon": "🥾", "node": "Riesgos del Puesto", "detail": "Señalizar suelos mojados, usar EPIs (guantes, calzado antideslizante) y evitar cortes."}, {"icon": "🚑", "node": "Primeros Auxilios (PAS)", "detail": "Proteger el entorno, Avisar al 112/emergencias y Socorrer sin agravar lesiones."}, {"icon": "🚪", "node": "Evacuación e Incendios", "detail": "Seguir salidas señalizadas hacia punto de reunión; prohibido usar ascensores."}], "markdown": "# Tema Específico 4: Prevención de Riesgos Laborales, Primeros Auxilios y Emergencias\n\n## 1. Ergonomía y Riesgos Habituales\n- **Manipulación manual de cargas:** Mantener la **espalda recta**, acercar la carga al cuerpo y hacer fuerza con las piernas flexionando las rodillas.\n- **Caídas y contactos:** Señalizar suelos recién fregados, mantener zonas de paso despejadas y usar guantes/EPIs adecuados.\n\n## 2. Primeros Auxilios: Conducta PAS\n- **Proteger** el lugar para evitar nuevos daños, **Avisar** a emergencias (112) con datos claros y **Socorrer** aplicando medidas básicas seguras.\n\n## 3. Emergencias\n- Seguir vías de evacuación hasta el punto de reunión, cerrar puertas sin llave al salir si procede y **no utilizar nunca los ascensores**.\n"}, {"id": "e5", "block": "especifico", "code": "Tema Específico 5", "title": "Símbolos y Normas de Lavandería", "file": "especifico-05-simbolos-y-normas-lavanderia.md", "summary": "Significado de los 5 símbolos internacionales de conservación textil y normas operativas.", "tldr": "1) 5 símbolos: Tina (lavado con agua; tachada = no lavar con agua), Triángulo (lejía/blanqueo), Cuadrado+círculo (secadora).\n2) Plancha: puntos indican temperatura (1 baja, 2 media, 3 alta); Círculo = limpieza profesional / en seco.\n3) Revisar siempre bolsillos y cierres antes de lavar.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"2.2\"/>\n          <text x=\"230\" y=\"34\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e293b\">5 SÍMBOLOS INTERNACIONALES TEXTILES</text>\n          <!-- 1 Tina -->\n          <rect x=\"18\" y=\"50\" width=\"78\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n          <path d=\"M36 78 L44 106 L70 106 L78 78\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"57\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">Tina</text>\n          <text x=\"57\" y=\"148\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Lavado agua</text>\n          <!-- 2 Triángulo -->\n          <rect x=\"104\" y=\"50\" width=\"78\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#06b6d4\" stroke-width=\"2\"/>\n          <polygon points=\"143,74 123,106 163,106\" fill=\"none\" stroke=\"#0891b2\" stroke-width=\"3\"/>\n          <text x=\"143\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0e7490\">Triángulo</text>\n          <text x=\"143\" y=\"148\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Lejía/Blanqueo</text>\n          <!-- 3 Secadora -->\n          <rect x=\"190\" y=\"50\" width=\"78\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n          <rect x=\"213\" y=\"74\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n          <circle cx=\"229\" cy=\"90\" r=\"12\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n          <text x=\"229\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">Cuadrado</text>\n          <text x=\"229\" y=\"148\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Secadora</text>\n          <!-- 4 Plancha -->\n          <rect x=\"276\" y=\"50\" width=\"78\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ec4899\" stroke-width=\"2\"/>\n          <path d=\"M294 104 L336 104 L328 84 L302 84\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3\"/>\n          <text x=\"315\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#be185d\">Plancha</text>\n          <text x=\"315\" y=\"148\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1·2·3 puntos</text>\n          <!-- 5 Círculo -->\n          <rect x=\"362\" y=\"50\" width=\"78\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <circle cx=\"401\" cy=\"90\" r=\"16\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\"/>\n          <text x=\"401\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Círculo</text>\n          <text x=\"401\" y=\"148\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">En seco</text>\n        </svg>", "schema": [{"icon": "🛁", "node": "Tina (Lavado)", "detail": "Indica lavado con agua, temperatura máxima y suavidad (líneas inferiores). Tachada = no lavar con agua."}, {"icon": "🔺", "node": "Triángulo (Blanqueo)", "detail": "Admite lejía/blanqueante; tachado = prohibido usar lejía."}, {"icon": "🌀", "node": "Cuadrado (Secado)", "detail": "Con círculo interior = secadora (puntos = temperatura). Tachado = no usar secadora."}, {"icon": "👔", "node": "Plancha y Círculo", "detail": "Plancha con puntos (1 baja, 2 media, 3 alta); círculo = limpieza profesional / en seco."}], "markdown": "# Tema Específico 5: Símbolos y Normas de Lavandería\n\n## 1. Símbolos Internacionales de Conservación Textil\n- **Tina con agua (Lavado):** Temperatura máxima permitida; una tina tachada prohíbe el lavado con agua.\n- **Triángulo (Blanqueo):** Permite o prohíbe (si está tachado) el uso de lejía o blanqueantes.\n- **Cuadrado con círculo (Secado):** Uso de secadora y nivel de temperatura mediante puntos.\n- **Plancha (Planchado):** 1 punto (baja), 2 puntos (media), 3 puntos (alta); tachada = no planchar.\n- **Círculo (Limpieza profesional):** Indicaciones de limpieza en seco.\n\n## 2. Normas Básicas\n- Revisar bolsillos y cremalleras antes del lavado y respetar la etiqueta de cada prenda para evitar encogimientos o desteñidos.\n"}, {"id": "e6", "block": "especifico", "code": "Tema Específico 6", "title": "Etiquetado de Productos, Limpieza Ecológica y Eliminación de Residuos", "file": "especifico-06-etiquetado-ecologia-residuos.md", "summary": "Pictogramas de peligro, prohibición de mezclas químicas, dosificación ecológica y contenedores.", "tldr": "1) Nunca trasvasar químicos a envases sin etiquetar ni mezclar lejía + amoniaco (cloramina) o lejía + ácidos (gas cloro).\n2) Limpieza ecológica: aplicar dosificación exacta del fabricante.\n3) Residuos: Azul = papel/cartón, Amarillo = envases ligeros (plástico/latas/briks), Verde = vidrio.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#fef2f2\" stroke=\"#f87171\" stroke-width=\"2.2\"/>\n          <!-- Rombo CLP -->\n          <polygon points=\"84,34 134,84 84,134 34,84\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"5\"/>\n          <text x=\"84\" y=\"94\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"bold\" fill=\"#1e293b\">!</text>\n          <text x=\"84\" y=\"162\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">Pictograma CLP</text>\n\n          <rect x=\"162\" y=\"22\" width=\"274\" height=\"146\" rx=\"14\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n          <text x=\"299\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">CONTENEDORES Y QUÍMICOS</text>\n          <rect x=\"176\" y=\"58\" width=\"76\" height=\"36\" rx=\"8\" fill=\"#2563eb\"/>\n          <text x=\"214\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">AZUL Papel</text>\n          <rect x=\"261\" y=\"58\" width=\"76\" height=\"36\" rx=\"8\" fill=\"#eab308\"/>\n          <text x=\"299\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">AMAR. Env.</text>\n          <rect x=\"346\" y=\"58\" width=\"76\" height=\"36\" rx=\"8\" fill=\"#16a34a\"/>\n          <text x=\"384\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">VERDE Vid.</text>\n          <rect x=\"176\" y=\"106\" width=\"246\" height=\"44\" rx=\"8\" fill=\"#fee2e2\"/>\n          <text x=\"299\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">☠️ Lejía + Amoniaco = Cloramina</text>\n          <text x=\"299\" y=\"141\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">☠️ Lejía + Ácidos = Gas Cloro</text>\n        </svg>", "schema": [{"icon": "⚠️", "node": "Etiquetado Químico", "detail": "Mantener envases originales etiquetados, leer pictogramas y fichas de seguridad."}, {"icon": "🧪", "node": "Mezclas Prohibidas", "detail": "Lejía + amoniaco = cloramina tóxica. Lejía + salfumán/ácidos = gas cloro."}, {"icon": "🌱", "node": "Limpieza Ecológica", "detail": "Dosificación justa, ahorro de agua/energía y productos con menor impacto ambiental."}, {"icon": "♻️", "node": "Separación de Residuos", "detail": "Azul (papel/cartón), Amarillo (envases ligeros), Verde (vidrio) y gestor para peligrosos."}], "markdown": "# Tema Específico 6: Etiquetado de Productos, Limpieza Ecológica y Eliminación de Residuos\n\n## 1. Etiquetado y Seguridad Química\n- Conservar siempre los productos en su envase original etiquetado (jamás en botellas de bebida).\n- **Mezclas prohibidas:** No mezclar nunca **lejía con amoniaco** (produce cloramina) ni **lejía con ácidos/salfumán** (desprende gas cloro).\n\n## 2. Limpieza Ecológica y Residuos\n- Dosificar según instrucciones del fabricante para evitar contaminación y derroche.\n- Separar en origen: **azul** (papel/cartón), **amarillo** (plásticos, latas, briks), **verde** (vidrio) y gestión específica para residuos especiales o peligrosos.\n"}, {"id": "e7", "block": "especifico", "code": "Tema Específico 7", "title": "Higiene del Personal en Contacto con Alimentos", "file": "especifico-07-higiene-personal-contacto-alimentos.md", "summary": "Lavado de manos, vestimenta exclusiva, hábitos higiénicos y prevención de contaminación alimentaria.", "tldr": "1) Lavado frecuente de manos con jabón (antes de tocar alimentos/vajilla y tras ir al aseo, tocar basura o toser).\n2) Vestimenta limpia exclusiva, cabello recogido/cubierto, uñas cortas sin esmalte y cero anillos, pulseras o relojes.\n3) Prohibido comer/fumar en zona alimentaria y evitar contaminación cruzada.", "svg": "<svg viewBox=\"0 0 460 190\" aria-hidden=\"true\">\n          <rect x=\"6\" y=\"6\" width=\"448\" height=\"178\" rx=\"18\" fill=\"#ecfeff\" stroke=\"#22d3ee\" stroke-width=\"2.2\"/>\n          <!-- Gota de agua e higiene -->\n          <circle cx=\"92\" cy=\"88\" r=\"48\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"3\"/>\n          <path d=\"M92 50 Q116 82 116 98 A24 24 0 0 1 68 98 Q68 82 92 50 Z\" fill=\"#06b6d4\"/>\n          <circle cx=\"84\" cy=\"95\" r=\"4\" fill=\"#ffffff\" opacity=\"0.8\"/>\n          <text x=\"92\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0e7490\">Lavado frecuente</text>\n\n          <rect x=\"166\" y=\"22\" width=\"270\" height=\"146\" rx=\"14\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"2\"/>\n          <text x=\"301\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#155e75\">HIGIENE ALIMENTARIA</text>\n          <text x=\"301\" y=\"72\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">🧼 Manos limpias antes y tras aseo/basura</text>\n          <text x=\"301\" y=\"96\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">👩‍🍳 Ropa exclusiva + gorro/cabello recogido</text>\n          <text x=\"301\" y=\"120\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">🚫 Cero anillos, pulseras, relojes ni esmalte</text>\n          <text x=\"301\" y=\"144\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0e7490\">🩹 Cubrir heridas con apósito impermeable</text>\n        </svg>", "schema": [{"icon": "🧼", "node": "Lavado de Manos", "detail": "Antes de tocar alimentos/menaje, tras ir al aseo, tocar basura o sonarse/toser."}, {"icon": "🥼", "node": "Indumentaria Exclusiva", "detail": "Ropa limpia exclusiva de trabajo, cabello recogido o cubierto y calzado adecuado."}, {"icon": "💍", "node": "Prohibiciones en Zona", "detail": "No comer, beber, fumar, mascar chicle ni llevar anillos, pulseras o relojes."}, {"icon": "🛡️", "node": "Evitar Contaminación Cruzada", "detail": "No mezclar útiles de limpieza o residuos con zonas de alimentos o vajilla limpia."}], "markdown": "# Tema Específico 7: Higiene del Personal en Contacto con Alimentos\n\n## 1. Higiene Personal y Vestimenta\n- **Lavado de manos frecuente:** Antes de manipular alimentos o vajilla limpia, después de usar el aseo, manipular residuos o tocar superficies sucias.\n- **Ropa y aspecto:** Ropa limpia y exclusiva de trabajo, cabello recogido/cubierto, uñas cortas sin esmalte y sin anillos, pulseras ni relojes.\n\n## 2. Prevención de Contaminación\n- Prohibido comer, beber, fumar o toser sobre alimentos; cubrir heridas en manos con apósitos impermeables y evitar cualquier cruce con útiles de limpieza o basuras.\n"}];
+</script>
+  <script>
+const EXAMENES_ANTERIORES = [{"id": "convocatoria-2025", "block": "all", "title": "Examen / Simulacro Convocatoria 2025 (20 Preguntas)", "year": "2025", "duration_minutes": 25, "notes": "Preguntas representativas de los 4 temas comunes y 7 temas específicos con cronómetro y respuestas explicadas.", "questions": [{"topic": "Común 1 · Constitución", "block": "comun", "q": "¿En qué fecha entró en vigor la Constitución Española de 1978?", "options": ["6 de diciembre de 1978", "27 de diciembre de 1978", "29 de diciembre de 1978", "31 de octubre de 1978"], "ans": 2, "exp": "La Constitución Española entró en vigor el 29 de diciembre de 1978, día de su publicación en el BOE."}, {"topic": "Común 1 · Estatuto CyL", "block": "comun", "q": "¿Qué Ley Orgánica aprobó la reforma vigente del Estatuto de Autonomía de Castilla y León?", "options": ["Ley Orgánica 4/1983", "Ley Orgánica 14/2007", "Ley 7/2005", "RDL 5/2015"], "ans": 1, "exp": "La Ley Orgánica 14/2007, de 30 de noviembre, reformó el Estatuto de Autonomía de Castilla y León."}, {"topic": "Común 2 · Administración CyL", "block": "comun", "q": "¿Cómo se denominan los órganos periféricos de la Junta de Castilla y León en cada provincia?", "options": ["Subdelegaciones del Gobierno", "Delegaciones Territoriales", "Mancomunidades", "Consejos Comarcales"], "ans": 1, "exp": "En cada una de las nueve provincias existe una Delegación Territorial de la Junta."}, {"topic": "Común 3 · Convenio JCYL", "block": "comun", "q": "¿Qué norma pactada regula jornada, permisos, clasificación y régimen disciplinario del personal laboral de la JCYL?", "options": ["El Convenio Colectivo del personal laboral de la JCYL", "El Código de Comercio", "La Ley Hipotecaria", "El Reglamento del Senado"], "ans": 0, "exp": "El Convenio Colectivo del personal laboral de la Administración de Castilla y León regula sus condiciones de trabajo."}, {"topic": "Común 4 · Accesibilidad", "block": "comun", "q": "¿Qué derecho tienen las personas usuarias de perros de asistencia respecto a los edificios públicos de Castilla y León?", "options": ["Libre acceso a todos los centros y dependencias públicas", "Solo acceso en horario nocturno", "Prohibición en oficinas", "Necesitan autorización judicial previa"], "ans": 0, "exp": "La normativa autonómica reconoce el libre acceso con perro de asistencia a espacios y dependencias públicas."}, {"topic": "Específico 1 · Lavandería", "block": "especifico", "q": "¿Cómo debe clasificarse la ropa antes de lavarla?", "options": ["Por color, tipo de tejido y grado de suciedad", "Mezclando prendas blancas y oscuras", "Siempre toda junta a 90 °C", "Sin revisar bolsillos ni etiquetas"], "ans": 0, "exp": "Clasificar por color, tejido y suciedad evita desteñidos, encogimientos y daños."}, {"topic": "Específico 2 · Limpieza", "block": "especifico", "q": "¿Cuál es el orden correcto cuando hay que limpiar y desinfectar una superficie?", "options": ["Desinfectar sin limpiar antes", "Limpiar primero para retirar suciedad/materia orgánica y desinfectar después", "Aplicar cera antes de limpiar", "Usar ácidos en mármol"], "ans": 1, "exp": "La materia orgánica inactiva muchos desinfectantes, por lo que siempre debe limpiarse primero."}, {"topic": "Específico 3 · Comedores", "block": "especifico", "q": "¿Qué tarea corresponde a la puesta a punto del comedor antes del servicio?", "options": ["Preparar mesas, sillas, menaje y comprobar limpieza y orden", "Cerrar las salidas", "Archivar contratos", "Repartir correo externo"], "ans": 0, "exp": "La puesta a punto prepara el espacio y el menaje en condiciones higiénicas y ordenadas."}, {"topic": "Específico 4 · PRL Cargas", "block": "especifico", "q": "Al levantar manualmente una carga del suelo, ¿qué postura protege la espalda?", "options": ["Espalda recta, carga pegada al cuerpo y fuerza con las piernas", "Espalda curvada y tirón brusco", "Girar el tronco cargando peso", "Piernas rígidas sin doblar rodillas"], "ans": 0, "exp": "Mantener la espalda recta y flexionar las rodillas reduce la sobrecarga lumbar."}, {"topic": "Específico 5 · Símbolos Textiles", "block": "especifico", "q": "¿Qué significa una tina de lavado tachada con una cruz en la etiqueta de una prenda?", "options": ["No lavar con agua", "Lavar a temperatura máxima", "Usar lejía obligatoriamente", "Secar en secadora"], "ans": 0, "exp": "La tina tachada indica que la prenda no debe lavarse con agua."}, {"topic": "Específico 6 · Seguridad Química", "block": "especifico", "q": "¿Qué gas tóxico se libera al mezclar lejía con amoniaco?", "options": ["Cloramina", "Nitrógeno", "Oxígeno", "Vapor de agua"], "ans": 0, "exp": "La mezcla de lejía y amoniaco produce cloramina, un gas altamente irritante y tóxico."}, {"topic": "Específico 7 · Higiene Alimentaria", "block": "especifico", "q": "¿Cuándo es imprescindible lavarse las manos al trabajar en contacto con alimentos o comedor?", "options": ["Antes de manipular alimentos, tras ir al aseo o tocar residuos/superficies sucias", "Solo al empezar la semana", "Únicamente si hay manchas visibles", "Solo al salir del turno"], "ans": 0, "exp": "El lavado frecuente de manos en momentos críticos evita la contaminación alimentaria."}, {"topic": "Específico 2 · Superficies", "block": "especifico", "q": "¿Qué tipo de producto conviene usar habitualmente en suelos de mármol o terrazo?", "options": ["Detergente neutro", "Salfumán o ácido fuerte", "Desincrustante ácido concentrado", "Lejía pura sin aclarar"], "ans": 0, "exp": "El mármol y el terrazo son sensibles a los ácidos; requieren productos neutros."}, {"topic": "Específico 4 · Emergencias", "block": "especifico", "q": "Durante una evacuación por emergencia en un centro público, ¿qué está prohibido utilizar?", "options": ["Los ascensores", "Las escaleras señalizadas", "Las salidas de emergencia", "El punto de reunión exterior"], "ans": 0, "exp": "Nunca deben usarse los ascensores en caso de evacuación o incendio."}, {"topic": "Específico 6 · Residuos", "block": "especifico", "q": "¿En qué contenedor se depositan envases de plástico, latas y briks?", "options": ["Contenedor amarillo", "Contenedor azul", "Contenedor verde de vidrio", "Contenedor marrón"], "ans": 0, "exp": "El contenedor amarillo está destinado a envases ligeros."}, {"topic": "Común 1 · Constitución", "block": "comun", "q": "¿Cuáles son los valores superiores del ordenamiento jurídico según el art. 1.1 de la Constitución?", "options": ["Libertad, justicia, igualdad y pluralismo político", "Orden, obediencia, unidad y riqueza", "Igualdad, tradición y autoridad", "Justicia, paz y progreso"], "ans": 0, "exp": "El artículo 1.1 proclama libertad, justicia, igualdad y pluralismo político."}, {"topic": "Común 4 · Prevención", "block": "comun", "q": "¿Qué principio preventivo establece la Ley 31/1995 respecto a la protección?", "options": ["Anteponer la protección colectiva a la individual", "Sustituir la prevención por actuar tras el accidente", "No informar de los riesgos", "Usar EPIs sin evaluar riesgos"], "ans": 0, "exp": "La LPRL obliga a adoptar medidas que antepongan la protección colectiva a la individual."}, {"topic": "Específico 1 · Almacenamiento", "block": "especifico", "q": "¿Cómo debe guardarse la ropa limpia una vez planchada?", "options": ["En lugar limpio, seco y ventilado, separada de la ropa sucia", "Mezclada con ropa húmeda", "En bolsas cerradas sin secar", "Sobre el suelo"], "ans": 0, "exp": "La ropa limpia debe almacenarse seca, ventilada y separada de la sucia."}, {"topic": "Específico 3 · Comedores", "block": "especifico", "q": "¿Qué actitud exige la atención a personas usuarias en comedores?", "options": ["Trato cordial, respetuoso y atento", "Trato brusco o distante", "Ignorar sus necesidades", "Descuidar la higiene"], "ans": 0, "exp": "El trato amable y respetuoso es esencial junto con las normas higiénicas."}, {"topic": "Específico 7 · Vestimenta", "block": "especifico", "q": "¿Cómo debe ser la vestimenta de trabajo en contacto con alimentos?", "options": ["Limpia, exclusiva para el trabajo y con cabello recogido o cubierto", "La ropa de calle usada en el transporte", "Con anillos y pulseras sueltos", "Con uñas largas esmaltadas"], "ans": 0, "exp": "La indumentaria limpia y exclusiva y la ausencia de adornos previenen contaminaciones."}]}, {"id": "convocatoria-2024", "block": "all", "title": "Examen / Simulacro Convocatoria 2024 (15 Preguntas)", "year": "2024", "duration_minutes": 20, "notes": "Simulacro cronometrado de repaso rápido con respuestas explicadas.", "questions": [{"topic": "Común 1 · Estatuto CyL", "block": "comun", "q": "¿Quién ostenta la suprema representación de la Comunidad de Castilla y León?", "options": ["El Presidente de la Junta de Castilla y León", "El Alcalde de Valladolid", "El Defensor del Pueblo", "El Delegado del Gobierno"], "ans": 0, "exp": "El Presidente de la Junta ostenta la suprema representación de la Comunidad Autónoma."}, {"topic": "Común 4 · Igualdad", "block": "comun", "q": "¿Qué objetivo persiguen las políticas de igualdad entre mujeres y hombres en la Administración?", "options": ["La igualdad real y efectiva y la eliminación de discriminaciones", "Mantener diferencias salariales", "Limitar el acceso a puestos", "Omitir el lenguaje inclusivo"], "ans": 0, "exp": "Buscan garantizar la igualdad efectiva de trato y oportunidades."}, {"topic": "Específico 2 · Útiles", "block": "especifico", "q": "¿Para qué se limpian y secan los útiles de limpieza al terminar la jornada?", "options": ["Para evitar proliferación de gérmenes y prolongar su vida útil", "Solo por estética", "No es necesario", "Para que pesen más"], "ans": 0, "exp": "Mantener los útiles limpios y secos evita focos de contaminación."}, {"topic": "Específico 4 · Primeros Auxilios", "block": "especifico", "q": "¿Qué significan las siglas PAS en primeros auxilios?", "options": ["Proteger, Avisar, Socorrer", "Parar, Avisar, Salir", "Prevenir, Actuar, Sanar", "Proteger, Ayudar, Seguir"], "ans": 0, "exp": "Proteger el entorno, Avisar a emergencias y Socorrer a la víctima."}, {"topic": "Específico 5 · Símbolos Textiles", "block": "especifico", "q": "¿Qué indica un círculo dentro de un cuadrado en las etiquetas textiles?", "options": ["Secado en secadora", "Planchado a vapor", "Lavado a mano", "Prohibición de tender"], "ans": 0, "exp": "El círculo inscrito en un cuadrado representa el secado en secadora."}, {"topic": "Específico 6 · Ecología", "block": "especifico", "q": "¿Qué ventaja aporta respetar la dosificación de productos de limpieza?", "options": ["Evita derroches, reduce el impacto ambiental y mantiene eficacia", "Aumenta la toxicidad", "Impide ventilar", "Daña las superficies"], "ans": 0, "exp": "Dosificar bien ahorra costes y reduce residuos químicos."}, {"topic": "Específico 7 · Higiene Alimentaria", "block": "especifico", "q": "¿Por qué no deben llevarse pulseras, relojes o anillos sueltos al manipular alimentos?", "options": ["Porque dificultan el lavado de manos y pueden caer en los alimentos", "Porque rayan los platos", "Porque pesan mucho", "No existe inconveniente"], "ans": 0, "exp": "Los objetos personales acumulan gérmenes y suponen riesgo de contaminación física."}, {"topic": "Específico 3 · Comedores", "block": "especifico", "q": "¿Qué debe hacerse tras finalizar un turno de comedor?", "options": ["Recoger ordenadamente, limpiar y desinfectar mesas y gestionar residuos", "Dejar todo hasta el día siguiente", "Apagar luces sin limpiar", "Mezclar restos con menaje limpio"], "ans": 0, "exp": "La recogida y limpieza/desinfección posterior garantizan la higiene."}, {"topic": "Específico 4 · Emergencias", "block": "especifico", "q": "Ante un conato de incendio, ¿qué actuación es correcta?", "options": ["Dar la voz de alarma y actuar siguiendo el protocolo sin asumir riesgos temerarios", "Abrir ventanas para que entre aire", "Esconderse", "Ignorarlo"], "ans": 0, "exp": "Avisar de inmediato y seguir el plan de emergencia del centro."}, {"topic": "Común 1 · Constitución", "block": "comun", "q": "¿Cuál es la forma política del Estado español según el art. 1.3 de la Constitución?", "options": ["La Monarquía parlamentaria", "La República federal", "La Monarquía absoluta", "El Estado confederal"], "ans": 0, "exp": "El artículo 1.3 establece la Monarquía parlamentaria."}, {"topic": "Común 3 · Empleo Público", "block": "comun", "q": "¿Qué principio rige el acceso al empleo público según el TREBEP?", "options": ["Igualdad, mérito y capacidad", "Designación discrecional libre", "Antigüedad familiar", "Sorteo puro"], "ans": 0, "exp": "El acceso se rige por igualdad, mérito y capacidad."}, {"topic": "Específico 1 · Planchado", "block": "especifico", "q": "¿Qué conviene revisar antes de planchar una prenda?", "options": ["La etiqueta de composición y temperatura admitida", "Solo el color del hilo", "Planchar siempre al máximo", "Humedecer con lejía"], "ans": 0, "exp": "Revisar la etiqueta evita quemar fibras delicadas."}, {"topic": "Específico 6 · Residuos", "block": "especifico", "q": "¿Qué se deposita en el contenedor verde de vidrio?", "options": ["Botellas, tarros y frascos de vidrio", "Plásticos y latas", "Pilas", "Papel y cartón"], "ans": 0, "exp": "El contenedor verde está destinado a envases de vidrio."}, {"topic": "Específico 2 · Ventilación", "block": "especifico", "q": "¿Por qué debe ventilarse al emplear productos de limpieza?", "options": ["Para renovar el aire y reducir vapores irritantes", "Para enfriar el agua", "No aporta nada", "Para apagar extractores"], "ans": 0, "exp": "La ventilación reduce la concentración de vapores químicos."}, {"topic": "Común 4 · Accesibilidad", "block": "comun", "q": "¿Qué persigue la accesibilidad universal?", "options": ["Que entornos y servicios sean utilizables por todas las personas en igualdad", "Restringir el paso", "Mantener barreras", "Limitar la información"], "ans": 0, "exp": "Garantiza el uso autónomo y seguro por toda la ciudadanía."}]}, {"id": "reto-expres-10", "block": "all", "title": "Reto Exprés Móvil · 10 Preguntas Trampa (8 min)", "year": "2026", "duration_minutes": 8, "notes": "Tanda rápida diseñada para practicar desde el móvil con preguntas donde suelen caer los opositores.", "questions": [{"topic": "Trampa · Limpieza", "block": "especifico", "q": "¿Se puede aplicar directamente lejía sobre suciedad orgánica sin limpiar antes para ahorrar tiempo?", "options": ["No, primero hay que limpiar la suciedad/materia orgánica y después desinfectar", "Sí, la lejía disuelve cualquier grasa y desinfecta a la vez", "Sí, si se usa con agua hirviendo", "Solo en suelos de madera"], "ans": 0, "exp": "La materia orgánica inactiva el desinfectante; limpiar siempre precede a desinfectar."}, {"topic": "Trampa · Química", "block": "especifico", "q": "Si mezclas lejía con amoniaco para limpiar un baño muy sucio, ¿qué ocurre?", "options": ["Se produce cloramina, un gas muy tóxico para las vías respiratorias", "Se obtiene un limpiador neutro más potente", "Se neutraliza el olor sin peligro", "Solo pierde eficacia si hace frío"], "ans": 0, "exp": "Es una mezcla extremadamente peligrosa que desprende cloramina tóxica."}, {"topic": "Trampa · Suelos", "block": "especifico", "q": "¿Con qué producto NO debe limpiarse habitualmente un suelo de mármol o terrazo?", "options": ["Con salfumán o productos ácidos fuertes", "Con detergente neutro", "Con agua y fregona bien escurrida", "Con productos específicos neutros para piedra"], "ans": 0, "exp": "Los ácidos atacan el carbonato cálcico del mármol y el terrazo y quitan su brillo."}, {"topic": "Trampa · Lavandería", "block": "especifico", "q": "¿Qué indica un triángulo tachado con una cruz en la etiqueta de una prenda?", "options": ["Prohibido usar lejía o blanqueantes", "Prohibido planchar", "Prohibido secar al sol", "Prohibido lavar en lavadora"], "ans": 0, "exp": "El triángulo es el símbolo de blanqueo/lejía; tachado indica prohibición."}, {"topic": "Trampa · Emergencias", "block": "especifico", "q": "En caso de alarma de incendio en un edificio público de varias plantas, ¿cuál es la vía correcta de evacuación?", "options": ["Las escaleras y salidas de emergencia señalizadas, nunca el ascensor", "El ascensor más rápido para bajar antes", "Cualquier ventana abierta", "El montacargas si está vacío"], "ans": 0, "exp": "Los ascensores pueden quedar bloqueados o actuar como chimenea de humo; están prohibidos en evacuación."}, {"topic": "Trampa · Constitución", "block": "comun", "q": "¿Qué día se ratificó en referéndum la Constitución Española y qué día entró en vigor?", "options": ["Referéndum el 6 de diciembre de 1978 y entrada en vigor el 29 de diciembre de 1978", "Referéndum el 29 de diciembre y entrada en vigor el 6 de diciembre", "Ambos el 31 de octubre de 1978", "Ambos el 27 de diciembre de 1978"], "ans": 0, "exp": "6 de diciembre = referéndum; 29 de diciembre = publicación en BOE y entrada en vigor."}, {"topic": "Trampa · Estatuto CyL", "block": "comun", "q": "¿Cuántas provincias integran la Comunidad de Castilla y León según su Estatuto de Autonomía?", "options": ["9 provincias", "7 provincias", "8 provincias", "11 provincias"], "ans": 0, "exp": "Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora (9 provincias)."}, {"topic": "Trampa · Higiene Alimentaria", "block": "especifico", "q": "Si llevas guantes desechables en comedor o cocina, ¿puedes olvidarte de lavarte las manos?", "options": ["No, el uso de guantes no exime del lavado correcto de manos ni de cambiarlos cuando proceda", "Sí, los guantes sustituyen para siempre al lavado", "Solo hay que lavarse al final del mes", "Sí, si son de color azul"], "ans": 0, "exp": "Las manos deben lavarse antes de ponerse los guantes y tras quitárselos o cambiar de tarea."}, {"topic": "Trampa · Dosificación", "block": "especifico", "q": "¿Echar el doble de dosis de detergente o desinfectante limpia el doble?", "options": ["No: derrocha producto, contamina más, deja residuos y puede dañar superficies", "Sí, siempre mejora el resultado", "Sí, evita tener que aclarar", "Solo en agua fría"], "ans": 0, "exp": "La dosificación correcta según fabricante garantiza eficacia sin daños ni residuos."}, {"topic": "Trampa · Cargas", "block": "especifico", "q": "Al levantar una caja pesada del suelo, ¿qué movimiento debe evitarse?", "options": ["Girar el tronco mientras se carga el peso o doblar la espalda con piernas rectas", "Flexionar las rodillas", "Acercar la carga al cuerpo", "Mantener la espalda recta"], "ans": 0, "exp": "Girar la cintura cargado o curvar la espalda multiplica el riesgo de lesión lumbar."}]}];
+</script>
+  <script>
+// Guardado local seguro en el navegador del móvil
+const STORAGE_KEY = "jcyl_ps_v9_state";
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { read: [], checks: [], mistakes: [], largeFont: false };
+    return JSON.parse(raw);
+  } catch (e) {
+    return { read: [], checks: [], mistakes: [], largeFont: false };
+  }
+}
+
+const savedState = loadSavedState();
+
+function persistState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      read: Array.from(readTopics),
+      checks: Array.from(completedChecks),
+      mistakes: Array.from(recordedMistakes.values()),
+      largeFont: document.documentElement.classList.contains("large-font")
+    }));
+  } catch (e) {}
+}
+
+// Botón de letra grande para leer cómodo en el móvil
+const fontToggleBtn = document.getElementById("font-toggle-btn");
+if (savedState.largeFont) {
+  document.documentElement.classList.add("large-font");
+  fontToggleBtn.classList.add("active");
+}
+fontToggleBtn.addEventListener("click", () => {
+  document.documentElement.classList.toggle("large-font");
+  fontToggleBtn.classList.toggle("active");
+  persistState();
+});
+
+// Pestañas principales
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.tab;
+    tabButtons.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    tabPanels.forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    document.getElementById(target).classList.add("active");
+  });
+});
+
+// Temario con ilustración única por tema, esquema visual y botón Siguiente tema
+const topicListEl = document.getElementById("topic-list");
+const topicSearchEl = document.getElementById("topic-search");
+const readerBadge = document.getElementById("reader-badge");
+const readerCode = document.getElementById("reader-code");
+const readerTitle = document.getElementById("reader-title");
+const readerSummary = document.getElementById("reader-summary");
+const readerIllustration = document.getElementById("reader-illustration");
+const readerSchema = document.getElementById("reader-schema");
+const readerBody = document.getElementById("reader-body");
+const markReadBtn = document.getElementById("mark-read-btn");
+const nextTopicBtn = document.getElementById("next-topic-btn");
+const progressText = document.getElementById("progress-text");
+const progressBar = document.getElementById("progress-bar");
+
+let currentFilter = "all";
+let searchQuery = "";
+let selectedTopicId = TEMARIO_OFICIAL[0].id;
+let readTopics = new Set(savedState.read || []);
+
+function updateProgress() {
+  const count = readTopics.size;
+  const total = TEMARIO_OFICIAL.length;
+  progressText.textContent = `${count} / ${total} temas`;
+  progressBar.style.width = `${Math.round((count / total) * 100)}%`;
+}
+
+function renderMarkdownLite(md) {
+  const lines = md.split("\n");
+  let html = "";
+  let inList = false;
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      if (inList) { html += "</ul>"; inList = false; }
+      continue;
+    }
+    if (line.startsWith("# ")) {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<h2>${escapeHtml(line.slice(2))}</h2>`;
+    } else if (line.startsWith("## ")) {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<h3>${escapeHtml(line.slice(3))}</h3>`;
+    } else if (line.startsWith("- ")) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${formatInlineBold(escapeHtml(line.slice(2)))}</li>`;
+    } else {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<p>${formatInlineBold(escapeHtml(line))}</p>`;
+    }
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function formatInlineBold(s) {
+  return s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+
+function renderTopicList() {
+  topicListEl.innerHTML = "";
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = TEMARIO_OFICIAL.filter((t) => {
+    const matchesBlock = currentFilter === "all" || t.block === currentFilter;
+    const matchesText = !q || t.title.toLowerCase().includes(q) || t.code.toLowerCase().includes(q) || t.markdown.toLowerCase().includes(q);
+    return matchesBlock && matchesText;
+  });
+
+  if (filtered.length === 0) {
+    topicListEl.innerHTML = `<li class="muted">No hay temas que coincidan con la búsqueda.</li>`;
+    return;
+  }
+
+  if (!filtered.some((t) => t.id === selectedTopicId)) {
+    selectedTopicId = filtered[0].id;
+  }
+
+  filtered.forEach((topic) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "topic-item-btn" + (topic.id === selectedTopicId ? " active" : "");
+    const checkMark = readTopics.has(topic.id) ? `<span class="read-check">✓</span>` : "";
+    btn.innerHTML = `<small>${topic.code}${checkMark}</small><span>${escapeHtml(topic.title)}</span>`;
+    btn.addEventListener("click", () => {
+      selectedTopicId = topic.id;
+      renderTopicList();
+      renderTopicReader(topic);
+    });
+    li.appendChild(btn);
+    topicListEl.appendChild(li);
+  });
+
+  const activeObj = filtered.find((t) => t.id === selectedTopicId) || filtered[0];
+  renderTopicReader(activeObj);
+}
+
+function renderTopicReader(topic) {
+  readerBadge.textContent = topic.block === "comun" ? "Bloque I · Común" : "Bloque II · Específico";
+  readerCode.textContent = topic.code;
+  readerTitle.textContent = topic.title;
+  readerSummary.textContent = topic.summary || "";
+  readerIllustration.innerHTML = topic.svg || "";
+
+  readerSchema.innerHTML = "";
+  (topic.schema || []).forEach((s) => {
+    const box = document.createElement("div");
+    box.className = "schema-node";
+    box.innerHTML = `<strong>${s.icon ? s.icon + " " : ""}${escapeHtml(s.node)}</strong><span>${escapeHtml(s.detail)}</span>`;
+    readerSchema.appendChild(box);
+  });
+
+  readerBody.innerHTML = renderMarkdownLite(topic.markdown);
+  markReadBtn.textContent = readTopics.has(topic.id) ? "✓ Tema marcado como leído" : "Marcar tema como leído";
+}
+
+markReadBtn.addEventListener("click", () => {
+  if (readTopics.has(selectedTopicId)) readTopics.delete(selectedTopicId);
+  else readTopics.add(selectedTopicId);
+  updateProgress();
+  persistState();
+  renderTopicList();
+});
+
+nextTopicBtn.addEventListener("click", () => {
+  const idx = TEMARIO_OFICIAL.findIndex((t) => t.id === selectedTopicId);
+  const nextIdx = (idx + 1) % TEMARIO_OFICIAL.length;
+  selectedTopicId = TEMARIO_OFICIAL[nextIdx].id;
+  currentFilter = "all";
+  searchQuery = "";
+  topicSearchEl.value = "";
+  document.querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === "all"));
+  renderTopicList();
+  document.getElementById("topic-reader").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+topicSearchEl.addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderTopicList();
+});
+
+document.querySelectorAll(".filter-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    currentFilter = chip.dataset.filter;
+    renderTopicList();
+  });
+});
+
+updateProgress();
+renderTopicList();
+
+// Tarjetas ilustradas de memoria interactivas
+const FLASHCARDS_DATA = [
+  { icon: "📜", tag: "Común 1 · Constitución", front: "¿Cuándo entró en vigor la Constitución Española de 1978?", back: "El 29 de diciembre de 1978 (día de su publicación en el BOE). Forma política: Monarquía parlamentaria." },
+  { icon: "🏰", tag: "Común 1 · Estatuto CyL", front: "¿Cuál es la Ley Orgánica del Estatuto de Autonomía vigente de CyL?", back: "Ley Orgánica 14/2007, de 30 de noviembre. Instituciones básicas: Cortes, Presidente y Junta de CyL." },
+  { icon: "🗺️", tag: "Común 2 · Administración CyL", front: "¿Cómo se llaman los órganos periféricos de la Junta en cada provincia?", back: "Delegaciones Territoriales (9 en total, una por cada provincia de Castilla y León)." },
+  { icon: "🫧", tag: "Específico 2 · Limpieza", front: "¿Qué se hace primero: limpiar o desinfectar?", back: "Siempre limpiar primero (para eliminar suciedad y materia orgánica) y desinfectar después." },
+  { icon: "☠️", tag: "Específico 6 · Seguridad Química", front: "¿Qué ocurre si mezclas lejía con amoniaco o con ácidos?", back: "Con amoniaco libera cloramina (gas muy tóxico); con ácidos/salfumán libera gas cloro." },
+  { icon: "🚑", tag: "Específico 4 · Primeros Auxilios", front: "¿Qué significan las siglas PAS en primeros auxilios?", back: "Proteger el entorno, Avisar a emergencias (112) y Socorrer a la persona afectada." },
+  { icon: "🧺", tag: "Específico 5 · Lavandería", front: "¿Qué indica una tina de lavado tachada en una prenda?", back: "Que no debe lavarse con agua. Un círculo dentro de un cuadrado indica secadora." },
+  { icon: "👩‍🍳", tag: "Específico 7 · Higiene Alimentaria", front: "¿Qué normas básicas de indumentaria rigen en contacto con alimentos?", back: "Ropa limpia exclusiva, cabello recogido/cubierto, uñas cortas sin esmalte y cero joyas o relojes." }
+];
+
+const flashcardsGrid = document.getElementById("flashcards-grid");
+FLASHCARDS_DATA.forEach((fc) => {
+  const card = document.createElement("div");
+  card.className = "flashcard";
+  let flipped = false;
+  const renderCard = () => {
+    card.classList.toggle("flipped", flipped);
+    card.innerHTML = `<div class="fc-emoji">${fc.icon}</div><small>${escapeHtml(fc.tag)} · ${flipped ? "Respuesta (toca para volver)" : "Pregunta (toca para girar)"}</small><p>${escapeHtml(flipped ? fc.back : fc.front)}</p>`;
+  };
+  card.addEventListener("click", () => {
+    flipped = !flipped;
+    renderCard();
+  });
+  renderCard();
+  flashcardsGrid.appendChild(card);
+});
+
+// Detector de trampas de examen (Verdadero / Falso)
+const TRAPS_DATA = [
+  { statement: "«Para ganar tiempo en aseos, se puede desinfectar directamente sin limpiar antes.»", isTrue: false, explanation: "FALSO. La suciedad y la materia orgánica inactivan los desinfectantes; siempre se limpia primero." },
+  { statement: "«El salfumán o los ácidos fuertes son ideales para dar brillo al suelo de mármol.»", isTrue: false, explanation: "FALSO. Los ácidos corroen el mármol y el terrazo; deben usarse detergentes neutros." },
+  { statement: "«En caso de incendio en el centro, está prohibido usar los ascensores para evacuar.»", isTrue: true, explanation: "VERDADERO. Siempre se evacúa por las escaleras y rutas señalizadas hacia el punto de reunión." },
+  { statement: "«Las personas usuarias de perros de asistencia tienen libre acceso a los edificios públicos de Castilla y León.»", isTrue: true, explanation: "VERDADERO. La normativa autonómica garantiza el acceso libre con perro de asistencia." },
+  { statement: "«Si te pones guantes en el comedor o cocina, ya no hace falta lavarse las manos.»", isTrue: false, explanation: "FALSO. Los guantes no sustituyen al lavado frecuente de manos antes y después de su uso." },
+  { statement: "«El contenedor amarillo está destinado a envases de plástico, latas y briks.»", isTrue: true, explanation: "VERDADERO. Azul = papel/cartón, Amarillo = envases ligeros y Verde = vidrio." }
+];
+
+const trapsGrid = document.getElementById("traps-grid");
+TRAPS_DATA.forEach((tr) => {
+  const box = document.createElement("div");
+  box.className = "trap-card";
+  let revealed = false;
+  const renderTrap = () => {
+    box.classList.remove("revealed-false", "revealed-true");
+    if (revealed) box.classList.add(tr.isTrue ? "revealed-true" : "revealed-false");
+    box.innerHTML = `<small>${revealed ? (tr.isTrue ? "✓ VERDADERO (toca para ocultar)" : "✕ TRAMPA DETECTADA (toca para ocultar)") : "🤔 ¿Verdadero o Falso? (Toca para comprobar)"}</small><p>${escapeHtml(revealed ? tr.explanation : tr.statement)}</p>`;
+  };
+  box.addEventListener("click", () => {
+    revealed = !revealed;
+    renderTrap();
+  });
+  renderTrap();
+  trapsGrid.appendChild(box);
+});
+
+// Exámenes anteriores + reto 5 min + tests por bloque + modo repaso de fallos
+const examCardsEl = document.getElementById("exam-cards");
+const examSetupEl = document.getElementById("exam-setup");
+const examRunnerEl = document.getElementById("exam-runner");
+const examQuestionsContainer = document.getElementById("exam-questions-container");
+const examTimerEl = document.getElementById("exam-timer");
+const toggleInstantBtn = document.getElementById("toggle-instant-mode");
+const revealAllBtn = document.getElementById("reveal-all-answers-btn");
+const finishExamBtn = document.getElementById("finish-exam-btn");
+const backExamsBtn = document.getElementById("back-exams-btn");
+const examSummaryEl = document.getElementById("exam-summary");
+const practiceMistakesBtn = document.getElementById("practice-mistakes-btn");
+
+let activeExam = null;
+let userAnswers = {};
+let instantCorrection = true;
+let forceRevealAll = false;
+let examSecondsLeft = 0;
+let examTimerId = null;
+let recordedMistakes = new Map((savedState.mistakes || []).map((q) => [q.q, q]));
+
+function updateMistakesCounter() {
+  practiceMistakesBtn.textContent = `🔁 Repasar solo fallos (${recordedMistakes.size})`;
+}
+updateMistakesCounter();
+
+function getAllUniqueQuestions(blockFilter = "all") {
+  const seen = new Set();
+  const out = [];
+  EXAMENES_ANTERIORES.forEach((ex) => {
+    ex.questions.forEach((q) => {
+      if ((blockFilter === "all" || q.block === blockFilter) && !seen.has(q.q)) {
+        seen.add(q.q);
+        out.push(q);
+      }
+    });
+  });
+  return out;
+}
+
+document.getElementById("test-5min-btn").addEventListener("click", () => {
+  const pool = getAllUniqueQuestions("all");
+  const mistakes = Array.from(recordedMistakes.values());
+  const mixed = [...mistakes.slice(0, 2)];
+  const shuffled = pool.sort(() => Math.random() - 0.5);
+  for (const item of shuffled) {
+    if (mixed.length >= 5) break;
+    if (!mixed.some((m) => m.q === item.q)) mixed.push(item);
+  }
+  startExam({
+    id: "reto-5-min",
+    title: "⚡ Reto Rápido de 5 Minutos (5 preguntas)",
+    year: "5 min",
+    duration_minutes: 5,
+    notes: "Tanda corta mezclando fallos pendientes y preguntas clave para repasar en cualquier hueco.",
+    questions: mixed
+  });
+});
+
+document.getElementById("test-comunes-btn").addEventListener("click", () => {
+  const list = getAllUniqueQuestions("comun");
+  startExam({
+    id: "solo-comunes",
+    title: `Test Monográfico · Solo Materias Comunes (${list.length} preguntas)`,
+    year: "Comunes",
+    duration_minutes: Math.max(8, list.length),
+    notes: "Repaso centrado exclusivamente en los temas comunes 1 a 4.",
+    questions: list
+  });
+});
+
+document.getElementById("test-especificos-btn").addEventListener("click", () => {
+  const list = getAllUniqueQuestions("especifico");
+  startExam({
+    id: "solo-especificos",
+    title: `Test Monográfico · Solo Materias Específicas (${list.length} preguntas)`,
+    year: "Específicos",
+    duration_minutes: Math.max(12, list.length),
+    notes: "Repaso centrado exclusivamente en los temas específicos 1 a 7.",
+    questions: list
+  });
+});
+
+function renderExamCards() {
+  examCardsEl.innerHTML = "";
+  EXAMENES_ANTERIORES.forEach((ex) => {
+    const card = document.createElement("div");
+    card.className = "exam-card";
+    card.innerHTML = `
+      <div>
+        <span class="badge">${escapeHtml(ex.year)} · ${ex.duration_minutes} min</span>
+        <h3>${escapeHtml(ex.title)}</h3>
+        <p class="muted">${escapeHtml(ex.notes)}</p>
+        <p><strong>${ex.questions.length} preguntas</strong> con respuestas explicadas</p>
+      </div>
+      <button type="button" class="btn primary start-exam-btn">Empezar examen</button>
+    `;
+    card.querySelector(".start-exam-btn").addEventListener("click", () => startExam(ex));
+    examCardsEl.appendChild(card);
+  });
+}
+
+practiceMistakesBtn.addEventListener("click", () => {
+  if (recordedMistakes.size === 0) {
+    alert("Aún no tienes fallos guardados. Haz primero algún examen o el Reto de 5 minutos.");
+    return;
+  }
+  const list = Array.from(recordedMistakes.values());
+  startExam({
+    id: "solo-fallos",
+    title: `Repaso Personalizado · Solo Fallos (${list.length} preguntas)`,
+    year: "Repaso",
+    duration_minutes: Math.max(5, list.length),
+    notes: "Preguntas falladas anteriormente para fijarlas definitivamente.",
+    questions: list
+  });
+});
+
+function startExam(ex) {
+  activeExam = ex;
+  userAnswers = {};
+  instantCorrection = true;
+  forceRevealAll = false;
+  toggleInstantBtn.textContent = "Corrección: Inmediata";
+  examSecondsLeft = ex.duration_minutes * 60;
+  examSummaryEl.classList.add("hidden");
+  examSetupEl.classList.add("hidden");
+  examRunnerEl.classList.remove("hidden");
+  document.getElementById("exam-runner-badge").textContent = `Bloque ${ex.year}`;
+  document.getElementById("exam-runner-title").textContent = ex.title;
+  updateExamTimer();
+  clearInterval(examTimerId);
+  examTimerId = setInterval(() => {
+    examSecondsLeft--;
+    updateExamTimer();
+    if (examSecondsLeft <= 0) {
+      clearInterval(examTimerId);
+      finishExam();
+    }
+  }, 1000);
+  renderExamQuestions();
+}
+
+function updateExamTimer() {
+  const m = String(Math.floor(Math.max(0, examSecondsLeft) / 60)).padStart(2, "0");
+  const s = String(Math.max(0, examSecondsLeft) % 60).padStart(2, "0");
+  examTimerEl.textContent = `⏱️ ${m}:${s}`;
+}
+
+function renderExamQuestions() {
+  examQuestionsContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  activeExam.questions.forEach((item, idx) => {
+    const block = document.createElement("div");
+    block.className = "q-block";
+    const chosen = userAnswers[idx];
+    const showExp = forceRevealAll || (instantCorrection && chosen !== undefined);
+
+    let optsHtml = `<div class="q-opts">`;
+    item.options.forEach((opt, oIdx) => {
+      let cls = "q-opt-btn";
+      if (forceRevealAll || (instantCorrection && chosen !== undefined)) {
+        if (oIdx === item.ans) cls += " correct";
+        else if (oIdx === chosen && chosen !== item.ans) cls += " wrong";
+      } else if (oIdx === chosen) {
+        cls += " selected";
+      }
+      optsHtml += `<button type="button" class="${cls}" data-q="${idx}" data-o="${oIdx}"><strong>${letters[oIdx]})</strong> ${escapeHtml(opt)}</button>`;
+    });
+    optsHtml += `</div>`;
+
+    let expHtml = "";
+    if (showExp) {
+      expHtml = `<div class="q-exp"><strong>Respuesta correcta: ${letters[item.ans]}</strong> — ${escapeHtml(item.exp)}</div>`;
+    }
+
+    block.innerHTML = `<span class="badge">${escapeHtml(item.topic)}</span><h4>${idx + 1}. ${escapeHtml(item.q)}</h4>${optsHtml}${expHtml}`;
+    examQuestionsContainer.appendChild(block);
+  });
+
+  examQuestionsContainer.querySelectorAll(".q-opt-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      const qIdx = parseInt(b.dataset.q, 10);
+      const oIdx = parseInt(b.dataset.o, 10);
+      userAnswers[qIdx] = oIdx;
+      const qObj = activeExam.questions[qIdx];
+      if (oIdx !== qObj.ans) recordedMistakes.set(qObj.q, qObj);
+      else recordedMistakes.delete(qObj.q);
+      updateMistakesCounter();
+      persistState();
+      renderExamQuestions();
+    });
+  });
+}
+
+toggleInstantBtn.addEventListener("click", () => {
+  instantCorrection = !instantCorrection;
+  toggleInstantBtn.textContent = instantCorrection ? "Corrección: Inmediata" : "Corrección: Al entregar";
+  renderExamQuestions();
+});
+
+revealAllBtn.addEventListener("click", () => {
+  forceRevealAll = !forceRevealAll;
+  revealAllBtn.textContent = forceRevealAll ? "Ocultar respuestas no respondidas" : "Mostrar todas las respuestas";
+  renderExamQuestions();
+});
+
+finishExamBtn.addEventListener("click", finishExam);
+
+function finishExam() {
+  clearInterval(examTimerId);
+  if (!activeExam) return;
+  let ok = 0, ko = 0, blank = 0;
+  activeExam.questions.forEach((q, idx) => {
+    if (userAnswers[idx] === undefined) blank++;
+    else if (userAnswers[idx] === q.ans) {
+      ok++;
+      recordedMistakes.delete(q.q);
+    } else {
+      ko++;
+      recordedMistakes.set(q.q, q);
+    }
+  });
+  updateMistakesCounter();
+  persistState();
+  const net = Math.max(0, ok - ko / 3);
+  const nota10 = ((net / activeExam.questions.length) * 10).toFixed(2);
+  forceRevealAll = true;
+  examSummaryEl.classList.remove("hidden");
+  document.getElementById("exam-score-text").textContent = `Puntuación neta estimada: ${nota10} / 10`;
+  document.getElementById("exam-breakdown").textContent = `Aciertos: ${ok} · Fallos: ${ko} · En blanco: ${blank}`;
+  renderExamQuestions();
+}
+
+backExamsBtn.addEventListener("click", () => {
+  clearInterval(examTimerId);
+  examRunnerEl.classList.add("hidden");
+  examSetupEl.classList.remove("hidden");
+});
+
+renderExamCards();
+
+// Checklist de Recta Final con guardado automático
+const CHECKLIST_ITEMS = [
+  "Descargar y revisar los PDF oficiales de materias específicas en ECLAP (eclap.jcyl.es)",
+  "Comprobar bases, Anexo II y solicitud en Empleo Público JCYL (antes del 22 de diciembre de 2026)",
+  "Repasar los 4 Temas Comunes (Constitución, Estatuto CyL, Administración CyL, TREBEP/Convenio y PRL/Igualdad)",
+  "Dominar los 7 Temas Específicos (Ropa, Limpieza, Comedores, PRL/PAS, Símbolos, Residuos e Higiene Alimentaria)",
+  "Completar el Reto Exprés de 10 Preguntas Trampa y las tarjetas de Verdadero/Falso",
+  "Hacer los exámenes de 2024 y 2025 con cronómetro y dejar el contador de 'Solo fallos' a 0"
+];
+
+const checklistContainer = document.getElementById("checklist-container");
+const completedChecks = new Set(savedState.checks || []);
+
+CHECKLIST_ITEMS.forEach((label, i) => {
+  const row = document.createElement("div");
+  row.className = "check-row";
+  const renderRow = () => {
+    const done = completedChecks.has(i);
+    row.classList.toggle("done", done);
+    row.textContent = `${done ? "☑️" : "⬜"} ${label}`;
+  };
+  row.addEventListener("click", () => {
+    if (completedChecks.has(i)) completedChecks.delete(i);
+    else completedChecks.add(i);
+    persistState();
+    renderRow();
+  });
+  renderRow();
+  checklistContainer.appendChild(row);
+});
+
+// Muñeco flotante minimizable con resumen en 3 líneas del tema activo
+const botFab = document.getElementById("bot-fab");
+const botPanel = document.getElementById("bot-panel");
+const botMinBtn = document.getElementById("bot-min-btn");
+const botForm = document.getElementById("bot-form");
+const botInput = document.getElementById("bot-input");
+const botMessages = document.getElementById("bot-messages");
+
+const TRUCOS_MEMORIA = [
+  "Truco CE 1978: 31-O (Cortes aprueban), 6-D (Referéndum), 27-D (Sanción), 29-D (BOE y entrada en vigor).",
+  "Truco Limpieza: L-D (Limpiar primero, Desinfectar después). Nunca lejía + amoniaco (cloramina) ni lejía + salfumán (cloro).",
+  "Truco Emergencias: PAS = Proteger, Avisar (112), Socorrer. Y en evacuación: Escaleras SÍ, Ascensores NO.",
+  "Truco Contenedores: Azul = Papel, Amarillo = Envases (plástico/latas/briks), Verde = Vidrio."
+];
+
+botFab.addEventListener("click", () => {
+  botPanel.classList.remove("hidden");
+  botFab.classList.add("hidden");
+  botInput.focus();
+});
+
+botMinBtn.addEventListener("click", () => {
+  botPanel.classList.add("hidden");
+  botFab.classList.remove("hidden");
+});
+
+function appendBotMsg(text, who) {
+  const div = document.createElement("div");
+  div.className = `bot-msg bot-msg-${who}`;
+  div.textContent = text;
+  botMessages.appendChild(div);
+  botMessages.scrollTop = botMessages.scrollHeight;
+}
+
+function answerBot(query) {
+  const clean = query.trim();
+  if (!clean) return;
+  appendBotMsg(clean, "user");
+  const q = clean.toLowerCase();
+  let reply = "Tienes 11 temas ilustrados, diccionario gráfico de símbolos, detector de trampas y simulacros con repaso de fallos.";
+  if (q.includes("resume") || q.includes("resumen") || q.includes("3 lineas") || q.includes("3 líneas")) {
+    const activeTopic = TEMARIO_OFICIAL.find((t) => t.id === selectedTopicId) || TEMARIO_OFICIAL[0];
+    reply = `📌 ${activeTopic.code} (${activeTopic.title}):\n${activeTopic.tldr}`;
+  } else if (q.includes("truco") || q.includes("memoria")) {
+    reply = TRUCOS_MEMORIA[Math.floor(Math.random() * TRUCOS_MEMORIA.length)];
+  } else if (q.includes("descargar") || q.includes("pdf") || q.includes("eclap") || q.includes("oficial")) {
+    reply = "En ECLAP (eclap.jcyl.es) puedes descargar los PDF oficiales de las 7 materias específicas de Personal de Servicios; las bases y el Anexo II están en empleopublico.jcyl.es.";
+  } else if (q.includes("lejia") || q.includes("lejía") || q.includes("amoniaco") || q.includes("limpieza")) {
+    reply = "En limpieza: limpia siempre antes de desinfectar y nunca mezcles lejía con amoniaco (cloramina) ni con ácidos/salfumán (gas cloro).";
+  } else if (q.includes("alimento") || q.includes("higiene") || q.includes("comedor")) {
+    reply = "En higiene alimentaria y comedores: lavado frecuente de manos, vestimenta exclusiva, cabello recogido y sin joyas ni relojes.";
+  }
+  appendBotMsg(reply, "ai");
+}
+
+botForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = botInput.value;
+  botInput.value = "";
+  answerBot(val);
+});
+
+document.querySelectorAll(".q-chip").forEach((chip) => {
+  chip.addEventListener("click", () => answerBot(chip.dataset.ask));
+});
+
+</script>
+</body>
+</html>
