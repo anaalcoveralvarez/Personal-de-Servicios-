@@ -291,6 +291,7 @@
     <button class="tab-btn" data-tab="express">⚡ 60s Exprés</button>
     <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15)</button>
     <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
+    <button class="tab-btn" data-tab="juego-tema">🎯 Juego del Tema</button>
   </div>
 
   <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
@@ -463,6 +464,34 @@
       <div id="rebel-list" style="margin-top:12px;"></div>
     </div>
   </section>
+
+  <section class="panel" id="tab-juego-tema">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div>
+          <span class="badge" style="background:var(--primary-soft);color:var(--primary);padding:4px 10px;border-radius:999px;font-size:0.76rem;font-weight:800;">🎯 Juego Exclusivo por Tema (1 al 11)</span>
+          <h2 id="jt-titulo-tema" style="margin-top:6px;font-size:1.12rem;color:var(--ink);">Elige un tema para jugar su reto dedicado</h2>
+        </div>
+        <span id="jt-hud" style="background:#f1f5f9;color:#0f172a;font-weight:800;font-size:0.82rem;padding:6px 11px;border-radius:10px;">Tema 1 · Pregunta 1/5 · Aciertos: 0</span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;" id="jt-selector-temas"></div>
+
+      <div id="jt-escenario" style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px;">
+        <div id="jt-modo-tag" style="display:inline-block;background:#e0f2fe;color:#0369a1;font-size:0.74rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px;">Reto del tema</div>
+        <p id="jt-pregunta" style="font-size:0.96rem;font-weight:800;color:#0f172a;margin-bottom:10px;"></p>
+        <div id="jt-opciones" style="display:flex;flex-direction:column;gap:7px;"></div>
+        <div id="jt-feedback" style="margin-top:10px;font-size:0.85rem;font-weight:700;"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" id="jt-btn-prev" class="btn btn-soft">⬅️ Anterior</button>
+        <button type="button" id="jt-btn-next" class="btn btn-primary">Siguiente reto ➡️</button>
+        <button type="button" id="jt-btn-reset" class="btn btn-soft">🔄 Reiniciar este tema</button>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script>
@@ -1245,6 +1274,297 @@ updateHUD();
     var targetTab = (t >= 5) ? "secuencia" : "trivial";
     var tabBtn = document.querySelector('.tab-btn[data-tab="' + targetTab + '"]');
     if (tabBtn) tabBtn.click();
+  });
+})();
+</script>
+
+
+<script id="script-juego-exclusivo-tema-v30">
+(function() {
+  // 11 juegos exclusivos, uno por cada tema (1..11), con 5 retos dedicados cada uno
+  var JUEGOS_POR_TEMA = {
+    1: {
+      nombre: "Tema 1 · CE 1978 y Estatuto CyL",
+      retos: [
+        { modo: "Constitución", q: "¿Qué valores superiores propugna el art. 1.1 de la Constitución Española de 1978?", opts: ["La libertad, la justicia, la igualdad y el pluralismo político", "La jerarquía, la obediencia y la unidad fiscal", "La eficacia, la rapidez y la descentralización"], ok: 0, exp: "El art. 1.1 CE proclama la libertad, la justicia, la igualdad y el pluralismo político." },
+        { modo: "Estatuto CyL", q: "¿Qué norma regula el Estatuto de Autonomía de Castilla y León vigente?", opts: ["Ley Orgánica 14/2007, de 30 de noviembre", "Ley 31/1995, de 8 de noviembre", "Real Decreto Legislativo 5/2015"], ok: 0, exp: "El Estatuto de Autonomía de Castilla y León es la Ley Orgánica 14/2007." },
+        { modo: "Trampa de examen", q: "¿Cuál es el lema/símbolo histórico de Castilla y León recogido en el Estatuto?", opts: ["El castillo y el león", "El águila y la estrella", "La torre y el río"], ok: 0, exp: "El escudo de Castilla y León integra los cuarteles del castillo y el león." },
+        { modo: "Derechos", q: "¿Dónde se regulan los derechos fundamentales y libertades públicas en la CE 1978?", opts: ["En el Título I, Capítulo II, Sección 1.ª", "En el Título VIII sobre Administración Local", "En el Título IX sobre el Tribunal Constitucional"], ok: 0, exp: "Los derechos fundamentales y libertades públicas están en la Sección 1.ª del Capítulo II del Título I." },
+        { modo: "Autonomía", q: "¿Qué título de la Constitución regula la organización territorial del Estado?", opts: ["El Título VIII", "El Título II", "El Título IV"], ok: 0, exp: "El Título VIII de la CE regula la organización territorial del Estado (Municipios, Provincias y CCAA)." }
+      ,
+          { modo: "Constitución", q: "¿Qué principio garantiza la Constitución Española respecto a las normas jurídicas?", opts: ["El principio de legalidad, jerarquía normativa y seguridad jurídica", "La arbitrariedad de las resoluciones", "La retroactividad de disposiciones sancionadoras desfavorables"], ok: 0, exp: "El art. 9.3 CE garantiza legalidad, jerarquía normativa, publicidad, irretroactividad y seguridad jurídica." },
+          { modo: "Estatuto CyL", q: "¿Cuál es la lengua oficial del Estado en Castilla y León según la CE y el Estatuto?", opts: ["El castellano", "El aranés como oficial preferente", "No hay lengua oficial"], ok: 0, exp: "El castellano es la lengua española oficial del Estado en todo el territorio, incluida Castilla y León." },
+          { modo: "Derechos", q: "¿A partir de qué edad se alcanza la mayoría de edad según el artículo 12 de la CE?", opts: ["A los dieciocho años", "A los dieciséis años", "A los veintiún años"], ok: 0, exp: "El artículo 12 de la Constitución fija la mayoría de edad a los dieciocho años." }
+        ]
+    },
+    2: {
+      nombre: "Tema 2 · Administración de CyL",
+      retos: [
+        { modo: "Órganos", q: "¿Cuáles son las instituciones básicas de la Comunidad de Castilla y León?", opts: ["Las Cortes, el Presidente de la Junta y la Junta de Castilla y León", "Solo las Delegaciones Territoriales", "El Senado y el Congreso"], ok: 0, exp: "Según el Estatuto, las instituciones básicas son las Cortes, el Presidente de la Junta y la Junta." },
+        { modo: "Junta CyL", q: "¿Qué función corresponde a la Junta de Castilla y León?", opts: ["Ejercer la función ejecutiva y la potestad reglamentaria", "Aprobar las leyes orgánicas estatales", "Juzgar conflictos laborales privados"], ok: 0, exp: "La Junta ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con el Estatuto y las leyes." },
+        { modo: "Territorio", q: "¿Cómo se organiza territorialmente la Administración de la Comunidad en las provincias?", opts: ["Mediante Delegaciones Territoriales", "Mediante Subdelegaciones del Gobierno autonómico", "Mediante mancomunidades obligatorias"], ok: 0, exp: "En cada provincia existe una Delegación Territorial de la Junta de Castilla y León." },
+        { modo: "Trampa de examen", q: "¿Quién nombra y separa a los Consejeros de la Junta de Castilla y León?", opts: ["El Presidente de la Junta", "El Rey directamente", "El Alcalde de Valladolid"], ok: 0, exp: "Corresponde al Presidente de la Junta nombrar y separar a los Consejeros." },
+        { modo: "Consejerías", q: "¿Qué son las Consejerías en la Administración autonómica?", opts: ["Los órganos superiores en que se organiza la Administración de la Comunidad", "Órganos judiciales de primera instancia", "Entidades locales autónomas"], ok: 0, exp: "Las Consejerías articulan los distintos sectores de la acción administrativa." }
+      ,
+          { modo: "Cortes CyL", q: "¿Qué institución representa al pueblo de Castilla y León y ejerce la potestad legislativa?", opts: ["Las Cortes de Castilla y León", "El Consejo Consultivo", "Las Diputaciones Provinciales"], ok: 0, exp: "Las Cortes de Castilla y León representan al pueblo de la Comunidad y aprueban las leyes autonómicas." },
+          { modo: "Presidente CyL", q: "¿Quién ostenta la más alta representación de la Comunidad y la ordinaria del Estado en ella?", opts: ["El Presidente de la Junta de Castilla y León", "El Delegado de cada Consejería", "El Secretario General"], ok: 0, exp: "El Presidente de la Junta ostenta la más alta representación de Castilla y León y la ordinaria del Estado." },
+          { modo: "Trampa de examen", q: "¿Dónde tiene su sede institucional habitual la Junta de Castilla y León?", opts: ["En Valladolid", "En Burgos exclusivamente", "En Salamanca exclusivamente"], ok: 0, exp: "Valladolid es la sede de las instituciones básicas de Castilla y León conforme al Estatuto." }
+        ]
+    },
+    3: {
+      nombre: "Tema 3 · TREBEP y Convenio Laboral",
+      retos: [
+        { modo: "TREBEP", q: "¿Qué norma aprueba el Texto Refundido del Estatuto Básico del Empleado Público (TREBEP)?", opts: ["Real Decreto Legislativo 5/2015", "Ley 7/1985", "Ley 39/2015"], ok: 0, exp: "El TREBEP se aprobó por Real Decreto Legislativo 5/2015, de 30 de octubre." },
+        { modo: "Personal laboral", q: "¿Qué regula principalmente las condiciones de trabajo del personal laboral de la Junta?", opts: ["El Convenio Colectivo aplicable y el Estatuto de los Trabajadores", "Únicamente el Código Penal", "Las ordenanzas municipales"], ok: 0, exp: "El personal laboral se rige por la legislación laboral, el Convenio Colectivo y lo que del TREBEP le sea aplicable." },
+        { modo: "Deberes", q: "¿Cuál es un deber básico de los empleados públicos según el TREBEP?", opts: ["Desempeñar con diligencia las tareas que tengan asignadas y velar por los intereses generales", "Actuar según preferencia personal sin sujeción a normas", "Divulgar información reservada del servicio"], ok: 0, exp: "Los empleados públicos deben actuar con diligencia, imparcialidad y servicio al interés general." },
+        { modo: "Trampa de examen", q: "¿Qué diferencia clave hay entre un funcionario de carrera y un personal laboral?", opts: ["El vínculo estatutario/administrativo frente al contrato laboral", "Que el personal laboral no tiene derechos ni deberes", "Que el funcionario no necesita superar proceso selectivo"], ok: 0, exp: "El funcionario de carrera tiene relación estatutaria regulada por Derecho administrativo; el laboral, contrato de trabajo." },
+        { modo: "Régimen disciplinario", q: "¿Qué tipo de faltas disciplinarias contempla el TREBEP?", opts: ["Muy graves, graves y leves", "Solo faltas leves", "Únicamente delitos penales"], ok: 0, exp: "El régimen disciplinario clasifica las faltas en muy graves, graves y leves." }
+      ,
+          { modo: "TREBEP", q: "¿Qué clases de empleados públicos contempla el artículo 8 del TREBEP?", opts: ["Funcionarios de carrera, funcionarios interinos, personal laboral y personal eventual", "Solo funcionarios de carrera y becarios", "Únicamente personal laboral fijo"], ok: 0, exp: "El TREBEP distingue funcionarios de carrera, interinos, personal laboral (fijo, indefinido o temporal) y eventual." },
+          { modo: "Código de conducta", q: "¿Qué deben guardar los empleados públicos respecto a los asuntos que conocen por su función?", opts: ["Sigilo y reserva sobre materias reservadas o confidenciales", "Publicidad abierta de cualquier dato personal", "Silencio solo si les conviene"], ok: 0, exp: "El deber de sigilo protege datos personales, información reservada y asuntos de interés público." },
+          { modo: "Convenio", q: "¿Qué norma colectiva concreta derechos y condiciones laborales del personal laboral?", opts: ["El Convenio Colectivo aplicable", "El reglamento interno de una cafetería privada", "Las normas de tráfico"], ok: 0, exp: "El Convenio Colectivo regula condiciones específicas junto con el Estatuto de los Trabajadores y el TREBEP." }
+        ]
+    },
+    4: {
+      nombre: "Tema 4 · PRL, Igualdad y Discapacidad",
+      retos: [
+        { modo: "PRL", q: "¿Cuál es la ley básica de Prevención de Riesgos Laborales en España?", opts: ["Ley 31/1995, de 8 de noviembre", "Ley 19/2013", "Ley 9/2017"], ok: 0, exp: "La Ley 31/1995 es la Ley de Prevención de Riesgos Laborales." },
+        { modo: "Igualdad", q: "¿Qué busca el principio de igualdad de trato y oportunidades entre mujeres y hombres?", opts: ["Eliminar cualquier discriminación directa o indirecta por razón de sexo", "Dar trato desigual sin justificación objetiva", "Limitar el acceso a puestos públicos"], ok: 0, exp: "La igualdad efectiva exige erradicar discriminaciones directas e indirectas y promover la igualdad real." },
+        { modo: "Discapacidad", q: "¿Qué enfoque se aplica hoy en materia de discapacidad en el empleo público y servicios?", opts: ["Accesibilidad universal, ajustes razonables e inclusión", "Segregación de espacios y servicios", "Exclusión de pruebas o adaptaciones"], ok: 0, exp: "Se promueven la accesibilidad universal, los ajustes razonables y la no discriminación." },
+        { modo: "Violencia de género", q: "¿Cómo debe abordarse la prevención frente a la violencia de género en el ámbito laboral e institucional?", opts: ["Con medidas de protección, sensibilización, confidencialidad y apoyo", "Ignorando las señales para no intervenir", "Exponiendo públicamente los datos de la víctima"], ok: 0, exp: "La actuación exige protección, confidencialidad, apoyo y medidas preventivas eficaces." },
+        { modo: "Trampa de examen", q: "¿En PRL, qué prevalece sobre la protección individual cuando es viable?", opts: ["Las medidas de prevención y protección colectiva", "No usar ningún equipo nunca", "Dejar el riesgo sin evaluar"], ok: 0, exp: "En la jerarquía preventiva, se prioriza eliminar el riesgo y aplicar medidas colectivas antes que solo EPI." }
+      ,
+          { modo: "PRL", q: "¿Qué derecho básico tienen los trabajadores en materia de prevención de riesgos laborales?", opts: ["Una protección eficaz en materia de seguridad y salud en el trabajo", "Trabajar sin información ni formación", "Renunciar a la seguridad a cambio de un plus"], ok: 0, exp: "El art. 14 de la Ley 31/1995 reconoce el derecho a una protección eficaz en seguridad y salud." },
+          { modo: "Igualdad", q: "¿Qué es la discriminación indirecta por razón de sexo?", opts: ["Cuando una disposición o práctica aparentemente neutra perjudica de forma desproporcionada a personas de un sexo", "Un insulto directo en público", "La contratación por mérito y capacidad"], ok: 0, exp: "La discriminación indirecta surge cuando un criterio aparentemente neutro pone en desventaja a un sexo sin justificación objetiva." },
+          { modo: "Discapacidad", q: "¿Qué son los ajustes razonables en el entorno laboral?", opts: ["Modificaciones y adaptaciones necesarias y adecuadas que no impongan carga desproporcionada para garantizar igualdad", "Privilegios injustificados sin base legal", "Cambios prohibidos por ley"], ok: 0, exp: "Los ajustes razonables permiten a las personas con discapacidad desempeñar su trabajo en igualdad de condiciones." }
+        ]
+    },
+    5: {
+      nombre: "Tema 5 · Lavado y Planchado de Ropa",
+      retos: [
+        { modo: "Clasificación", q: "¿Qué debes hacer antes de iniciar el lavado de ropa?", opts: ["Clasificar por color, tipo de tejido y grado/tipo de suciedad", "Meter todo revuelto sin mirar etiquetas", "Planchar las prendas antes de lavar"], ok: 0, exp: "Separar por color, tejido y suciedad evita desteñidos, daños y contaminaciones." },
+        { modo: "Ropa con manchas/riesgo", q: "¿Cómo conviene tratar la ropa con manchas difíciles o suciedad especial?", opts: ["Tratar o separar adecuadamente antes del ciclo principal según protocolo", "Dejarla secar al sol para fijar la mancha", "Lavar con agua hirviendo cualquier tejido"], ok: 0, exp: "El tratamiento previo adecuado facilita eliminar la mancha sin dañar la fibra." },
+        { modo: "Secado", q: "¿Qué precaución es clave al usar secadora o tender ropa?", opts: ["Respetar la temperatura y modo que admite cada tejido y no sobrecargar", "Meter prendas prohibidas en secadora sin revisar etiqueta", "Dejar prendas húmedas amontonadas días"], ok: 0, exp: "Respetar el tejido y no sobrecargar evita encogimientos, arrugas difíciles y malos olores." },
+        { modo: "Planchado", q: "¿Cómo se ajusta la plancha al trabajar distintos tejidos?", opts: ["Según la fibra y la etiqueta (empezando por temperaturas más suaves si procede)", "Siempre al máximo vapor y calor en todo", "Apoyando la plancha quieta sobre la prenda"], ok: 0, exp: "La temperatura de planchado debe adecuarse a la fibra y al pictograma de la prenda." },
+        { modo: "Trampa de examen", q: "¿Qué ocurre si sobrecargas la lavadora o la secadora?", opts: ["Peor lavado/aclarado o secado desigual y mayor desgaste mecánico", "Lava el doble de rápido y mejor", "Ahorra detergente sin inconvenientes"], ok: 0, exp: "La sobrecarga impide una correcta acción mecánica y de aclarado/secado." }
+      ,
+          { modo: "Lavado", q: "¿Por qué es importante revisar bolsillos y cierres antes de lavar la ropa?", opts: ["Para evitar daños en la ropa/máquina y objetos olvidados (bolígrafos, monedas, pañuelos)", "Para que la lavadora pese más", "No tiene ninguna utilidad"], ok: 0, exp: "Revisar bolsillos y cerrar cremalleras/corchetes previene enganches, manchas de tinta o averías." },
+          { modo: "Ropa blanca y color", q: "¿Qué conviene hacer con las prendas de color oscuro o intenso en los primeros lavados?", opts: ["Separarlas de prendas claras para evitar desteñidos", "Mezclarlas con sábanas blancas", "Lavarlas siempre con lejía"], ok: 0, exp: "Separar colores claros y oscuros evita que los tintes manchen otras prendas." },
+          { modo: "Planchado", q: "¿Qué se recomienda para prendas delicadas o que marcan brillo con la plancha?", opts: ["Planchar del revés o con paño protector y temperatura adecuada", "Aplicar plancha muy caliente en seco directo", "Dejar la plancha apoyada encima"], ok: 0, exp: "Planchar del revés o con protección evita brillos y quemaduras en el tejido." }
+        ]
+    },
+    6: {
+      nombre: "Tema 6 · Limpieza de Instalaciones",
+      retos: [
+        { modo: "Regla de oro", q: "¿Cuál es el orden correcto cuando hay que limpiar y desinfectar una superficie?", opts: ["Limpiar primero (retirar suciedad) y desinfectar después", "Desinfectar encima de la suciedad sin limpiar", "Mezclar varios productos a la vez"], ok: 0, exp: "Primero se limpia para eliminar materia orgánica y suciedad; luego se aplica el desinfectante." },
+        { modo: "EPI", q: "¿Cuándo deben usarse guantes y equipos de protección individual en limpieza?", opts: ["Desde la preparación y manipulación de productos o zonas sucias", "Solo al terminar de recoger todo", "Únicamente si pica la mano"], ok: 0, exp: "El EPI debe usarse durante toda la exposición al riesgo químico o biológico." },
+        { modo: "Sentido de limpieza", q: "¿Cómo conviene avanzar al limpiar una estancia o superficie?", opts: ["De arriba abajo y de las zonas más limpias hacia las más sucias", "De abajo arriba y arrastrando suciedad a zonas limpias", "Al azar sin orden"], ok: 0, exp: "Limpiar de arriba abajo y de limpio a sucio evita recontaminar superficies ya limpias." },
+        { modo: "Señalización", q: "¿Qué hacer si al fregar queda el suelo mojado o resbaladizo?", opts: ["Colocar señalización visible y secar/ventilar cuanto antes", "Dejarlo sin avisar para que se seque solo", "Quitar el cartel antes de que esté seco"], ok: 0, exp: "Señalizar suelos mojados previene caídas y resbalones." },
+        { modo: "Trampa de examen", q: "¿Por qué no basta con 'echar desinfectante' sobre una superficie con grasa o restos?", opts: ["Porque la suciedad puede neutralizar o dificultar la acción desinfectante", "Porque el desinfectante quita la grasa mejor que el jabón", "Porque no hace falta aclarar nunca"], ok: 0, exp: "La materia orgánica reduce la eficacia de muchos desinfectantes." }
+      ,
+          { modo: "Limpieza", q: "¿Qué debes hacer con los útiles de limpieza (bayetas, fregonas, cubos) tras terminar?", opts: ["Limpiarlos, aclarar, escurrir/secar y guardarlos ordenados en su lugar", "Dejarlos sumergidos en agua sucia hasta el día siguiente", "Tirarlos al suelo del almacén"], ok: 0, exp: "El mantenimiento de los útiles evita proliferación de gérmenes y malos olores." },
+          { modo: "Superficies", q: "¿Qué criterio ayuda a no arrastrar suciedad de una zona a otra al limpiar?", opts: ["Cambiar o aclarar bayetas/mopa con frecuencia y seguir un orden lógico", "Usar la misma bayeta sucia en baño, mesa y cristal sin aclarar", "Barrer en seco levantando polvo delante de la gente"], ok: 0, exp: "Renovar soluciones y útiles evita recontaminar zonas limpias." },
+          { modo: "Seguridad", q: "¿Por qué es importante ventilar al usar productos de limpieza?", opts: ["Para renovar el aire y reducir la concentración de vapores o gases", "Para que se seque el envase", "Solo si hace calor"], ok: 0, exp: "La ventilación favorece la seguridad ambiental y el secado adecuado." }
+        ]
+    },
+    7: {
+      nombre: "Tema 7 · Comedores y Servicio",
+      retos: [
+        { modo: "Preparación", q: "¿Qué se revisa antes de abrir el comedor al servicio?", opts: ["Limpieza, orden, cubertería/menaje en condiciones y pasos libres", "Solo que haya sillas aunque estén sucias", "Dejar cajas en medio del pasillo"], ok: 0, exp: "La preparación previa garantiza higiene, orden y fluidez en el servicio." },
+        { modo: "Seguridad en sala", q: "¿Qué es fundamental mantener libre durante el servicio de comedor?", opts: ["Pasillos, zonas de tránsito y salidas de emergencia", "Las mesas vacías apiladas en la puerta", "Los carros de servicio bloqueando el paso"], ok: 0, exp: "Mantener despejados los pasos y salidas evita accidentes y facilita la evacuación." },
+        { modo: "Manipulación de menaje", q: "¿Cómo deben manipularse platos, vasos y cubiertos en el servicio y recogida?", opts: ["Con cuidado, evitando golpes y sujetando por zonas adecuadas (sin tocar zonas de boca/comida si es posible)", "Apilando torres inestables de platos", "Lanzándolos al carro de recogida"], ok: 0, exp: "Manipular con estabilidad y cuidado evita roturas, cortes y contaminación." },
+        { modo: "Recogida y cierre", q: "¿Qué corresponde hacer al finalizar el servicio de comedor?", opts: ["Retirar restos, limpiar mesas/superficies, ordenar y revisar el espacio", "Apagar las luces y dejar restos hasta el día siguiente", "Dejar los cubos llenos en el comedor"], ok: 0, exp: "El cierre ordenado deja el espacio higiénico y listo para el siguiente uso." },
+        { modo: "Trampa de examen", q: "¿Qué hacer ante un derrame de líquido o comida en el suelo del comedor?", opts: ["Atenderlo/señalizarlo de inmediato para evitar resbalones", "Esperar a que termine todo el turno", "Taparlo con una servilleta sin avisar"], ok: 0, exp: "Un derrame en el suelo es un riesgo inmediato de caída y debe atenderse rápido." }
+      ,
+          { modo: "Servicio", q: "¿Qué se cuida en la disposición de mesas y sillas en un comedor?", opts: ["Espacios de paso cómodos, estabilidad del mobiliario y orden", "Bloqueos en pasillos y sillas cojas", "Mesas pegadas impidiendo circular"], ok: 0, exp: "Una distribución ordenada asegura comodidad y movilidad segura para usuarios y personal." },
+          { modo: "Higiene en comedor", q: "¿Cómo deben manipularse los cubiertos o vasos al poner la mesa?", opts: ["Sujetándolos por el mango o la base sin tocar zonas de contacto con boca o bebida", "Agarrándolos por la pala o el borde superior", "Arrastrándolos por la mesa"], ok: 0, exp: "Sujetar por mango o base mantiene mayor higiene en el servicio." },
+          { modo: "Orden", q: "¿Qué hacer con bandejas y carros de servicio al terminar el turno?", opts: ["Limpiarlos, recogerlos y ubicarlos en su zona asignada", "Dejarlos atravesados en el pasillo", "Cargarlos por encima de su estabilidad"], ok: 0, exp: "Recoger y ordenar carros y bandejas mantiene el espacio seguro y despejado." }
+        ]
+    },
+    8: {
+      nombre: "Tema 8 · PRL, PAS y Emergencias",
+      retos: [
+        { modo: "Conducta PAS", q: "¿Qué significa la sigla PAS en primeros auxilios?", opts: ["Proteger, Avisar y Socorrer", "Prevenir, Alertar y Sanar", "Parar, Atender y Salir"], ok: 0, exp: "PAS significa Proteger el lugar, Avisar (112/emergencias) y Socorrer." },
+        { modo: "Cargas", q: "¿Cuál es una pauta básica al levantar una carga manual?", opts: ["Aproximar la carga al cuerpo, flexionar rodillas y mantener la espalda recta", "Doblar la cintura con piernas rígidas y girar el tronco", "Dar un tirón brusco para subirla rápido"], ok: 0, exp: "Flexionar piernas, acercar la carga y evitar giros bruscos protege la columna." },
+        { modo: "Evacuación", q: "¿Qué NO debe utilizarse nunca para evacuar un edificio en caso de incendio o emergencia?", opts: ["Los ascensores", "Las escaleras y vías de evacuación señalizadas", "Las salidas de emergencia"], ok: 0, exp: "En emergencias/incendios nunca se debe usar el ascensor." },
+        { modo: "Aviso", q: "¿Qué es importante al avisar a los servicios de emergencia?", opts: ["Indicar ubicación exacta, qué ocurre, número de afectados y estado", "Colgar antes de dar el lugar", "Dar datos falsos o vagos"], ok: 0, exp: "Un aviso claro y completo agiliza la llegada de la ayuda adecuada." },
+        { modo: "Trampa de examen", q: "¿En qué orden actúa la conducta PAS?", opts: ["Primero Proteger, segundo Avisar y tercero Socorrer", "Primero Socorrer, luego Avisar y al final Proteger", "Solo Avisar sin proteger ni socorrer"], ok: 0, exp: "El orden es siempre Proteger, Avisar y Socorrer." }
+      ,
+          { modo: "Emergencias", q: "¿Qué debes hacer si suena una alarma o se ordena evacuar?", opts: ["Mantener la calma, seguir instrucciones y evacuar por las rutas señalizadas sin correr ni empujar", "Volver atrás a recoger objetos personales", "Usar el ascensor para bajar más rápido"], ok: 0, exp: "Una evacuación ordenada por rutas señalizadas y sin ascensor es clave en emergencias." },
+          { modo: "Cargas", q: "¿Cuándo conviene pedir ayuda o usar medios mecánicos para mover una carga?", opts: ["Cuando la carga es pesada, voluminosa, difícil de sujetar o supera tu capacidad segura", "Nunca, hay que poder con todo solo", "Solo si te lo piden por escrito"], ok: 0, exp: "Pedir ayuda o usar carros/medios mecánicos reduce lesiones musculoesqueléticas." },
+          { modo: "PAS", q: "¿En qué consiste la fase de 'Proteger' dentro de la conducta PAS?", opts: ["Hacer seguro el lugar para evitar nuevos accidentes tanto a la víctima como a quien auxilia", "Salir corriendo sin mirar", "Mover bruscamente a la persona sin valorar riesgos"], ok: 0, exp: "Proteger busca evitar que el accidente se agrave o afecte a más personas." }
+        ]
+    },
+    9: {
+      nombre: "Tema 9 · Símbolos de Lavandería",
+      retos: [
+        { modo: "Prohibición", q: "¿Qué significa una cruz (X) sobre un símbolo de lavandería?", opts: ["Que ese tratamiento está prohibido", "Que se permite lavar a 90 °C", "Que hay que planchar con vapor"], ok: 0, exp: "La X indica prohibición de realizar esa acción." },
+        { modo: "Cubeta de lavado", q: "¿Qué indican las líneas horizontales debajo del símbolo de la cubeta?", opts: ["Programas de lavado suave o muy suave (agitación/centrifugado reducidos)", "El número de prendas a lavar", "El precio del lavado"], ok: 0, exp: "Una línea indica lavado suave; dos líneas, lavado muy suave." },
+        { modo: "Triángulo", q: "¿A qué corresponde el símbolo del triángulo en las etiquetas textiles?", opts: ["Al blanqueo / uso de lejía", "Al secado en tambor", "Al planchado en seco"], ok: 0, exp: "El triángulo representa el tratamiento con lejía / blanqueantes." },
+        { modo: "Plancha", q: "¿Qué indican los puntos dentro del símbolo de la plancha?", opts: ["El nivel máximo de temperatura de planchado", "La potencia eléctrica del enchufe", "El número de pasadas obligatorias"], ok: 0, exp: "Los puntos indican temperatura máxima (1 punto: baja, 2: media, 3: alta)." },
+        { modo: "Trampa de examen", q: "¿Un círculo dentro de un cuadrado se refiere a...?", opts: ["El secado en secadora de tambor", "El lavado a mano obligatorio", "La prohibición de tender"], ok: 0, exp: "El cuadrado con círculo en su interior indica secadora." }
+      ,
+          { modo: "Lavado", q: "¿Qué indica una mano dentro del símbolo de la cubeta de lavado?", opts: ["Lavado a mano (no usar programa automático de lavadora)", "Lavar con agua hirviendo", "Centrifugar a máxima velocidad"], ok: 0, exp: "El símbolo de la mano en la cubeta indica lavado a mano." },
+          { modo: "Lejía/Blanqueo", q: "¿Qué indica un triángulo vacío (sin tachar) en la etiqueta de lavado?", opts: ["Que se admite blanqueo/lejía según las indicaciones del fabricante", "Que está prohibido mojar la prenda", "Que hay que planchar a vapor"], ok: 0, exp: "El triángulo sin tachar se asocia al blanqueo; si lleva una X, está prohibido usar lejía." },
+          { modo: "Limpieza en seco", q: "¿Qué representa el símbolo del círculo en las etiquetas textiles?", opts: ["La limpieza en seco / tratamiento profesional con disolventes", "El tiempo de tendido al sol", "La talla de la prenda"], ok: 0, exp: "El círculo corresponde a los procesos de limpieza en seco." }
+        ]
+    },
+    10: {
+      nombre: "Tema 10 · Etiquetado, Eco y Residuos",
+      retos: [
+        { modo: "Mezclas peligrosas", q: "¿Qué nunca se debe mezclar por el riesgo de gases tóxicos?", opts: ["Lejía con amoníaco (ni con ácidos como salfumán)", "Agua con detergente neutro compatible", "Agua con jabón de manos"], ok: 0, exp: "Mezclar lejía con amoníaco o ácidos libera gases tóxicos muy peligrosos." },
+        { modo: "Etiqueta", q: "¿Por qué es clave leer la etiqueta de un producto químico antes de usarlo?", opts: ["Porque informa de peligros, precauciones, dosificación y uso seguro", "Solo por decoración del envase", "Porque no importa el producto si huele bien"], ok: 0, exp: "La etiqueta indica los peligros y las condiciones seguras de uso y manipulación." },
+        { modo: "Residuos", q: "¿Qué criterio se sigue al gestionar residuos?", opts: ["Separar según su fracción/naturaleza y normativa aplicable", "Mezclar todos los residuos en un único saco", "Verter químicos por el desagüe general"], ok: 0, exp: "La separación correcta facilita el reciclaje y el tratamiento seguro de residuos." },
+        { modo: "Uso responsable", q: "¿Qué ventaja tiene dosificar bien los productos de limpieza?", opts: ["Evita derroche, reduce impacto ambiental y previene excesos o residuos", "Hace que el producto caduque antes", "Aumenta la toxicidad del aire"], ok: 0, exp: "La dosificación correcta es eficaz, económica y más respetuosa con el entorno." },
+        { modo: "Trampa de examen", q: "¿Es seguro trasvasar un producto químico a una botella de agua sin etiquetar?", opts: ["No, nunca debe hacerse por riesgo de confusión e ingestión accidental", "Sí, si se recuerda qué lleva", "Sí, si la botella es transparente"], ok: 0, exp: "Nunca deben usarse envases alimentarios ni dejar productos sin identificar." }
+      ,
+          { modo: "Etiquetado", q: "¿Qué debes comprobar antes de usar un producto de limpieza o desinfección?", opts: ["Su identificación, etiqueta/indicaciones de uso y compatibilidad", "Solo el color del líquido", "Si hace mucha espuma"], ok: 0, exp: "Revisar etiqueta e indicaciones garantiza un uso seguro y eficaz." },
+          { modo: "Residuos", q: "¿Por qué es importante separar los residuos en su fracción correspondiente?", opts: ["Porque facilita el reciclaje, valorización o gestión segura según el tipo de residuo", "Porque ocupan menos en la basura", "Es indiferente dónde se echen"], ok: 0, exp: "La separación en origen permite un tratamiento adecuado y reduce el impacto ambiental." },
+          { modo: "Prevención química", q: "¿Qué nunca se debe hacer con envases de productos químicos?", opts: ["Reutilizar envases de alimentos/bebidas para guardar productos químicos", "Cerrar bien el tapón tras usarlos", "Guardar en lugar adecuado"], ok: 0, exp: "Nunca deben ponerse productos químicos en botellas o envases de comida/bebida." }
+        ]
+    },
+    11: {
+      nombre: "Tema 11 · Higiene Alimentaria",
+      retos: [
+        { modo: "Contaminación cruzada", q: "¿Qué es la contaminación cruzada en materia de higiene alimentaria?", opts: ["El paso de microorganismos o sustancias de una fuente contaminada a un alimento", "Lavar las verduras con agua potable", "Guardar alimentos tapados en frío"], ok: 0, exp: "Ocurre cuando agentes contaminantes pasan de un alimento o superficie a otro." },
+        { modo: "Higiene personal", q: "¿Cuándo es imprescindible lavarse bien las manos en manipulación de alimentos?", opts: ["Antes de manipular alimentos, tras ir al baño, tras tocar residuos/pañuelos o cambiar de tarea", "Solo al empezar la jornada aunque te manches después", "Únicamente si se ven sucias"], ok: 0, exp: "El lavado frecuente y correcto de manos es esencial para prevenir toxiinfecciones." },
+        { modo: "Conservación", q: "¿Qué ayuda a mantener los alimentos en condiciones seguras?", opts: ["Respetar la cadena de frío/temperaturas, envases adecuados y fechas/rotación", "Dejar alimentos perecederos horas a temperatura ambiente", "Mezclar productos caducados con frescos"], ok: 0, exp: "El control de temperaturas y la correcta rotación/conservación frenan el crecimiento microbiano." },
+        { modo: "Superficies y útiles", q: "¿Cómo se evitan riesgos con tablas, cuchillos y superficies de trabajo?", opts: ["Limpiando y desinfectando adecuadamente y separando usos de crudos y cocinados", "Usando el mismo cuchillo sin lavar entre carne cruda y alimento listo", "Dejando restos de comida pegados"], ok: 0, exp: "Separar utensilios/zonas y mantener higiene rigurosa evita contaminaciones." },
+        { modo: "Trampa de examen", q: "¿Qué hacer si un manipulador de alimentos presenta síntomas gastrointestinales o heridas sin proteger?", opts: ["Comunicarlo y aplicar las medidas de higiene/aislamiento o protección establecidas", "Seguir manipulando alimentos sin avisar", "Cubrir una herida con papel absorbente suelto"], ok: 0, exp: "Las heridas deben protegerse bien y las enfermedades transmisibles notificarse según protocolo." }
+      ,
+          { modo: "Temperaturas", q: "¿Por qué importa controlar las temperaturas de conservación de los alimentos?", opts: ["Porque el frío frena o ralentiza el crecimiento de microorganismos", "Porque cambia el color de la etiqueta", "Para que pesen más"], ok: 0, exp: "Mantener las temperaturas adecuadas ayuda a controlar la multiplicación bacteriana." },
+          { modo: "Alérgenos e higiene", q: "¿Qué medida es clave para evitar contaminaciones al preparar o servir comidas?", opts: ["Mantener superficies, manos y utensilios limpios y evitar el contacto con fuentes contaminantes", "Usar trapos sucios para secar platos", "Dejar alimentos destapados en zonas de paso"], ok: 0, exp: "La higiene rigurosa de manos, útiles y superficies previene contaminaciones." },
+          { modo: "Caducidad y rotación", q: "¿Qué práctica ayuda a trabajar con seguridad en despensa, cámara o almacén?", opts: ["Revisar fechas y aplicar rotación adecuada (lo que entra antes o caduca antes se gestiona con control)", "Mezclar lotes sin revisar fechas", "Guardar productos abiertos sin identificar ni proteger"], ok: 0, exp: "El control de fechas y la correcta conservación/protección evitan usar productos en mal estado." }
+        ]
+    }
+  };
+
+  var curTema = 1;
+  var curIdx = 0;
+  var aciertos = 0;
+  var respondido = false;
+
+  function renderSelector() {
+    var cont = document.getElementById("jt-selector-temas");
+    if (!cont) return;
+    var html = "";
+    for (var t = 1; t <= 11; t++) {
+      var active = (t === curTema);
+      html += '<button type="button" data-jt-tema="' + t + '" style="border:1px solid ' + (active ? '#0f766e' : '#cbd5e1') + ';background:' + (active ? '#0f766e' : '#ffffff') + ';color:' + (active ? '#ffffff' : '#0f172a') + ';font-weight:800;font-size:0.76rem;padding:5px 9px;border-radius:9px;cursor:pointer;">T' + t + '</button>';
+    }
+    cont.innerHTML = html;
+    cont.querySelectorAll("button[data-jt-tema]").forEach(function(b) {
+      b.onclick = function() {
+        curTema = parseInt(b.getAttribute("data-jt-tema"), 10);
+        curIdx = 0;
+        respondido = false;
+        renderReto();
+      };
+    });
+  }
+
+  function renderReto() {
+    var data = JUEGOS_POR_TEMA[curTema] || JUEGOS_POR_TEMA[1];
+    var total = data.retos.length;
+    if (curIdx < 0) curIdx = total - 1;
+    if (curIdx >= total) curIdx = 0;
+    var r = data.retos[curIdx];
+    respondido = false;
+
+    renderSelector();
+    var tit = document.getElementById("jt-titulo-tema");
+    var hud = document.getElementById("jt-hud");
+    var mTag = document.getElementById("jt-modo-tag");
+    var preg = document.getElementById("jt-pregunta");
+    var opts = document.getElementById("jt-opciones");
+    var fb = document.getElementById("jt-feedback");
+
+    if (tit) tit.textContent = data.nombre;
+    if (hud) hud.textContent = "Tema " + curTema + " · Reto " + (curIdx + 1) + "/" + total + " · Aciertos: " + aciertos;
+    if (mTag) mTag.textContent = "Exclusivo del Tema " + curTema + " · " + r.modo;
+    if (preg) preg.textContent = r.q;
+    if (fb) { fb.textContent = ""; fb.style.color = "#0f172a"; }
+
+    if (opts) {
+      opts.innerHTML = r.opts.map(function(op, i) {
+        return '<button type="button" data-jt-op="' + i + '" style="text-align:left;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-weight:700;font-size:0.86rem;cursor:pointer;">' + op + '</button>';
+      }).join("");
+
+      opts.querySelectorAll("button[data-jt-op]").forEach(function(btnOp) {
+        btnOp.onclick = function() {
+          if (respondido) return;
+          respondido = true;
+          var chosen = parseInt(btnOp.getAttribute("data-jt-op"), 10);
+          opts.querySelectorAll("button[data-jt-op]").forEach(function(allB, idxB) {
+            allB.disabled = true;
+            if (idxB === r.ok) {
+              allB.style.background = "#dcfce7";
+              allB.style.borderColor = "#16a34a";
+              allB.style.color = "#166534";
+            } else if (idxB === chosen) {
+              allB.style.background = "#ffe4e6";
+              allB.style.borderColor = "#e11d48";
+              allB.style.color = "#9f1239";
+            }
+          });
+          if (chosen === r.ok) {
+            aciertos++;
+            if (fb) {
+              fb.style.color = "#15803d";
+              fb.textContent = "✅ ¡Muy bien! " + r.exp;
+            }
+            if (window.sfx && window.sfx.acierto) window.sfx.acierto();
+          } else {
+            if (fb) {
+              fb.style.color = "#b91c1c";
+              fb.textContent = "❌ Ojo: " + r.exp;
+            }
+            if (window.sfx && window.sfx.fallo) window.sfx.fallo();
+          }
+          if (hud) hud.textContent = "Tema " + curTema + " · Reto " + (curIdx + 1) + "/" + total + " · Aciertos: " + aciertos;
+        };
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var bPrev = document.getElementById("jt-btn-prev");
+    var bNext = document.getElementById("jt-btn-next");
+    var bReset = document.getElementById("jt-btn-reset");
+    if (bPrev) bPrev.onclick = function() { curIdx--; renderReto(); };
+    if (bNext) bNext.onclick = function() { curIdx++; renderReto(); };
+    if (bReset) bReset.onclick = function() { curIdx = 0; aciertos = 0; renderReto(); };
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var tParam = parseInt(params.get("tema") || "0", 10);
+      if (tParam >= 1 && tParam <= 11) {
+        curTema = tParam;
+        curIdx = 0;
+        var tabBtn = document.querySelector('.tab-btn[data-tab="juego-tema"]');
+        if (tabBtn) tabBtn.click();
+      }
+    } catch (e) {}
+
+    renderReto();
+  });
+})();
+</script>
+
+
+<script id="script-nav-topbar-v31">
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    var topbar = document.querySelector("header .topbar");
+    if (topbar && !document.getElementById("nav-rapido-topbar-v31")) {
+      var wrap = document.createElement("div");
+      wrap.id = "nav-rapido-topbar-v31";
+      wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;";
+      wrap.innerHTML =
+        '<a href="index.html" style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.18);color:#ffffff;text-decoration:none;border:1px solid rgba(255,255,255,0.35);border-radius:12px;padding:7px 11px;font-size:0.82rem;font-weight:800;">🏠 Aula</a>' +
+        '<a href="juegos.html?tema=1" id="link-juegos-topbar-v31" style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;color:#0f766e;text-decoration:none;border-radius:12px;padding:7px 11px;font-size:0.82rem;font-weight:800;">🎮 Juegos</a>';
+      topbar.insertBefore(wrap, topbar.firstChild);
+    }
   });
 })();
 </script>
