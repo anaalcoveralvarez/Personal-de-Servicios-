@@ -2225,11 +2225,20 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     var btnMini = document.getElementById("repaso-tema-minitest");
     if (btnMini) {
       btnMini.onclick = function() {
+        var pares = item.opts.map(function(op, idx) {
+          return { text: op, esCorrecta: idx === item.ok };
+        });
+        for (var i = pares.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pares[i];
+          pares[i] = pares[j];
+          pares[j] = tmp;
+        }
         quizDiv.innerHTML =
           '<div style="background:#ffffff;border:1px solid #bbf7d0;border-radius:10px;padding:10px;">' +
             '<div style="font-weight:800;margin-bottom:6px;">' + item.q + '</div>' +
-            item.opts.map(function(op, idx) {
-              return '<button type="button" data-op="' + idx + '" style="display:block;width:100%;text-align:left;margin:4px 0;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:700;font-size:0.8rem;cursor:pointer;">' + op + '</button>';
+            pares.map(function(p, idx) {
+              return '<button type="button" data-op="' + idx + '" style="display:block;width:100%;text-align:left;margin:4px 0;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:700;font-size:0.8rem;cursor:pointer;">' + p.text + '</button>';
             }).join("") +
             '<div id="repaso-mini-fb" style="margin-top:6px;font-weight:700;"></div>' +
           '</div>';
@@ -2237,7 +2246,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
           b.onclick = function() {
             var chosen = parseInt(b.getAttribute("data-op"), 10);
             var fb = document.getElementById("repaso-mini-fb");
-            if (chosen === item.ok) {
+            if (pares[chosen] && pares[chosen].esCorrecta) {
               fb.style.color = "#15803d";
               fb.textContent = "✅ ¡Correcto! " + item.exp;
             } else {
