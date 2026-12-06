@@ -1451,7 +1451,7 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
 
 </script>
 
-<style id="croquis-esquema-index-v15">
+<style id="asistente-muneco-jcyl-v16">
   #btn-zona-juegos-jcyl {
     position: fixed !important;
     top: 8px !important;
@@ -1475,170 +1475,168 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     gap: 4px !important;
     opacity: 0.94 !important;
   }
-  #croquis-flotante-jcyl {
-    max-width: 920px;
-    margin: 14px auto;
-    padding: 0 14px;
+
+  #asistente-limpieza-jcyl {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    z-index: 2147483640;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: all 0.2s ease;
   }
-  .croquis-card-jcyl {
+  #asistente-limpieza-jcyl.lado-izq {
+    right: auto;
+    left: 14px;
+  }
+  .muneco-burbuja-jcyl {
+    max-width: 245px;
     background: #ffffff;
-    border: 1.5px solid #dbeafe;
-    border-radius: 18px;
-    padding: 14px 16px;
-    box-shadow: 0 6px 18px rgba(23, 32, 51, 0.06);
+    border: 2px solid #0d9488;
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: #172033;
+    display: none;
   }
-  .croquis-header-jcyl {
+  .muneco-burbuja-jcyl.abierta {
+    display: block;
+    animation: popAsistente 0.18s ease;
+  }
+  @keyframes popAsistente {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .muneco-pill-fila {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+  }
+  .muneco-mini-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #172033;
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+  .muneco-trigger-jcyl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    padding: 5px 11px 5px 6px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.32);
+  }
+  #asistente-limpieza-jcyl.plegado .muneco-trigger-jcyl span.muneco-label {
+    display: none;
+  }
+  #asistente-limpieza-jcyl.plegado .muneco-trigger-jcyl {
+    padding: 4px;
+  }
+  .muneco-acciones-jcyl {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .croquis-title-jcyl {
-    font-size: 1rem;
-    font-weight: 800;
-    color: #172033;
-  }
-  .croquis-select-jcyl {
-    padding: 7px 11px;
-    border-radius: 10px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #172033;
-    font-weight: 700;
-    font-size: 0.84rem;
-    max-width: 100%;
-  }
-  .croquis-diagrama-jcyl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 8px;
+    gap: 5px;
     margin-top: 8px;
   }
-  .croquis-nodo-jcyl {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #2563eb;
-    border-radius: 12px;
-    padding: 9px 10px;
-    font-size: 0.82rem;
+  .muneco-chip-btn {
+    border: none;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
   }
-  .croquis-nodo-jcyl.teal { border-left-color: #0d9488; }
-  .croquis-nodo-jcyl.amber { border-left-color: #d97706; }
-  .croquis-nodo-jcyl.rose { border-left-color: #e11d48; }
-  .croquis-nodo-titulo { font-weight: 800; color: #172033; margin-bottom: 3px; }
-  .croquis-nodo-texto { color: #475569; font-size: 0.79rem; }
 </style>
 
-<a id="btn-zona-juegos-jcyl" href="juegos.html" title="Abrir zona de juegos y chuletas">🎮 Juegos</a>
-
-<div id="croquis-flotante-jcyl" aria-label="Croquis visual por tema">
-  <div class="croquis-card-jcyl">
-    <div class="croquis-header-jcyl">
-      <div class="croquis-title-jcyl">📐 Croquis Rápido del Tema (Vista Esquema)</div>
-      <select id="selector-croquis-tema" class="croquis-select-jcyl">
-        <option value="0">Común 1 · CE 1978 y Estatuto CyL</option>
-        <option value="1">Común 2 · Administración de Castilla y León</option>
-        <option value="2">Común 3 · TREBEP y Convenio Personal Laboral</option>
-        <option value="3">Común 4 · PRL, Igualdad, Discapacidad y Violencia Género</option>
-        <option value="4">Específico 1 · Lavado y Planchado de Ropa</option>
-        <option value="5">Específico 2 · Limpieza de Instalaciones y Superficies</option>
-        <option value="6" selected>Específico 3/4 · Comedores y PRL / PAS / Emergencias</option>
-        <option value="7">Específico 5 · Símbolos y Normas de Lavandería</option>
-        <option value="8">Específico 6 · Etiquetado, Limpieza Ecológica y Residuos</option>
-        <option value="9">Específico 7 · Higiene en Contacto con Alimentos</option>
-      </select>
+<div id="asistente-limpieza-jcyl" aria-label="Asistente muñeco de limpieza">
+  <div class="muneco-burbuja-jcyl" id="muneco-burbuja">
+    <div style="font-weight:800; color:#0f766e; margin-bottom:4px;">🧹 Don Escoba · Ayuda Rápida</div>
+    <div id="muneco-texto">¡Hola! Si te estorbo abajo a la derecha, puedes pasarme a la izquierda o plegarme. ¿Qué repasamos?</div>
+    <div class="muneco-acciones-jcyl">
+      <button type="button" class="muneco-chip-btn" id="muneco-tip-pas">🚨 PAS y Cargas</button>
+      <button type="button" class="muneco-chip-btn" id="muneco-tip-limp">🧼 Limpieza/Químicos</button>
+      <button type="button" class="muneco-chip-btn" id="muneco-tip-test">🎭 Trampa Test</button>
     </div>
-    <div id="contenido-croquis-tema" class="croquis-diagrama-jcyl"></div>
+  </div>
+  <div class="muneco-pill-fila">
+    <button type="button" class="muneco-mini-btn" id="muneco-mover-btn" title="Cambiar de lado">↔️</button>
+    <button type="button" class="muneco-mini-btn" id="muneco-plegar-btn" title="Minimizar / expandir">➖</button>
+    <button type="button" class="muneco-trigger-jcyl" id="muneco-toggle-btn" title="Abrir ayuda de Don Escoba">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="17" fill="#ffffff" fill-opacity="0.18"/>
+        <circle cx="18" cy="12" r="5.5" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
+        <circle cx="16.2" cy="11.5" r="1" fill="#1e293b"/>
+        <circle cx="19.8" cy="11.5" r="1" fill="#1e293b"/>
+        <path d="M15.8 14C16.6 15.1 19.4 15.1 20.2 14" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="13" y="18" width="10" height="7" rx="3" fill="#5eead4" stroke="#1e293b" stroke-width="1.5"/>
+        <line x1="25" y1="9" x2="25" y2="28" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M21.5 27H28.5L29.8 31.5H20.2L21.5 27Z" fill="#fbbf24" stroke="#1e293b" stroke-width="1.4"/>
+      </svg>
+      <span class="muneco-label">Limpi</span>
+    </button>
   </div>
 </div>
 
-<script id="script-croquis-index-v15">
+<script id="script-muneco-jcyl-v16">
 (function() {
-  const croquisTemas = [
-    [
-      { cls: "", t: "1. Base Constitucional", d: "CE 1978: principios, derechos y garantías." },
-      { cls: "teal", t: "2. Norma Autonómica", d: "Estatuto de Autonomía de Castilla y León." },
-      { cls: "amber", t: "3. Clave de Repaso", d: "Diferenciar marco estatal y autonómico." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Cruzar órganos o plazos sin fijar la norma." }
-    ],
-    [
-      { cls: "", t: "1. Estructura", d: "Junta de Castilla y León y organización." },
-      { cls: "teal", t: "2. Funciones", d: "Dirección política y gestión administrativa." },
-      { cls: "amber", t: "3. Clave de Repaso", d: "Cómo se articulan órganos y centros." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Confundir funciones o niveles de decisión." }
-    ],
-    [
-      { cls: "", t: "1. Marco Laboral", d: "TREBEP + Convenio Colectivo Personal Laboral JCYL." },
-      { cls: "teal", t: "2. Día a Día", d: "Derechos, deberes, permisos y jornada." },
-      { cls: "amber", t: "3. Clave de Repaso", d: "Requisitos y límites generales del puesto." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Generalizar excepciones o reglas concretas." }
-    ],
-    [
-      { cls: "", t: "1. Salud Laboral", d: "Prevención de riesgos y entorno seguro." },
-      { cls: "teal", t: "2. Igualdad y Trato", d: "Igualdad efectiva, discapacidad y violencia de género." },
-      { cls: "amber", t: "3. Clave de Repaso", d: "Respeto, accesibilidad y prevención activa." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Ver igualdad o accesibilidad como algo secundario." }
-    ],
-    [
-      { cls: "", t: "1. Clasificación", d: "Suciedad, color y tipo de tejido antes de empezar." },
-      { cls: "teal", t: "2. Lavado y Secado", d: "Temperaturas, detergentes y secado acorde." },
-      { cls: "amber", t: "3. Planchado", d: "Ajuste al tejido y orden de prendas." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Mezclar ropa contaminada o ignorar etiquetas." }
-    ],
-    [
-      { cls: "", t: "1. Preparación", d: "Útiles limpios y EPI adecuado a la superficie." },
-      { cls: "teal", t: "2. Ejecución", d: "Limpiar y desinfectar según procedimiento." },
-      { cls: "amber", t: "3. Remate", d: "Secado, orden y recogida de útiles." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Desinfectar sin limpiar antes o cruzar útiles." }
-    ],
-    [
-      { cls: "", t: "1. Cargas y Postura", d: "Carga cerca, piernas flexionadas, sin giros bruscos." },
-      { cls: "teal", t: "2. Emergencias PAS", d: "Proteger · Avisar (112) · Socorrer." },
-      { cls: "amber", t: "3. Comedor y Orden", d: "Puesta a punto, servicio, recogida y accesos libres." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Usar ascensor en incendio o bloquear salidas/extintores." }
-    ],
-    [
-      { cls: "", t: "1. Lavado", d: "Cubeta y valores/límites de temperatura." },
-      { cls: "teal", t: "2. Blanqueo / Secado", d: "Lejía sí/no, secadora y plancha." },
-      { cls: "amber", t: "3. Limpieza en Seco", d: "Símbolos específicos y restricciones." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Confundir pictogramas parecidos de lavado/secado." }
-    ],
-    [
-      { cls: "", t: "1. Etiquetado", d: "Pictogramas, indicaciones y uso seguro." },
-      { cls: "teal", t: "2. Limpieza Ecológica", d: "Dosificación y criterios medioambientales." },
-      { cls: "amber", t: "3. Residuos", d: "Separación y entrega según normativa." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Mezclar lejía + amoníaco/ácidos o tirar mal residuos." }
-    ],
-    [
-      { cls: "", t: "1. Higiene Personal", d: "Manos limpias, ropa adecuada y sin adornos indebidos." },
-      { cls: "teal", t: "2. Evitar Contaminación", d: "Separar crudos/cocinados y útiles limpios/sucios." },
-      { cls: "amber", t: "3. Conservación", d: "Temperaturas, caducidades y superficies sanas." },
-      { cls: "rose", t: "4. Trampa Típica", d: "Provocar contaminación cruzada por prisas." }
-    ]
-  ];
+  const wrap = document.getElementById("asistente-limpieza-jcyl");
+  const bubble = document.getElementById("muneco-burbuja");
+  const txt = document.getElementById("muneco-texto");
+  const toggleBtn = document.getElementById("muneco-toggle-btn");
+  const moveBtn = document.getElementById("muneco-mover-btn");
+  const foldBtn = document.getElementById("muneco-plegar-btn");
 
-  function pintarCroquis() {
-    const sel = document.getElementById("selector-croquis-tema");
-    const box = document.getElementById("contenido-croquis-tema");
-    if (!sel || !box) return;
-    const nodes = croquisTemas[Number(sel.value) || 0] || croquisTemas[6];
-    box.innerHTML = nodes.map(n => `
-      <div class="croquis-nodo-jcyl ${n.cls}">
-        <div class="croquis-nodo-titulo">${n.t}</div>
-        <div class="croquis-nodo-texto">${n.d}</div>
-      </div>
-    `).join("");
+  if (toggleBtn && bubble) {
+    toggleBtn.addEventListener("click", function() {
+      wrap.classList.remove("plegado");
+      bubble.classList.toggle("abierta");
+    });
+  }
+  if (moveBtn && wrap) {
+    moveBtn.addEventListener("click", function() {
+      wrap.classList.toggle("lado-izq");
+      txt.textContent = wrap.classList.contains("lado-izq")
+        ? "¡Listo! Me he pasado a la izquierda para no tapar nada."
+        : "¡Vuelto a la derecha! Toca ➖ si quieres dejarme pequeñito.";
+      bubble.classList.add("abierta");
+    });
+  }
+  if (foldBtn && wrap) {
+    foldBtn.addEventListener("click", function() {
+      bubble.classList.remove("abierta");
+      wrap.classList.toggle("plegado");
+      foldBtn.textContent = wrap.classList.contains("plegado") ? "➕" : "➖";
+    });
   }
 
-  document.addEventListener("DOMContentLoaded", function() {
-    const sel = document.getElementById("selector-croquis-tema");
-    if (sel) sel.addEventListener("change", pintarCroquis);
-    pintarCroquis();
-  });
-  pintarCroquis();
+  const tPas = document.getElementById("muneco-tip-pas");
+  const tLimp = document.getElementById("muneco-tip-limp");
+  const tTest = document.getElementById("muneco-tip-test");
+
+  if (tPas) tPas.onclick = () => {
+    txt.textContent = "PAS = Proteger, Avisar, Socorrer. En cargas: carga cerca, rodillas flexionadas y sin giros bruscos.";
+  };
+  if (tLimp) tLimp.onclick = () => {
+    txt.textContent = "Limpia primero y desinfecta después. Nunca mezcles lejía con amoníaco ni ácidos.";
+  };
+  if (tTest) tTest.onclick = () => {
+    txt.textContent = "Ojo a 'siempre', 'nunca' o 'únicamente' en preguntas de test: suelen esconder matices o excepciones.";
+  };
 })();
 </script>
 

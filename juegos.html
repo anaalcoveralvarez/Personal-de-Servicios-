@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Zona Juegos y Chuletas · Personal de Servicios JCYL (v15)</title>
+<title>Aula Visual · Personal de Servicios JCYL (v10)</title>
 <style>
   :root {
     --bg: #f6f8fc;
@@ -30,82 +30,50 @@
     background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
-    padding-bottom: 56px;
+    padding-bottom: 48px;
   }
   header {
     background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
     color: #fff;
-    padding: 20px 16px 26px;
+    padding: 22px 18px 28px;
     border-bottom-left-radius: 26px;
     border-bottom-right-radius: 26px;
     box-shadow: 0 10px 28px rgba(29, 78, 216, 0.22);
   }
   .topbar {
-    max-width: 980px;
+    max-width: 920px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
-  .top-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  h1 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
-  .subtitle { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #ffffff;
-    color: #1d4ed8;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 0.84rem;
-    padding: 7px 13px;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
-  }
-  .sound-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.22);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.45);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font-weight: 800;
-    font-size: 0.84rem;
-    cursor: pointer;
-  }
+  h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
   .hud {
-    max-width: 980px;
-    margin: 14px auto 0;
+    max-width: 920px;
+    margin: 16px auto 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-    gap: 9px;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
   }
   .hud-box {
     background: rgba(255,255,255,0.15);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 14px;
-    padding: 9px 11px;
+    padding: 10px 12px;
   }
-  .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
-  .hud-val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
-  .container { max-width: 980px; margin: 16px auto 0; padding: 0 14px; }
+  .hud-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.88; }
+  .hud-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+  .container { max-width: 920px; margin: 18px auto 0; padding: 0 14px; }
   .tabs {
     display: flex;
-    gap: 7px;
+    gap: 8px;
     overflow-x: auto;
     padding-bottom: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -113,12 +81,13 @@
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--ink);
-    padding: 9px 13px;
+    padding: 10px 14px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     cursor: pointer;
     white-space: nowrap;
+    transition: all 0.18s ease;
   }
   .tab-btn.active {
     background: var(--primary);
@@ -133,18 +102,18 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 18px;
     box-shadow: var(--shadow);
     margin-bottom: 14px;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
-  .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .muted { color: var(--muted); font-size: 0.88rem; }
+  .card-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
   .pill {
     display: inline-block;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 700;
   }
   .pill-blue { background: var(--primary-soft); color: var(--primary); }
@@ -155,14 +124,15 @@
   .btn {
     border: none;
     border-radius: 12px;
-    padding: 9px 14px;
+    padding: 10px 15px;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
   }
+  .btn:active { transform: scale(0.98); }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-teal { background: var(--accent); color: #fff; }
-  .btn-violet { background: var(--violet); color: #fff; }
   .btn-soft { background: #eef2ff; color: var(--primary); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .opt-btn {
@@ -171,116 +141,48 @@
     background: #f8fafc;
     border: 1.5px solid var(--border);
     border-radius: 13px;
-    padding: 11px 13px;
-    font-size: 0.9rem;
+    padding: 12px 14px;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
     margin-top: 8px;
-    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    transition: all 0.15s ease;
   }
-  .opt-btn:hover:not(:disabled) { transform: translateX(2px); border-color: #93c5fd; background: #eff6ff; }
-  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; animation: popOk 0.25s ease; }
+  .opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
   .opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
-  @keyframes popOk {
-    0% { transform: scale(0.98); }
-    60% { transform: scale(1.015); }
-    100% { transform: scale(1); }
-  }
   .feedback {
     margin-top: 12px;
-    padding: 11px 13px;
+    padding: 12px 14px;
     border-radius: 13px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     display: none;
   }
   .feedback.show { display: block; }
   .feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
   .feedback.ko { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
-
-  /* Juego tipo nave / carro lateral */
-  .ship-stage {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    height: 360px;
-    margin: 12px auto 0;
-    background: linear-gradient(180deg, #eff6ff 0%, #f0fdfa 100%);
-    border: 2px solid #bfdbfe;
-    border-radius: 20px;
-    overflow: hidden;
-    touch-action: none;
-    box-shadow: inset 0 2px 10px rgba(37, 99, 235, 0.08);
-  }
-  .ship-hud-bar {
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 800; }
+  .flashcard {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+    border: 2px solid #dbeafe;
+    border-radius: 18px;
+    padding: 20px;
+    min-height: 150px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: rgba(255,255,255,0.85);
-    border-bottom: 1px solid #dbeafe;
-    font-size: 0.82rem;
-    font-weight: 800;
-  }
-  .ship-player {
-    position: absolute;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 56px;
-    height: 44px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #2563eb, #0d9488);
-    color: #fff;
-    display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    font-size: 1.35rem;
-    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
-    user-select: none;
-  }
-  .ship-item {
-    position: absolute;
-    top: -40px;
-    min-width: 46px;
-    height: 42px;
-    padding: 0 8px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-size: 0.82rem;
-    font-weight: 800;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
-    user-select: none;
-  }
-  .ship-item.good {
-    background: #dcfce7;
-    border: 1.5px solid #16a34a;
-    color: #14532d;
-  }
-  .ship-item.bad {
-    background: #ffe4e6;
-    border: 1.5px solid #e11d48;
-    color: #881337;
-  }
-  .ship-controls {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 10px;
-  }
-  .move-btn {
-    width: 68px;
-    height: 46px;
-    border-radius: 14px;
-    border: 1.5px solid #93c5fd;
-    background: #eff6ff;
-    color: #1d4ed8;
-    font-size: 1.2rem;
-    font-weight: 900;
     cursor: pointer;
+  }
+  .timer-badge {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
   }
 </style>
 </head>
@@ -288,22 +190,15 @@
 <header>
   <div class="topbar">
     <div>
-      <h1>🚀 Zona Juegos y Chuletas · JCYL (v15)</h1>
-      <div class="subtitle">Incluye juego tipo nave/carro lateral + todos tus retos y chuletas</div>
+      <h1>🚀 Aula Visual · Personal de Servicios (JCYL) — v10</h1>
+      <div class="subtitle">Trivial con trampas · Caza de errores · 60s Exprés · Chuletas visuales · Fallos rebeldes</div>
     </div>
-    <div class="top-actions">
-      <button id="btn-sonido" class="sound-btn" type="button">🔊 Sonido: ON</button>
-      <a href="index.html" class="back-link">🏠 Volver al Aula</a>
-    </div>
+    <span class="pill pill-amber" id="level-badge">Nivel 1 · Novato/a con ganas</span>
   </div>
   <div class="hud">
     <div class="hud-box">
       <div class="hud-label">Puntos XP</div>
       <div class="hud-val" id="xp-val">0</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Récord Nave</div>
-      <div class="hud-val" id="ship-record-val">0 🚀</div>
     </div>
     <div class="hud-box">
       <div class="hud-label">Racha actual</div>
@@ -313,408 +208,332 @@
       <div class="hud-label">Fallos rebeldes</div>
       <div class="hud-val" id="rebel-val">0 🎯</div>
     </div>
+    <div class="hud-box">
+      <div class="hud-label">Aciertos totales</div>
+      <div class="hud-val" id="hits-val">0 ✅</div>
+    </div>
   </div>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="nave">🚀 Patrulla de Servicio (Nave)</button>
-    <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa</button>
+    <button class="tab-btn active" data-tab="trivial">🎭 Trivial Trampa</button>
+    <button class="tab-btn" data-tab="caza">🕵️ Caza de Errores</button>
+    <button class="tab-btn" data-tab="express">⚡ 60s Exprés</button>
+    <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas Visuales</button>
     <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
   </div>
 
-  <!-- JUEGO TIPO NAVE ADAPTADO A PERSONAL DE SERVICIOS -->
-  <section class="panel active" id="tab-nave">
+  <!-- TAB 1: TRIVIAL TRAMPA -->
+  <section class="panel active" id="tab-trivial">
     <div class="card">
-      <div class="card-title">🚀 Patrulla de Servicio (Juego tipo Nave) <span class="pill pill-teal">+XP</span></div>
-      <p class="muted">
-        Mueve tu <strong>carro/nave de servicio</strong> de lado a lado (arrastrando con el dedo, tocando los lados o con los botones ⬅️ ➡️):
-        <strong>recoge</strong> las ayudas/buenas prácticas (🧼, 🦺, 📋, ♻️) y <strong>esquiva</strong> los riesgos/trampas (⚠️, 🧪, 🚫, 🛗).
-      </p>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="ship-start-btn">▶️ Empezar partida</button>
-        <button class="btn btn-soft" id="ship-stop-btn">Pausar</button>
-      </div>
-
-      <div class="ship-stage" id="ship-stage">
-        <div class="ship-hud-bar">
-          <span id="ship-score-lbl">Puntos: 0</span>
-          <span id="ship-lives-lbl">Vidas: ❤️❤️❤️</span>
-          <span id="ship-msg-lbl">¡Listo para patrullar!</span>
+      <div class="card-title">🎭 Trivial de "Verdadero, Falso o Trampa de Examen" <span class="pill pill-violet">+15 XP</span></div>
+      <p class="muted">Lee con lupa: en los exámenes de oposición la trampa suele esconderse en un "siempre", "nunca", "exclusivamente" o en mezclar competencias.</p>
+      <div style="margin-top:14px;">
+        <span class="pill pill-blue" id="trivial-cat">Categoría</span>
+        <h3 style="margin-top:8px; font-size:1.05rem;" id="trivial-q">Cargando pregunta...</h3>
+        <div id="trivial-opts"></div>
+        <div class="feedback" id="trivial-fb"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="trivial-next">Siguiente pregunta ➡️</button>
         </div>
-        <div class="ship-player" id="ship-player">🚐</div>
       </div>
-
-      <div class="ship-controls">
-        <button class="move-btn" id="ship-left-btn" type="button">⬅️</button>
-        <button class="move-btn" id="ship-right-btn" type="button">➡️</button>
-      </div>
-      <div class="feedback" id="ship-fb"></div>
     </div>
   </section>
 
-  <!-- TRIVIAL TRAMPA -->
-  <section class="panel" id="tab-trivial">
+  <!-- TAB 2: CAZA DE ERRORES -->
+  <section class="panel" id="tab-caza">
     <div class="card">
-      <div class="card-title">🎭 Trivial Trampa <span class="pill pill-violet">+15 XP</span></div>
-      <p class="muted">Detecta el matiz o trampa antes de responder.</p>
-      <h3 style="margin-top:8px; font-size:1.02rem;" id="trivial-q"></h3>
-      <div id="trivial-opts"></div>
-      <div class="feedback" id="trivial-fb"></div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="trivial-next">Siguiente pregunta ➡️</button>
+      <div class="card-title">🕵️ Caza de Errores en el Servicio <span class="pill pill-teal">+25 XP</span></div>
+      <p class="muted">Escena cotidiana en centro público: detecta qué frase contiene el fallo de procedimiento o prevención.</p>
+      <div style="margin-top:12px;">
+        <div class="card" style="background:#f8fafc; margin-bottom:12px;" id="caza-escena"></div>
+        <div id="caza-opts"></div>
+        <div class="feedback" id="caza-fb"></div>
+        <div class="btn-row">
+          <button class="btn btn-teal" id="caza-next">Nuevo caso 🔍</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FALLOS REBELDES -->
+  <!-- TAB 3: 60s EXPRÉS -->
+  <section class="panel" id="tab-express">
+    <div class="card">
+      <div class="card-title">
+        ⚡ Reto Contrarreloj 60s Exprés
+        <span class="timer-badge" id="timer-display">60s</span>
+      </div>
+      <p class="muted">Ideal para ratos muertos o antes de dormir: responde rápido y suma XP extra.</p>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn btn-primary" id="start-timer-btn">▶️ Arrancar 60 segundos</button>
+        <button class="btn btn-soft" id="reset-timer-btn">Reiniciar</button>
+      </div>
+      <div id="express-box">
+        <span class="pill pill-amber" id="express-score">Ronda: 0 aciertos</span>
+        <h3 style="margin-top:8px; font-size:1.03rem;" id="express-q">Pulsa "Arrancar 60 segundos" para empezar.</h3>
+        <div id="express-opts"></div>
+        <div class="feedback" id="express-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CHULETAS VISUALES -->
+  <section class="panel" id="tab-chuletas">
+    <div class="card">
+      <div class="card-title">🗺️ Chuleta Visual 1: Esto vs. Aquello (Prevención y Orden)</div>
+      <p class="muted">Vista rápida para no mezclar conceptos clave en un golpe de vista.</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Idea clave visual</th>
+              <th>Trampa clásica de test</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Protección colectiva vs. EPI</strong></td>
+              <td>🛡️ Colectiva protege a todos; 🦺 EPI protege a quien lo lleva.</td>
+              <td>Usar el EPI como sustituto permanente cuando es viable proteger colectivamente.</td>
+            </tr>
+            <tr>
+              <td><strong>Manipulación manual de cargas</strong></td>
+              <td>🦵 Piernas flexionadas, carga pegada al cuerpo, sin giros bruscos.</td>
+              <td>Girar el tronco cargando peso o tirar de golpe con la espalda arqueada.</td>
+            </tr>
+            <tr>
+              <td><strong>Orden, limpieza y almacén</strong></td>
+              <td>📦 Lo pesado abajo, pasillos libres, etiquetas visibles, cero derrames.</td>
+              <td>Bloquear salidas/extintores o apilar cajas inestables en altura.</td>
+            </tr>
+            <tr>
+              <td><strong>Atención y trato en centro</strong></td>
+              <td>🤝 Trato correcto, discreción, comunicación clara y derivación si procede.</td>
+              <td>Improvisar decisiones fuera de función o dar información confidencial a la ligera.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🃏 Chuleta Visual 2: Tarjetas Giratorias de Repaso</div>
+      <p class="muted">Toca la tarjeta para darle la vuelta y ver la regla de oro.</p>
+      <div class="flashcard" id="flash-card">
+        <span class="pill pill-blue" style="align-self:flex-start;" id="flash-tag">REGLA DE ORO #1</span>
+        <h3 style="margin-top:10px; font-size:1.08rem;" id="flash-text">¿Qué es lo primero ante un riesgo o incidencia en el puesto?</h3>
+        <p class="muted" style="margin-top:8px; font-size:0.82rem;" id="flash-hint">Toca para girar 🔄</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="flash-prev">⬅️ Anterior</button>
+        <button class="btn btn-primary" id="flash-next">Siguiente tarjeta ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: FALLOS REBELDES -->
   <section class="panel" id="tab-rebeldes">
     <div class="card">
-      <div class="card-title">🎯 Fallos Rebeldes</div>
-      <p class="muted">Tus fallos guardados para darles revancha.</p>
-      <div id="rebel-list" style="margin-top:10px;"></div>
+      <div class="card-title">🎯 Caja de "Fallos Rebeldes"</div>
+      <p class="muted">Aquí caen automáticamente las preguntas que falles en el Trivial o en el 60s Exprés para darles su revancha.</p>
+      <div id="rebel-list" style="margin-top:12px;"></div>
     </div>
   </section>
 </div>
 
 <script>
-// --- SONIDO SUAVE PERO MÁS AUDIBLE (WEB AUDIO API) ---
-(function() {
-  let audioCtx = null;
-  let enabled = true;
-
-  function ensureCtx() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
-  }
-
-  function tone(freq, dur, type, peak, delay) {
-    if (!enabled) return;
-    const ctx = ensureCtx();
-    if (!ctx) return;
-    const t0 = ctx.currentTime + (delay || 0);
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type || "sine";
-    osc.frequency.setValueAtTime(freq, t0);
-
-    // Volumen más presente y claro pero suave y sin estridencias
-    gain.gain.setValueAtTime(0.0005, t0);
-    gain.gain.exponentialRampToValueAtTime(peak || 0.085, t0 + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.03);
-  }
-
-  window.sfx = {
-    clic: () => tone(560, 0.07, "sine", 0.055, 0),
-    recoge: () => {
-      tone(659.25, 0.11, "sine", 0.08, 0);
-      tone(987.77, 0.16, "sine", 0.085, 0.08);
-    },
-    golpe: () => {
-      tone(293.66, 0.15, "triangle", 0.085, 0);
-      tone(220.0, 0.2, "triangle", 0.08, 0.11);
-    },
-    toggle: () => {
-      enabled = !enabled;
-      const btn = document.getElementById("btn-sonido");
-      if (btn) btn.textContent = enabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
-      if (enabled) tone(740, 0.09, "sine", 0.075, 0);
-    }
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const b = document.getElementById("btn-sonido");
-    if (b) b.onclick = () => window.sfx.toggle();
-  });
-})();
-
-// --- ESTADO ---
-const STORAGE_KEY = "aula_visual_jcyl_v15_state";
 const state = {
   xp: 0,
-  shipRecord: 0,
   streak: 0,
+  hits: 0,
   rebeldes: [],
-  tIdx: 0
+  tIdx: 0,
+  cIdx: 0,
+  eIdx: 0,
+  eHits: 0,
+  timerSec: 60,
+  timerId: null,
+  fIdx: 0,
+  fFlipped: false
 };
 
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      xp: state.xp,
-      shipRecord: state.shipRecord,
-      streak: state.streak,
-      rebeldes: state.rebeldes
-    }));
-  } catch (e) {}
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const p = JSON.parse(raw);
-    if (typeof p.xp === "number") state.xp = p.xp;
-    if (typeof p.shipRecord === "number") state.shipRecord = p.shipRecord;
-    if (typeof p.streak === "number") state.streak = p.streak;
-    if (Array.isArray(p.rebeldes)) state.rebeldes = p.rebeldes;
-  } catch (e) {}
-}
-
-function updateHUD() {
-  document.getElementById("xp-val").textContent = state.xp;
-  document.getElementById("ship-record-val").textContent = `${state.shipRecord} 🚀`;
-  document.getElementById("streak-val").textContent = `${state.streak} 🔥`;
-  document.getElementById("rebel-val").textContent = `${state.rebeldes.length} 🎯`;
-  renderRebeldes();
-  saveState();
-}
-
-// --- JUEGO TIPO NAVE LATERAL (PATRULLA DE SERVICIO) ---
-(function() {
-  const stage = document.getElementById("ship-stage");
-  const player = document.getElementById("ship-player");
-  const scoreLbl = document.getElementById("ship-score-lbl");
-  const livesLbl = document.getElementById("ship-lives-lbl");
-  const msgLbl = document.getElementById("ship-msg-lbl");
-  const fb = document.getElementById("ship-fb");
-
-  const goodItems = [
-    { icon: "🧼", label: "Higiene", tip: "Higiene y limpieza al día" },
-    { icon: "🦺", label: "EPI", tip: "Equipo de protección adecuado" },
-    { icon: "📋", label: "Orden", tip: "Pasillos y accesos libres" },
-    { icon: "♻️", label: "Recicla", tip: "Residuos bien separados" }
-  ];
-  const badItems = [
-    { icon: "⚠️", label: "Charco", tip: "Suelo resbaladizo sin aviso" },
-    { icon: "🧪", label: "Mezcla", tip: "Mezcla química peligrosa" },
-    { icon: "🚫", label: "Bloqueo", tip: "Salida o extintor tapado" },
-    { icon: "🛗", label: "Ascensor", tip: "Ascensor en incendio (¡no!)" }
-  ];
-
-  let running = false;
-  let rafId = null;
-  let lastTs = 0;
-  let spawnTimer = 0;
-  let score = 0;
-  let lives = 3;
-  let playerX = 190;
-  let items = [];
-  let keys = { left: false, right: false };
-
-  function setPlayerX(x) {
-    const w = stage.clientWidth || 360;
-    const pw = player.offsetWidth || 56;
-    playerX = Math.max(8, Math.min(w - pw - 8, x));
-    player.style.left = `${playerX}px`;
-    player.style.transform = "none";
-  }
-
-  function resetPlayerCenter() {
-    const w = stage.clientWidth || 360;
-    const pw = player.offsetWidth || 56;
-    setPlayerX((w - pw) / 2);
-  }
-
-  function spawnItem() {
-    const isGood = Math.random() < 0.58;
-    const tpl = isGood
-      ? goodItems[Math.floor(Math.random() * goodItems.length)]
-      : badItems[Math.floor(Math.random() * badItems.length)];
-    const w = stage.clientWidth || 360;
-    const el = document.createElement("div");
-    el.className = `ship-item ${isGood ? "good" : "bad"}`;
-    el.textContent = `${tpl.icon} ${tpl.label}`;
-    stage.appendChild(el);
-    const iw = el.offsetWidth || 72;
-    const x = Math.max(8, Math.random() * Math.max(20, w - iw - 16));
-    const y = 38;
-    const speed = 115 + Math.random() * 65 + Math.min(90, score * 4);
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-    items.push({ el, x, y, w: iw, h: 42, speed, isGood, tpl });
-  }
-
-  function clearItems() {
-    items.forEach(it => it.el.remove());
-    items = [];
-  }
-
-  function endGame() {
-    running = false;
-    cancelAnimationFrame(rafId);
-    if (window.sfx) window.sfx.golpe();
-    if (score > state.shipRecord) state.shipRecord = score;
-    state.xp += score * 2;
-    updateHUD();
-    msgLbl.textContent = "¡Partida terminada!";
-    fb.className = "feedback show ok";
-    fb.textContent = `🚀 Fin de patrulla: ${score} puntos (+${score * 2} XP). ¡Pulsa "Empezar partida" para otra!`;
-  }
-
-  function loop(ts) {
-    if (!running) return;
-    if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-
-    const moveSpeed = 290;
-    if (keys.left) setPlayerX(playerX - moveSpeed * dt);
-    if (keys.right) setPlayerX(playerX + moveSpeed * dt);
-
-    spawnTimer += dt;
-    if (spawnTimer >= 0.95) {
-      spawnTimer = 0;
-      spawnItem();
-    }
-
-    const stageH = stage.clientHeight || 360;
-    const pw = player.offsetWidth || 56;
-    const ph = player.offsetHeight || 44;
-    const py = stageH - ph - 14;
-
-    const nextItems = [];
-    for (const it of items) {
-      it.y += it.speed * dt;
-      it.el.style.top = `${it.y}px`;
-
-      const hitX = it.x < playerX + pw - 4 && it.x + it.w > playerX + 4;
-      const hitY = it.y + it.h > py + 4 && it.y < py + ph - 4;
-
-      if (hitX && hitY) {
-        it.el.remove();
-        if (it.isGood) {
-          score += 1;
-          state.streak += 1;
-          if (window.sfx) window.sfx.recoge();
-          scoreLbl.textContent = `Puntos: ${score}`;
-          msgLbl.textContent = `✅ ${it.tpl.tip}`;
-        } else {
-          lives -= 1;
-          state.streak = 0;
-          if (window.sfx) window.sfx.golpe();
-          livesLbl.textContent = `Vidas: ${"❤️".repeat(Math.max(0, lives)) || "💔"}`;
-          msgLbl.textContent = `❌ ${it.tpl.tip}`;
-          if (lives <= 0) {
-            endGame();
-            return;
-          }
-        }
-        updateHUD();
-      } else if (it.y > stageH + 10) {
-        it.el.remove();
-      } else {
-        nextItems.push(it);
-      }
-    }
-    items = nextItems;
-    rafId = requestAnimationFrame(loop);
-  }
-
-  document.getElementById("ship-start-btn").onclick = () => {
-    if (window.sfx) window.sfx.clic();
-    clearItems();
-    score = 0;
-    lives = 3;
-    spawnTimer = 0.7;
-    lastTs = 0;
-    running = true;
-    fb.className = "feedback";
-    scoreLbl.textContent = "Puntos: 0";
-    livesLbl.textContent = "Vidas: ❤️❤️❤️";
-    msgLbl.textContent = "¡Esquiva riesgos y recoge ayudas!";
-    resetPlayerCenter();
-    cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(loop);
-  };
-
-  document.getElementById("ship-stop-btn").onclick = () => {
-    if (window.sfx) window.sfx.clic();
-    running = false;
-    cancelAnimationFrame(rafId);
-    msgLbl.textContent = "En pausa";
-  };
-
-  // Controles táctiles / ratón / teclado
-  stage.addEventListener("pointermove", (e) => {
-    if (!running) return;
-    const rect = stage.getBoundingClientRect();
-    const relX = e.clientX - rect.left - (player.offsetWidth || 56) / 2;
-    setPlayerX(relX);
-  });
-
-  const leftBtn = document.getElementById("ship-left-btn");
-  const rightBtn = document.getElementById("ship-right-btn");
-  leftBtn.onpointerdown = () => { keys.left = true; };
-  leftBtn.onpointerup = leftBtn.onpointerleave = () => { keys.left = false; };
-  rightBtn.onpointerdown = () => { keys.right = true; };
-  rightBtn.onpointerup = rightBtn.onpointerleave = () => { keys.right = false; };
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") keys.left = true;
-    if (e.key === "ArrowRight") keys.right = true;
-  });
-  window.addEventListener("keyup", (e) => {
-    if (e.key === "ArrowLeft") keys.left = false;
-    if (e.key === "ArrowRight") keys.right = false;
-  });
-
-  window.addEventListener("resize", resetPlayerCenter);
-  resetPlayerCenter();
-})();
-
-// --- TRIVIAL Y REBELDES ---
-const trivialData = [
+const trivialQuestions = [
   {
-    q: "¿Qué debe primar como regla general frente al equipo de protección individual (EPI)?",
-    opts: ["La protección colectiva cuando es viable.", "Usar el EPI para sustituir cualquier medida de prevención.", "Ignorar el orden y la limpieza."],
-    ans: 0,
-    exp: "La protección colectiva es prioritaria frente al EPI."
+    cat: "Prevención de Riesgos",
+    q: "¿Es cierto que el equipo de protección individual (EPI) debe utilizarse siempre como primera opción antes que las medidas de protección colectiva?",
+    opts: [
+      "Verdadero: el EPI es siempre la primera barrera.",
+      "Trampa: la protección colectiva es prioritaria; el EPI se usa cuando los riesgos no se pueden evitar o limitar suficientemente por medios colectivos.",
+      "Falso: los EPI nunca son obligatorios en centros públicos."
+    ],
+    ans: 1,
+    exp: "¡Trampa cazada! La prioridad preventiva sitúa las medidas colectivas por delante del EPI."
   },
   {
-    q: "En caso de incendio al evacuar un edificio, ¿qué está prohibido?",
-    opts: ["Seguir las rutas señalizadas.", "Utilizar los ascensores.", "Mantener la calma y actuar con orden."],
+    cat: "Manipulación de Cargas",
+    q: "Al levantar una caja pesada del suelo, ¿qué postura protege mejor la columna?",
+    opts: [
+      "Mantener las piernas rectas y doblar la cintura al máximo.",
+      "Girar el torso mientras subes la caja para ahorrar pasos.",
+      "Aproximar la carga al cuerpo, separar pies, flexionar rodillas y mantener la espalda lo más recta posible."
+    ],
+    ans: 2,
+    exp: "¡Clásico de examen! Acercar la carga y usar las piernas reduce drásticamente el esfuerzo lumbar."
+  },
+  {
+    cat: "Organización y Servicio",
+    q: "Si observas un derrame de líquido en una zona de paso concurrida, ¿qué conviene hacer?",
+    opts: [
+      "Dejarlo para el final de la jornada si no es mucha cantidad.",
+      "Señalizar/advertir de inmediato y proceder a limpiarlo o avisar según protocolo para evitar resbalones.",
+      "Taparlo con cartones sueltos sin avisar."
+    ],
     ans: 1,
-    exp: "Nunca debe usarse el ascensor en una evacuación por incendio."
+    exp: "¡Bien visto! Los resbalones y caídas en zonas de paso son un accidente típico que se evita actuando rápido y señalizando."
+  },
+  {
+    cat: "Trampa de Palabras Absolutas",
+    q: "En preguntas tipo test, una afirmación que dice que un procedimiento 'nunca admite excepciones en ninguna circunstancia' suele ser...",
+    opts: [
+      "Una pista para desconfiar y revisar si existen situaciones urgentes, normativas o de seguridad previstas.",
+      "Automáticamente verdadera en el 100% de los casos.",
+      "Una norma sin relación con el temario."
+    ],
+    ans: 0,
+    exp: "¡Ojo clínico! Las palabras absolutas ('siempre', 'nunca', 'únicamente') son un clásico radar de trampas."
   }
 ];
 
+const cazaCasos = [
+  {
+    escena: "En el almacén del centro: 1) Las cajas más pesadas están en las baldas bajas. 2) Hay una escalera de mano apoyada frente a un extintor. 3) Los pasillos de circulación están despejados.",
+    opts: [
+      "El error es el punto 1: lo pesado debe ir arriba.",
+      "El error es el punto 2: obstaculizar o dificultar el acceso a equipos de extinción/emergencia es un fallo de seguridad.",
+      "No hay ningún error en la escena."
+    ],
+    ans: 1,
+    exp: "¡Detective acertado! Nunca se deben bloquear extintores, bocas de incendio ni salidas."
+  },
+  {
+    escena: "Durante el traslado de material: 1) Se revisa que el recorrido no tenga obstáculos. 2) Se transporta una pila tan alta que impide ver hacia adelante. 3) Se pide ayuda si el bulto es voluminoso o pesado.",
+    opts: [
+      "El error es el punto 2: llevar una carga que impide la visibilidad aumenta el riesgo de tropiezos y choques.",
+      "El error es el punto 3: pedir ayuda siempre está prohibido.",
+      "El error es el punto 1: no hace falta mirar el recorrido."
+    ],
+    ans: 0,
+    exp: "¡Exacto! Perder la visibilidad frontal al cargar es un fallo directo de seguridad."
+  }
+];
+
+const flashcards = [
+  {
+    tag: "REGLA DE ORO · PREVENCIÓN",
+    q: "¿Qué orden lógico manda en seguridad?",
+    a: "Primero evitar riesgos, evaluar lo que no se pueda evitar, combatir en origen y priorizar protección colectiva antes que EPI."
+  },
+  {
+    tag: "REGLA DE ORO · POSTURA",
+    q: "¿Cuál es el error más repetido al mover cargas?",
+    a: "Girar el tronco con carga en las manos y alejar el bulto del cuerpo."
+  },
+  {
+    tag: "REGLA DE ORO · EXAMEN TEST",
+    q: "¿Cómo ganar segundos en preguntas largas?",
+    a: "Subraya mentalmente el verbo principal, las negaciones ('no', 'excepto') y las palabras extremas ('siempre', 'ningún')."
+  }
+];
+
+function updateHUD() {
+  document.getElementById("xp-val").textContent = state.xp;
+  document.getElementById("streak-val").textContent = `${state.streak} 🔥`;
+  document.getElementById("rebel-val").textContent = `${state.rebeldes.length} 🎯`;
+  document.getElementById("hits-val").textContent = `${state.hits} ✅`;
+
+  let badge = "Nivel 1 · Novato/a con ganas";
+  if (state.xp >= 180) badge = "Nivel 4 · Leyenda del Servicio 🏆";
+  else if (state.xp >= 110) badge = "Nivel 3 · Cazatrampos Pro ⚡";
+  else if (state.xp >= 50) badge = "Nivel 2 · Explorador/a Ágil 🌟";
+  document.getElementById("level-badge").textContent = badge;
+  renderRebeldes();
+}
+
+function addRebelde(item) {
+  if (!state.rebeldes.some(r => r.q === item.q)) {
+    state.rebeldes.push(item);
+  }
+}
+
+function removeRebelde(qText) {
+  state.rebeldes = state.rebeldes.filter(r => r.q !== qText);
+}
+
 function renderTrivial() {
-  const item = trivialData[state.tIdx % trivialData.length];
+  const item = trivialQuestions[state.tIdx % trivialQuestions.length];
+  document.getElementById("trivial-cat").textContent = item.cat;
   document.getElementById("trivial-q").textContent = item.q;
   const optsEl = document.getElementById("trivial-opts");
   const fbEl = document.getElementById("trivial-fb");
   optsEl.innerHTML = "";
   fbEl.className = "feedback";
-  item.opts.forEach((txt, i) => {
+  fbEl.textContent = "";
+
+  item.opts.forEach((txt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      const all = optsEl.querySelectorAll(".opt-btn");
+      all.forEach(b => b.disabled = true);
+      if (idx === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 15;
+        state.streak += 1;
+        state.hits += 1;
+        removeRebelde(item.q);
+        fbEl.className = "feedback show ok";
+        fbEl.textContent = `✅ ${item.exp} (+15 XP)`;
+      } else {
+        btn.classList.add("wrong");
+        all[item.ans].classList.add("correct");
+        state.streak = 0;
+        addRebelde(item);
+        fbEl.className = "feedback show ko";
+        fbEl.textContent = `❌ Casi. ${item.exp} (Guardada en Fallos Rebeldes)`;
+      }
+      updateHUD();
+    };
+    optsEl.appendChild(btn);
+  });
+}
+
+function renderCaza() {
+  const item = cazaCasos[state.cIdx % cazaCasos.length];
+  document.getElementById("caza-escena").innerHTML = `<strong>Escena del centro:</strong><br>${item.escena}`;
+  const optsEl = document.getElementById("caza-opts");
+  const fbEl = document.getElementById("caza-fb");
+  optsEl.innerHTML = "";
+  fbEl.className = "feedback";
+
+  item.opts.forEach((txt, idx) => {
     const btn = document.createElement("button");
     btn.className = "opt-btn";
     btn.textContent = txt;
     btn.onclick = () => {
       optsEl.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
-      if (i === item.ans) {
+      if (idx === item.ans) {
         btn.classList.add("correct");
-        state.xp += 15;
+        state.xp += 25;
         state.streak += 1;
-        if (window.sfx) window.sfx.recoge();
+        state.hits += 1;
         fbEl.className = "feedback show ok";
-        fbEl.textContent = `✅ ${item.exp} (+15 XP)`;
+        fbEl.textContent = `🕵️ ${item.exp} (+25 XP)`;
       } else {
         btn.classList.add("wrong");
         state.streak = 0;
-        if (!state.rebeldes.some(r => r.q === item.q)) state.rebeldes.push({ q: item.q, exp: item.exp });
-        if (window.sfx) window.sfx.golpe();
         fbEl.className = "feedback show ko";
         fbEl.textContent = `❌ ${item.exp}`;
       }
@@ -724,23 +543,68 @@ function renderTrivial() {
   });
 }
 
+function renderExpress() {
+  const item = trivialQuestions[state.eIdx % trivialQuestions.length];
+  document.getElementById("express-score").textContent = `Ronda: ${state.eHits} aciertos`;
+  document.getElementById("express-q").textContent = item.q;
+  const optsEl = document.getElementById("express-opts");
+  const fbEl = document.getElementById("express-fb");
+  optsEl.innerHTML = "";
+  fbEl.className = "feedback";
+
+  item.opts.forEach((txt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      if (idx === item.ans) {
+        btn.classList.add("correct");
+        state.xp += 10;
+        state.hits += 1;
+        state.eHits += 1;
+        removeRebelde(item.q);
+        fbEl.className = "feedback show ok";
+        fbEl.textContent = `⚡ ¡Rápido y bien! (+10 XP)`;
+      } else {
+        btn.classList.add("wrong");
+        addRebelde(item);
+        fbEl.className = "feedback show ko";
+        fbEl.textContent = `⚡ ¡Fallito! Enviada a Fallos Rebeldes.`;
+      }
+      updateHUD();
+      setTimeout(() => {
+        state.eIdx += 1;
+        renderExpress();
+      }, 550);
+    };
+    optsEl.appendChild(btn);
+  });
+}
+
+function renderFlashcard() {
+  const card = flashcards[state.fIdx % flashcards.length];
+  document.getElementById("flash-tag").textContent = card.tag;
+  document.getElementById("flash-text").textContent = state.fFlipped ? card.a : card.q;
+  document.getElementById("flash-hint").textContent = state.fFlipped ? "Regla de oro visible · Toca para volver a la pregunta 🔄" : "Toca para girar 🔄";
+}
+
 function renderRebeldes() {
   const box = document.getElementById("rebel-list");
   if (!state.rebeldes.length) {
-    box.innerHTML = `<p class="muted">🎉 ¡Sin fallos rebeldes pendientes!</p>`;
+    box.innerHTML = `<p class="muted">🎉 ¡De momento no tienes fallos rebeldes pendientes! Si fallas alguna pregunta en Trivial o 60s Exprés, aparecerá aquí para que le ganes la revancha.</p>`;
     return;
   }
-  box.innerHTML = state.rebeldes.map(r => `
-    <div class="card" style="background:#fffafb; border-color:#fecdd3; margin-bottom:8px;">
-      <p style="font-weight:700;">${r.q}</p>
-      <p class="muted" style="margin-top:4px;">${r.exp}</p>
+  box.innerHTML = state.rebeldes.map((r, i) => `
+    <div class="card" style="background:#fffafb; border-color:#fecdd3; margin-bottom:10px;">
+      <span class="pill pill-rose">Rebelde #${i + 1} · ${r.cat}</span>
+      <p style="font-weight:700; margin-top:6px;">${r.q}</p>
+      <p class="muted" style="margin-top:6px;"><strong>Clave:</strong> ${r.exp}</p>
     </div>
   `).join("");
 }
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    if (window.sfx) window.sfx.clic();
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
@@ -748,14 +612,54 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
-document.getElementById("trivial-next").onclick = () => {
-  if (window.sfx) window.sfx.clic();
-  state.tIdx += 1;
-  renderTrivial();
+document.getElementById("trivial-next").onclick = () => { state.tIdx += 1; renderTrivial(); };
+document.getElementById("caza-next").onclick = () => { state.cIdx += 1; renderCaza(); };
+
+document.getElementById("start-timer-btn").onclick = () => {
+  clearInterval(state.timerId);
+  state.timerSec = 60;
+  state.eHits = 0;
+  document.getElementById("timer-display").textContent = "60s";
+  renderExpress();
+  state.timerId = setInterval(() => {
+    state.timerSec -= 1;
+    document.getElementById("timer-display").textContent = `${state.timerSec}s`;
+    if (state.timerSec <= 0) {
+      clearInterval(state.timerId);
+      document.getElementById("timer-display").textContent = "¡Tiempo!";
+      document.getElementById("express-q").textContent = `¡Ronda terminada! Conseguiste ${state.eHits} aciertos en 60 segundos.`;
+      document.getElementById("express-opts").innerHTML = "";
+    }
+  }, 1000);
 };
 
-loadState();
+document.getElementById("reset-timer-btn").onclick = () => {
+  clearInterval(state.timerId);
+  state.timerSec = 60;
+  document.getElementById("timer-display").textContent = "60s";
+  document.getElementById("express-q").textContent = 'Pulsa "Arrancar 60 segundos" para empezar.';
+  document.getElementById("express-opts").innerHTML = "";
+  document.getElementById("express-fb").className = "feedback";
+};
+
+document.getElementById("flash-card").onclick = () => {
+  state.fFlipped = !state.fFlipped;
+  renderFlashcard();
+};
+document.getElementById("flash-next").onclick = () => {
+  state.fIdx = (state.fIdx + 1) % flashcards.length;
+  state.fFlipped = false;
+  renderFlashcard();
+};
+document.getElementById("flash-prev").onclick = () => {
+  state.fIdx = (state.fIdx - 1 + flashcards.length) % flashcards.length;
+  state.fFlipped = false;
+  renderFlashcard();
+};
+
 renderTrivial();
+renderCaza();
+renderFlashcard();
 updateHUD();
 </script>
 </body>
