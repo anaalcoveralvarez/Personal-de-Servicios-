@@ -1850,45 +1850,213 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
         <button type="button" id="aula-tv-especificos" style="border:1px solid #cbd5e1;background:#f8fafc;color:#172033;font-weight:800;font-size:0.78rem;padding:6px 11px;border-radius:9px;cursor:pointer;">Específicos (7)</button>
       </div>
     </div>
+    
+<div id="repaso-tema-box-v28" style="max-width:960px;margin:10px auto 6px;padding:0 14px;display:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(22,101,52,0.08);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <span id="repaso-tema-badge" style="background:#dcfce7;color:#166534;font-size:0.75rem;font-weight:800;padding:3px 10px;border-radius:999px;">Repaso rápido</span>
+      <button type="button" id="repaso-tema-cerrar" style="border:1px solid #bbf7d0;background:#ffffff;color:#166534;font-weight:800;font-size:0.76rem;padding:4px 10px;border-radius:9px;cursor:pointer;">Cerrar</button>
+    </div>
+    <div id="repaso-tema-titulo" style="font-size:1rem;font-weight:800;color:#0f172a;margin-bottom:6px;"></div>
+    <p id="repaso-tema-resumen" style="font-size:0.86rem;color:#1e293b;margin-bottom:8px;"></p>
+    <div id="repaso-tema-trampa" style="background:#ffffff;border-left:4px solid #0d9488;padding:8px 11px;border-radius:8px;font-size:0.82rem;color:#0f172a;margin-bottom:10px;"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a id="repaso-tema-ir-jugar" href="juegos.html" style="display:inline-flex;align-items:center;gap:6px;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:800;font-size:0.82rem;padding:8px 13px;border-radius:10px;">🎮 Jugar este bloque</a>
+      <button type="button" id="repaso-tema-minitest" style="border:none;background:#2563eb;color:#ffffff;font-weight:800;font-size:0.82rem;padding:8px 13px;border-radius:10px;cursor:pointer;">⚡ Minitest flash</button>
+    </div>
+    <div id="repaso-tema-quiz" style="margin-top:10px;font-size:0.83rem;color:#0f172a;"></div>
+  </div>
+</div>
+
     <div id="aula-tv-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
   </div>
 </div>
 
 
-<script id="script-temario-visual-aula-v23">
+<script id="script-temario-visual-aula-v28">
 (function() {
   var tarjetas = [
-    { b: "comun", tag: "Tema 1 · Común", t: "CE 1978 y Estatuto CyL", d: "Principios constitucionales, derechos y Estatuto de Autonomía (LO 14/2007)." },
-    { b: "comun", tag: "Tema 2 · Común", t: "Administración de CyL", d: "Organización de la Junta de Castilla y León y articulación de órganos." },
-    { b: "comun", tag: "Tema 3 · Común", t: "TREBEP y Convenio Laboral", d: "Estatuto básico del empleado público y convenio de personal laboral." },
-    { b: "comun", tag: "Tema 4 · Común", t: "PRL, Igualdad y Discapacidad", d: "Prevención de riesgos, igualdad efectiva, discapacidad y violencia de género." },
-    { b: "especifico", tag: "Tema 5 · Específico", t: "Lavado y Planchado de Ropa", d: "Clasificación por tejido/color/suciedad, lavado, secado y planchado." },
-    { b: "especifico", tag: "Tema 6 · Específico", t: "Limpieza de Instalaciones", d: "Preparación, EPI, limpiar primero y desinfectar después, orden y remate." },
-    { b: "especifico", tag: "Tema 7 · Específico", t: "Comedores y Servicio", d: "Montaje, servicio, recogida, orden y mantenimiento de accesos libres." },
-    { b: "especifico", tag: "Tema 8 · Específico", t: "PRL, PAS y Emergencias", d: "Manejo seguro de cargas, conducta PAS (Proteger, Avisar, Socorrer) y evacuación." },
-    { b: "especifico", tag: "Tema 9 · Específico", t: "Símbolos de Lavandería", d: "Pictogramas de lavado, blanqueo, secado, planchado y limpieza en seco." },
-    { b: "especifico", tag: "Tema 10 · Específico", t: "Etiquetado, Eco y Residuos", d: "Etiquetado químico, prohibición de mezclas peligrosas, dosificación y residuos." },
-    { b: "especifico", tag: "Tema 11 · Específico", t: "Higiene Alimentaria", d: "Higiene personal, evitar contaminación cruzada y conservación segura." }
+    {
+      b: "comun", tag: "Tema 1 · Común", t: "CE 1978 y Estatuto CyL",
+      d: "Principios constitucionales, derechos y Estatuto de Autonomía (LO 14/2007).",
+      trampa: "Ojo en examen: distingue entre principios rectores de la política social y derechos fundamentales, y revisa los órganos básicos de Castilla y León.",
+      q: "¿Qué norma aprueba el Estatuto de Autonomía de Castilla y León?",
+      opts: ["Ley Orgánica 14/2007", "Ley 31/1995", "Real Decreto Legislativo 5/2015"],
+      ok: 0,
+      exp: "El Estatuto de Autonomía de Castilla y León vigente se aprobó mediante la Ley Orgánica 14/2007."
+    },
+    {
+      b: "comun", tag: "Tema 2 · Común", t: "Administración de CyL",
+      d: "Organización de la Junta de Castilla y León y articulación de órganos.",
+      trampa: "No confundas las funciones del Presidente de la Junta con las del Consejo de Gobierno o las Consejerías.",
+      q: "¿Qué órgano dirige la política y la Administración de la Comunidad?",
+      opts: ["La Junta de Castilla y León", "El Defensor del Pueblo", "La Junta Electoral Central"],
+      ok: 0,
+      exp: "La Junta de Castilla y León ejerce las funciones ejecutivas y administrativas de acuerdo con el Estatuto y las leyes."
+    },
+    {
+      b: "comun", tag: "Tema 3 · Común", t: "TREBEP y Convenio Laboral",
+      d: "Estatuto básico del empleado público y convenio de personal laboral.",
+      trampa: "Revisa bien qué aplica al personal funcionario (TREBEP) y qué regula las condiciones laborales específicas del Convenio Colectivo.",
+      q: "¿Qué norma establece las bases del régimen estatutario de los funcionarios públicos?",
+      opts: ["El TREBEP (RDL 5/2015)", "El Código Civil", "La Ley de Prevención de Riesgos"],
+      ok: 0,
+      exp: "El Texto Refundido de la Ley del Estatuto Básico del Empleado Público (TREBEP) es el RDL 5/2015."
+    },
+    {
+      b: "comun", tag: "Tema 4 · Común", t: "PRL, Igualdad y Discapacidad",
+      d: "Prevención de riesgos, igualdad efectiva, discapacidad y violencia de género.",
+      trampa: "Recuerda que la prevención es un deber de protección eficaz y que la igualdad efectiva es un principio transversal.",
+      q: "¿Qué significa igualdad efectiva entre mujeres y hombres en el ámbito público?",
+      opts: ["Igualdad real de trato y oportunidades", "Solo igualdad formal sobre el papel", "Aplicable únicamente a cargos directivos"],
+      ok: 0,
+      exp: "La igualdad efectiva exige eliminar obstáculos para garantizar la igualdad real de trato y oportunidades."
+    },
+    {
+      b: "especifico", tag: "Tema 5 · Específico", t: "Lavado y Planchado de Ropa",
+      d: "Clasificación por tejido/color/suciedad, lavado, secado y planchado.",
+      trampa: "Nunca mezcles ropa con restos biológicos o suciedad extrema sin separación previa ni desatender la temperatura del tejido al planchar.",
+      q: "¿Qué conviene hacer antes de meter la ropa en la lavadora?",
+      opts: ["Clasificar por color, tejido y grado de suciedad", "Mezclar todo a máxima temperatura", "Plancharla antes de lavar"],
+      ok: 0,
+      exp: "Clasificar previamente evita desteñidos, daños en fibras delicadas y contaminación de prendas limpias."
+    },
+    {
+      b: "especifico", tag: "Tema 6 · Específico", t: "Limpieza de Instalaciones",
+      d: "Preparación, EPI, limpiar primero y desinfectar después, orden y remate.",
+      trampa: "Trampa clásica de examen: primero se limpia (retira suciedad/materia orgánica) y después se desinfecta.",
+      q: "¿Cuál es el orden correcto en una superficie que requiere limpieza y desinfección?",
+      opts: ["Limpiar primero y desinfectar después", "Desinfectar encima de la suciedad sin limpiar", "Mezclar desinfectantes sin ventilar"],
+      ok: 0,
+      exp: "La materia orgánica puede inactivar desinfectantes; por eso se limpia antes de desinfectar."
+    },
+    {
+      b: "especifico", tag: "Tema 7 · Específico", t: "Comedores y Servicio",
+      d: "Montaje, servicio, recogida, orden y mantenimiento de accesos libres.",
+      trampa: "Mantén pasillos, salidas y zonas de paso libres de carros, bandejas o cajas durante el servicio.",
+      q: "¿Qué es prioritario en zonas de comedor y paso durante el servicio?",
+      opts: ["Mantener vías y accesos libres de obstáculos", "Apilar carros en los pasillos de paso", "Dejar líquidos derramados hasta el cierre"],
+      ok: 0,
+      exp: "Los pasillos y accesos despejados previenen tropiezos, caídas y bloqueos en el servicio."
+    },
+    {
+      b: "especifico", tag: "Tema 8 · Específico", t: "PRL, PAS y Emergencias",
+      d: "Manejo seguro de cargas, conducta PAS (Proteger, Avisar, Socorrer) y evacuación.",
+      trampa: "En emergencias, nunca uses ascensores para evacuar y sigue el orden PAS: Proteger, Avisar y Socorrer.",
+      q: "¿Qué significan las siglas PAS en primeros auxilios y emergencias?",
+      opts: ["Proteger, Avisar y Socorrer", "Parar, Avisar y Salir", "Prevenir, Actuar y Seguir"],
+      ok: 0,
+      exp: "La conducta PAS consiste en Proteger el lugar, Avisar a emergencias y Socorrer a la víctima."
+    },
+    {
+      b: "especifico", tag: "Tema 9 · Específico", t: "Símbolos de Lavandería",
+      d: "Pictogramas de lavado, blanqueo, secado, planchado y limpieza en seco.",
+      trampa: "Fíjate bien en las líneas bajo la cubeta (lavado suave/muy suave) y en la X sobre el símbolo (prohibición).",
+      q: "¿Qué indica una X tachando un símbolo en la etiqueta de una prenda?",
+      opts: ["Que esa acción está prohibida", "Que se puede hacer a máxima temperatura", "Que es obligatorio usar lejía"],
+      ok: 0,
+      exp: "La X indica que no debe realizarse ese tratamiento (lavado, lejía, secadora o planchado)."
+    },
+    {
+      b: "especifico", tag: "Tema 10 · Específico", t: "Etiquetado, Eco y Residuos",
+      d: "Etiquetado químico, prohibición de mezclas peligrosas, dosificación y residuos.",
+      trampa: "Nunca mezcles lejía con amoníaco ni con ácidos: libera gases tóxicos peligrosos.",
+      q: "¿Por qué es peligroso mezclar lejía con amoníaco?",
+      opts: ["Produce gases tóxicos perjudiciales para la salud", "Aumenta el brillo sin riesgo", "Neutraliza el olor de forma segura"],
+      ok: 0,
+      exp: "La mezcla de lejía y amoníaco (o salfumán) genera gases tóxicos muy peligrosos."
+    },
+    {
+      b: "especifico", tag: "Tema 11 · Específico", t: "Higiene Alimentaria",
+      d: "Higiene personal, evitar contaminación cruzada y conservación segura.",
+      trampa: "Evita el contacto entre alimentos crudos y cocinados o listos para el consumo, y respeta temperaturas y fechas.",
+      q: "¿Cómo se evita la contaminación cruzada en cocina y almacén?",
+      opts: ["Separando crudos de cocinados y usando utensilios limpios", "Usando el mismo trapo para todo sin lavar", "Dejando alimentos a temperatura ambiente horas"],
+      ok: 0,
+      exp: "Separar alimentos crudos de listos para consumir y limpiar/desinfectar utensilios evita la contaminación cruzada."
+    }
   ];
 
   var filtro = "todos";
   var grid = document.getElementById("aula-tv-grid");
+  var box = document.getElementById("repaso-tema-box-v28");
+
+  function abrirRepaso(item) {
+    if (!box) return;
+    box.style.display = "block";
+    document.getElementById("repaso-tema-badge").textContent = item.tag;
+    document.getElementById("repaso-tema-titulo").textContent = item.t;
+    document.getElementById("repaso-tema-resumen").textContent = item.d;
+    document.getElementById("repaso-tema-trampa").innerHTML = "<strong>💡 Clave / Trampa de examen:</strong> " + item.trampa;
+    var linkJugar = document.getElementById("repaso-tema-ir-jugar");
+    if (linkJugar) linkJugar.href = "juegos.html";
+    var quizDiv = document.getElementById("repaso-tema-quiz");
+    quizDiv.innerHTML = "";
+
+    var btnMini = document.getElementById("repaso-tema-minitest");
+    if (btnMini) {
+      btnMini.onclick = function() {
+        quizDiv.innerHTML =
+          '<div style="background:#ffffff;border:1px solid #bbf7d0;border-radius:10px;padding:10px;">' +
+            '<div style="font-weight:800;margin-bottom:6px;">' + item.q + '</div>' +
+            item.opts.map(function(op, idx) {
+              return '<button type="button" data-op="' + idx + '" style="display:block;width:100%;text-align:left;margin:4px 0;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:700;font-size:0.8rem;cursor:pointer;">' + op + '</button>';
+            }).join("") +
+            '<div id="repaso-mini-fb" style="margin-top:6px;font-weight:700;"></div>' +
+          '</div>';
+        quizDiv.querySelectorAll("button[data-op]").forEach(function(b) {
+          b.onclick = function() {
+            var chosen = parseInt(b.getAttribute("data-op"), 10);
+            var fb = document.getElementById("repaso-mini-fb");
+            if (chosen === item.ok) {
+              fb.style.color = "#15803d";
+              fb.textContent = "✅ ¡Correcto! " + item.exp;
+            } else {
+              fb.style.color = "#b91c1c";
+              fb.textContent = "❌ Revisa: " + item.exp;
+            }
+          };
+        });
+      };
+    }
+
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  var btnCerrar = document.getElementById("repaso-tema-cerrar");
+  if (btnCerrar && box) {
+    btnCerrar.onclick = function() { box.style.display = "none"; };
+  }
 
   function pintar() {
     if (!grid) return;
     var lista = tarjetas.filter(function(item) {
       return filtro === "todos" || item.b === filtro;
     });
-    grid.innerHTML = lista.map(function(item) {
+    grid.innerHTML = lista.map(function(item, idx) {
       var borderCol = item.b === "comun" ? "#2563eb" : "#0d9488";
       var badgeBg = item.b === "comun" ? "#e8f0fe" : "#ccfbf1";
       var badgeFg = item.b === "comun" ? "#1d4ed8" : "#0f766e";
-      return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid ' + borderCol + ';border-radius:12px;padding:10px 12px;">' +
-             '<span style="display:inline-block;background:' + badgeBg + ';color:' + badgeFg + ';font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:5px;">' + item.tag + '</span>' +
-             '<div style="font-size:0.9rem;font-weight:800;color:#172033;margin-bottom:3px;">' + item.t + '</div>' +
-             '<div style="font-size:0.8rem;color:#475569;">' + item.d + '</div>' +
+      return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid ' + borderCol + ';border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">' +
+             '<div>' +
+               '<span style="display:inline-block;background:' + badgeBg + ';color:' + badgeFg + ';font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:5px;">' + item.tag + '</span>' +
+               '<div style="font-size:0.9rem;font-weight:800;color:#172033;margin-bottom:3px;">' + item.t + '</div>' +
+               '<div style="font-size:0.8rem;color:#475569;">' + item.d + '</div>' +
+             '</div>' +
+             '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">' +
+               '<button type="button" data-repasar="' + idx + '" style="border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:0.75rem;padding:5px 9px;border-radius:8px;cursor:pointer;">📖 Repasar</button>' +
+               '<a href="juegos.html" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-weight:800;font-size:0.75rem;padding:5px 9px;border-radius:8px;">🎮 Jugar</a>' +
+             '</div>' +
              '</div>';
     }).join("");
+
+    grid.querySelectorAll("button[data-repasar]").forEach(function(btn) {
+      btn.onclick = function() {
+        var i = parseInt(btn.getAttribute("data-repasar"), 10);
+        var actual = lista[i];
+        if (actual) abrirRepaso(actual);
+      };
+    });
   }
 
   function setActiveBtn(id) {
