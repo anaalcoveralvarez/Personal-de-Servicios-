@@ -1570,8 +1570,19 @@ updateHUD();
     if (fb) { fb.textContent = ""; fb.style.color = "#0f172a"; }
 
     if (opts) {
-      opts.innerHTML = r.opts.map(function(op, i) {
-        return '<button type="button" data-jt-op="' + i + '" style="text-align:left;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-weight:700;font-size:0.86rem;cursor:pointer;">' + op + '</button>';
+      var letrasReto = ["A", "B", "C", "D"];
+      var paresReto = r.opts.map(function(op, idx) {
+        return { text: op, esCorrecta: idx === r.ok };
+      });
+      for (var k = paresReto.length - 1; k > 0; k--) {
+        var m = Math.floor(Math.random() * (k + 1));
+        var aux = paresReto[k];
+        paresReto[k] = paresReto[m];
+        paresReto[m] = aux;
+      }
+      opts.innerHTML = paresReto.map(function(p, i) {
+        var pref = letrasReto[i] ? (letrasReto[i] + ") ") : "";
+        return '<button type="button" data-jt-op="' + i + '" style="text-align:left;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-weight:700;font-size:0.86rem;cursor:pointer;"><strong>' + pref + '</strong>' + p.text + '</button>';
       }).join("");
 
       opts.querySelectorAll("button[data-jt-op]").forEach(function(btnOp) {
@@ -1581,7 +1592,7 @@ updateHUD();
           var chosen = parseInt(btnOp.getAttribute("data-jt-op"), 10);
           opts.querySelectorAll("button[data-jt-op]").forEach(function(allB, idxB) {
             allB.disabled = true;
-            if (idxB === r.ok) {
+            if (paresReto[idxB] && paresReto[idxB].esCorrecta) {
               allB.style.background = "#dcfce7";
               allB.style.borderColor = "#16a34a";
               allB.style.color = "#166534";
@@ -1591,7 +1602,7 @@ updateHUD();
               allB.style.color = "#9f1239";
             }
           });
-          if (chosen === r.ok) {
+          if (paresReto[chosen] && paresReto[chosen].esCorrecta) {
             aciertos++;
             if (fb) {
               fb.style.color = "#15803d";

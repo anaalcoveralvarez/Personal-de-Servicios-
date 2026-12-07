@@ -1413,8 +1413,32 @@ practiceMistakesBtn.addEventListener("click", () => {
   });
 });
 
+function shuffleQuestionOptions(questions) {
+  return (questions || []).map((q) => {
+    const pairs = (q.options || []).map((text, idx) => ({
+      text,
+      isCorrect: idx === q.ans
+    }));
+    for (let i = pairs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pairs[i];
+      pairs[i] = pairs[j];
+      pairs[j] = tmp;
+    }
+    const newAns = pairs.findIndex((p) => p.isCorrect);
+    return {
+      ...q,
+      options: pairs.map((p) => p.text),
+      ans: newAns >= 0 ? newAns : 0
+    };
+  });
+}
+
 function startExam(ex) {
-  activeExam = ex;
+  activeExam = {
+    ...ex,
+    questions: shuffleQuestionOptions(ex.questions)
+  };
   userAnswers = {};
   instantCorrection = true;
   forceRevealAll = false;
