@@ -3,22 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Temario Visual - Zona de Juegos</title>
-  <link rel="stylesheet" href="estilos-juegos.css">
+  <title>Mi Espacio Educativo - Aula y Juegos</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-  <!-- Sección principal donde pone Temario Visual -->
-  <section class="fondo-juegos-retro">
+  <!-- Barra de navegación superior -->
+  <nav class="navbar">
+    <div class="logo">🌸 Mi Web Educativa</div>
+    <div class="menu-botones">
+      <button id="btn-aula" class="nav-btn activo" onclick="cambiarSeccion('aula')">📚 Aula</button>
+      <button id="btn-juegos" class="nav-btn" onclick="cambiarSeccion('juegos')">🚀 Juegos</button>
+    </div>
+  </nav>
+
+  <!-- PANTALLA 1: AULA (Fondo rosita suave) -->
+  <main id="seccion-aula" class="pantalla-aula activa">
+    <div class="contenedor-aula">
+      <span class="etiqueta-rosa">Bienvenida al Aula</span>
+      <h1>Explora y Aprende</h1>
+      <p>Repasa tus lecciones con calma antes de saltar a las misiones espaciales.</p>
+
+      <div class="grid-aula">
+        <div class="tarjeta-aula">
+          <div class="icono">📖</div>
+          <h3>Lección 1: Conceptos Básicos</h3>
+          <p>Apuntes visuales y esquemas fáciles de recordar.</p>
+          <button class="btn-rosa" onclick="alert('Abriendo apuntes de la Lección 1...')">Ver apuntes</button>
+        </div>
+
+        <div class="tarjeta-aula">
+          <div class="icono">🎨</div>
+          <h3>Lección 2: Esquemas Interactivos</h3>
+          <p>Material de repaso con ejemplos paso a paso.</p>
+          <button class="btn-rosa" onclick="alert('Abriendo esquemas de la Lección 2...')">Ver esquemas</button>
+        </div>
+
+        <div class="tarjeta-aula">
+          <div class="icono">🚀</div>
+          <h3>¿Lista para practicar?</h3>
+          <p>Pon a prueba lo aprendido en la zona arcade.</p>
+          <button class="btn-ir-juegos" onclick="cambiarSeccion('juegos')">Ir a Juegos ✨</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: JUEGOS (Fondo espacial retro con estrellas y transición divertida) -->
+  <section id="seccion-juegos" class="fondo-juegos-retro oculto">
     <div class="estrellas-capa-2"></div>
     <div class="cuadricula-retro"></div>
 
     <div class="contenido-juegos">
-      <span class="badge-arcade">✨ NIVEL DESBLOQUEADO ✨</span>
+      <span class="badge-arcade">✨ MODO ARCADE ACTIVADO ✨</span>
       <h1 class="titulo-temario">Temario Visual</h1>
-      <p class="subtitulo-temario">¡Elige tu misión y empieza a jugar!</p>
+      <p class="subtitulo-temario">¡Elige tu misión espacial y empieza a jugar!</p>
+
+      <!-- Tarjetas de Juegos interactivas -->
+      <div class="grid-juegos">
+        <div class="tarjeta-juego" style="--delay: 0.35s;">
+          <div class="icono-juego">🛸</div>
+          <h3>Misión 1: Memoria Estelar</h3>
+          <p>Encuentra las parejas de conceptos antes de que se agote el tiempo.</p>
+          <button class="btn-jugar" onclick="abrirMiniJuego('Memoria Estelar')">Jugar ahora</button>
+        </div>
+
+        <div class="tarjeta-juego" style="--delay: 0.5s;">
+          <div class="icono-juego">👾</div>
+          <h3>Misión 2: Quiz Galáctico</h3>
+          <p>Responde preguntas rápidas para avanzar de planeta en planeta.</p>
+          <button class="btn-jugar" onclick="abrirMiniJuego('Quiz Galáctico')">Jugar ahora</button>
+        </div>
+
+        <div class="tarjeta-juego" style="--delay: 0.65s;">
+          <div class="icono-juego">⭐</div>
+          <h3>Misión 3: Reto Contrarreloj</h3>
+          <p>Supera tu récord personal clasificando el temario visual.</p>
+          <button class="btn-jugar" onclick="abrirMiniJuego('Reto Contrarreloj')">Jugar ahora</button>
+        </div>
+      </div>
+
+      <button class="btn-volver-aula" onclick="cambiarSeccion('aula')">← Volver al Aula rosita</button>
     </div>
   </section>
+
+  <!-- Ventana emergente sencilla al pulsar "Jugar ahora" -->
+  <div id="modal-juego" class="modal-oculto">
+    <div class="modal-caja">
+      <h2 id="titulo-modal">Cargando misión...</h2>
+      <p id="texto-modal">¡Prepárate! Aquí puedes conectar tu juego o actividad.</p>
+      <button class="btn-jugar" onclick="cerrarMiniJuego()">Cerrar misión</button>
+    </div>
+  </div>
+
+  <script>
+    function cambiarSeccion(seccion) {
+      const aula = document.getElementById('seccion-aula');
+      const juegos = document.getElementById('seccion-juegos');
+      const btnAula = document.getElementById('btn-aula');
+      const btnJuegos = document.getElementById('btn-juegos');
+
+      if (seccion === 'juegos') {
+        aula.classList.add('oculto');
+        aula.classList.remove('activa');
+        
+        // Reinicia la animación cada vez que entras a Juegos
+        juegos.classList.remove('oculto');
+        void juegos.offsetWidth; 
+        juegos.classList.add('activa');
+
+        btnJuegos.classList.add('activo');
+        btnAula.classList.remove('activo');
+      } else {
+        juegos.classList.add('oculto');
+        juegos.classList.remove('activa');
+
+        aula.classList.remove('oculto');
+        void aula.offsetWidth;
+        aula.classList.add('activa');
+
+        btnAula.classList.add('activo');
+        btnJuegos.classList.remove('activo');
+      }
+    }
+
+    function abrirMiniJuego(nombreJuego) {
+      document.getElementById('titulo-modal').textContent = '🚀 ' + nombreJuego;
+      document.getElementById('texto-modal').textContent = '¡Has entrado en ' + nombreJuego + '! Aquí irá la pantalla de juego.';
+      document.getElementById('modal-juego').className = 'modal-visible';
+    }
+
+    function cerrarMiniJuego() {
+      document.getElementById('modal-juego').className = 'modal-oculto';
+    }
+  </script>
 
 </body>
 </html>
