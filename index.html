@@ -781,6 +781,7 @@ body {
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-diccionario">🎨 Diccionario Ilustrado</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-esquemas">🃏 Tarjetas y Trampas</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-examenes">📝 Exámenes y 5 min</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-arcade-link">🕹️ Juego Arcade</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-checklist">✅ Recta Final y PDF</button>
   </nav>
 
@@ -973,6 +974,15 @@ body {
           <p id="exam-score-text" class="score-big"></p>
           <div id="exam-breakdown" class="breakdown"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA JUEGO ARCADE (UNIVERSO ARCADE A PANTALLA COMPLETA) -->
+    <section id="tab-arcade-link" class="tab-panel" role="tabpanel">
+      <div class="card" style="text-align:center;background:linear-gradient(180deg,#090d1f 0%,#2e1065 100%);color:#fdf2f8;border:2px solid #f472b6;">
+        <h2 style="color:#fff;margin-bottom:8px;">🌌 Universo Juego Arcade</h2>
+        <p style="color:#fbcfe8;margin-bottom:14px;">Entrando al universo arcade estrellado a pantalla completa...</p>
+        <a href="juegos.html" class="btn btn-primary" style="display:inline-block;text-decoration:none;background:#ec4899;color:#fff;padding:10px 20px;border-radius:999px;font-weight:800;">▶ Abrir Universo Arcade</a>
       </div>
     </section>
 
@@ -2765,6 +2775,22 @@ document.querySelectorAll(".q-chip").forEach((chip) => {
     document.addEventListener("click", function() {
       setTimeout(limpiarMedio, 100);
     });
+  });
+})();
+</script>
+
+
+<script id="script-index-arcade-tab-v53">
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    var btn = document.querySelector('.tab-btn[data-tab="tab-arcade-link"]');
+    if (btn) {
+      btn.addEventListener("click", function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        window.location.href = "juegos.html";
+      }, true);
+    }
   });
 })();
 </script>

@@ -581,50 +581,97 @@
   }
 </style>
 
+
+<style id="style-universo-arcade-v53">
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(236, 72, 153, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 82% 78%, rgba(124, 58, 237, 0.30) 0%, transparent 50%),
+      linear-gradient(180deg, #070a18 0%, #141136 55%, #270c52 100%) !important;
+    color: #fdf2f8 !important;
+    overflow-x: hidden !important;
+  }
+  body > .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #tab-retro {
+    display: block !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    width: 100% !important;
+  }
+  #retro-cover-screen {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #retro-arcade-hub {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 14px 36px !important;
+  }
+  .universe-subpanel-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 14px 36px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .universe-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .universe-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(249, 168, 212, 0.65);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .universe-pill-btn.primary {
+    background: linear-gradient(135deg, #ec4899, #9333ea);
+    border-color: #fbcfe8;
+  }
+  .universe-subpanel-shell .card {
+    background: #fff7fb !important;
+    color: #172033 !important;
+    border: 2px solid #f472b6 !important;
+    border-radius: 20px !important;
+  }
+</style>
+
 </head>
 <body class="arcade-fullscreen-mode">
-<header>
-  <div class="topbar">
-    <div>
-      <h1>🎨 Temario Visual y Zona Juegos · JCYL (v13)</h1>
-      <div class="subtitle">Mapas visuales de los 11 temas · Símbolos y esquemas · 15+ retos en cada juego</div>
-    </div>
-    <a href="index.html" class="back-link">🏠 Volver al Aula</a>
-  </div>
-  <div class="hud">
-    <div class="hud-box">
-      <div class="hud-label">Puntos XP</div>
-      <div class="hud-val" id="xp-val">0</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Récord 60s</div>
-      <div class="hud-val" id="record-val">0 🏆</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Racha actual</div>
-      <div class="hud-val" id="streak-val">0 🔥</div>
-    </div>
-    <div class="hud-box">
-      <div class="hud-label">Fallos rebeldes</div>
-      <div class="hud-val" id="rebel-val">0 🎯</div>
-    </div>
-  </div>
-</header>
-
 <div class="container">
-  <div class="tabs">
-    <button class="tab-btn" data-tab="mito">🔮 Mito o Realidad (16)</button>
-    <button class="tab-btn" data-tab="secuencia">🧩 Secuencias (15)</button>
-    <button class="tab-btn" data-tab="intruso">🕵️‍♂️ El Intruso (16)</button>
-    <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa (16)</button>
-    <button class="tab-btn" data-tab="caza">🚨 Caza Errores (15)</button>
-    <button class="tab-btn" data-tab="express">⚡ 60s Exprés</button>
-    <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15)</button>
-    <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
-    <button class="tab-btn" data-tab="juego-tema">🎯 Juego del Tema</button>
-    <button class="tab-btn active" data-tab="retro">🌌 Arcade Espacial</button>
-  </div>
-
   <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
   <!-- 1. MITO O REALIDAD (16) -->
   <section class="panel" id="tab-mito">
@@ -2678,6 +2725,81 @@ updateHUD();
         }, 50);
       }
     } catch (e) {}
+  });
+})();
+</script>
+
+
+<script id="script-universo-arcade-controller-v53">
+(function() {
+  function openUniversePanel(targetId) {
+    var retroSec = document.getElementById("tab-retro");
+    var panels = document.querySelectorAll("section.panel");
+    panels.forEach(function(p) {
+      p.classList.remove("active");
+      p.style.display = "none";
+    });
+    if (!targetId || targetId === "retro") {
+      if (retroSec) {
+        retroSec.classList.add("active");
+        retroSec.style.display = "block";
+      }
+      return;
+    }
+    var targetPanel = document.getElementById("tab-" + targetId);
+    if (!targetPanel) targetPanel = document.getElementById(targetId);
+    if (targetPanel) {
+      if (!targetPanel.querySelector(".universe-top-bar")) {
+        var bar = document.createElement("div");
+        bar.className = "universe-top-bar";
+        bar.innerHTML =
+          '<button type="button" class="universe-pill-btn primary" data-go-universe="hub">🌌 Universo Arcade</button>' +
+          '<button type="button" class="universe-pill-btn" data-go-universe="cover">✨ Portada Estrellada</button>' +
+          '<a href="index.html" class="universe-pill-btn">🏠 Volver al Aula</a>';
+        bar.querySelectorAll("[data-go-universe]").forEach(function(b) {
+          b.onclick = function() {
+            var mode = b.getAttribute("data-go-universe");
+            openUniversePanel("retro");
+            var cov = document.getElementById("retro-cover-screen");
+            var hub = document.getElementById("retro-arcade-hub");
+            if (mode === "hub") {
+              if (cov) cov.style.display = "none";
+              if (hub) hub.style.display = "block";
+            } else {
+              if (hub) hub.style.display = "none";
+              if (cov) cov.style.display = "flex";
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        });
+        targetPanel.insertBefore(bar, targetPanel.firstChild);
+      }
+      targetPanel.classList.add("universe-subpanel-shell", "active");
+      targetPanel.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  window.openUniversePanel = openUniversePanel;
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // Asegurar que al cargar juegos.html solo se vea #tab-retro (portada estrellada a pantalla completa)
+    openUniversePanel("retro");
+
+    // Conectar todos los botones [data-jump-tab] dentro del Universo Arcade
+    document.querySelectorAll("[data-jump-tab]").forEach(function(btn) {
+      btn.addEventListener("click", function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var t = btn.getAttribute("data-jump-tab");
+        // Disparar también actualización interna de los juegos si existe
+        var legacyBtn = document.querySelector('.tab-btn[data-tab="' + t + '"]');
+        if (legacyBtn) {
+          try { legacyBtn.dispatchEvent(new MouseEvent("click", { bubbles: true })); } catch (e) {}
+        }
+        openUniversePanel(t);
+      }, true);
+    });
   });
 })();
 </script>
