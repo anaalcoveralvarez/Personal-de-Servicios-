@@ -319,6 +319,174 @@
   }
 </style>
 
+
+<style id="style-retro-space-v51">
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+  @keyframes floatShip {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes pulseStartBtn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7), 0 10px 26px rgba(236, 72, 153, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(236, 72, 153, 0), 0 14px 32px rgba(236, 72, 153, 0.65); }
+  }
+  .retro-hero-screen {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    border-radius: 24px;
+    border: 3px solid #f472b6;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(124, 58, 237, 0.34) 0%, transparent 50%),
+      linear-gradient(180deg, #090d1f 0%, #17153b 55%, #2e1065 100%);
+    color: #fdf2f8;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: inset 0 0 0 2px rgba(251, 207, 232, 0.35), 0 18px 40px rgba(23, 21, 59, 0.32);
+  }
+  .retro-starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .retro-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: starTwinkle 2.6s infinite ease-in-out;
+  }
+  .retro-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  }
+  .retro-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    width: 100%;
+  }
+  .retro-badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(236, 72, 153, 0.22);
+    border: 1px solid #f9a8d4;
+    color: #fbcfe8;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .retro-ship-emblem {
+    font-size: 3.1rem;
+    line-height: 1;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: floatShip 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 6px 16px rgba(244, 114, 182, 0.65));
+  }
+  .retro-hero-title {
+    font-size: clamp(1.55rem, 4.6vw, 2.25rem);
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    text-shadow: 0 3px 0 #be185d, 0 0 22px rgba(244, 114, 182, 0.75);
+    margin-bottom: 8px;
+  }
+  .retro-hero-sub {
+    font-size: 0.94rem;
+    color: #f5d0fe;
+    max-width: 480px;
+    margin: 0 auto 18px;
+    line-height: 1.5;
+  }
+  .retro-start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 55%, #9333ea 100%);
+    color: #ffffff;
+    border: 2px solid #fbcfe8;
+    border-radius: 999px;
+    padding: 14px 30px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    animation: pulseStartBtn 2s infinite;
+    transition: transform 0.15s ease;
+  }
+  .retro-start-btn:hover {
+    transform: scale(1.04);
+  }
+  .retro-mini-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .retro-mini-chip {
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(249, 168, 212, 0.45);
+    color: #fbcfe8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .retro-hub-shell {
+    border-radius: 22px;
+    border: 3px solid #f472b6;
+    background: linear-gradient(180deg, #11132e 0%, #1e1645 100%);
+    color: #fdf2f8;
+    padding: 16px;
+    box-shadow: 0 16px 36px rgba(17, 19, 46, 0.28);
+  }
+  .retro-game-launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .retro-launcher-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(244, 114, 182, 0.45);
+    border-radius: 14px;
+    padding: 10px 11px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .retro-launcher-card.active, .retro-launcher-card:hover {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(147, 51, 234, 0.35));
+    border-color: #fbcfe8;
+    transform: translateY(-1px);
+  }
+</style>
+
 </head>
 <body>
 <header>
@@ -360,7 +528,7 @@
     <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15)</button>
     <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
     <button class="tab-btn" data-tab="juego-tema">🎯 Juego del Tema</button>
-    <button class="tab-btn" data-tab="retro">🕹️ Retro Arcade</button>
+    <button class="tab-btn" data-tab="retro">🌌 Arcade Espacial</button>
   </div>
 
   <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
@@ -562,51 +730,110 @@
   </section>
 
 
-  <!-- 9. RETRO ARCADE FUNCIONAL -->
+  <!-- 9. ARCADE ESPACIAL RETRO (PORTADA ESTRELLADA + JUEGOS TEMÁTICOS) -->
   <section class="panel" id="tab-retro">
-    <div class="card" style="border:2px solid #f472b6;background:linear-gradient(180deg,#fff7fb 0%,#fdf2f8 100%);">
+    <!-- PANTALLA 1: PORTADA RETRO ESTRELLADA A PANTALLA GRANDE -->
+    <div id="retro-cover-screen" class="retro-hero-screen">
+      <div class="retro-starfield" id="retro-starfield-layer"></div>
+      <div class="retro-scanlines"></div>
+      <div class="retro-hero-content">
+        <div class="retro-badge-top">✨ INSERT COIN · OPOSICIÓN JCYL 2026 ✨</div>
+        <div class="retro-ship-emblem">🚀👾✨</div>
+        <h2 class="retro-hero-title">MISIÓN ESTELAR · TEMARIO ARCADE</h2>
+        <p class="retro-hero-sub">
+          Supera oleadas espaciales, derrota las preguntas trampa de los <strong>11 temas</strong> de Personal de Servicios y bate tu récord galáctico.
+        </p>
+        <button type="button" id="retro-btn-start-screen" class="retro-start-btn">
+          ▶ INICIAR PARTIDA
+        </button>
+        <div class="retro-mini-chips">
+          <span class="retro-mini-chip">🚀 Misión Espacial</span>
+          <span class="retro-mini-chip">👾 Invasores T1–T11</span>
+          <span class="retro-mini-chip">⚡ 60s Exprés</span>
+          <span class="retro-mini-chip">🔮 Mito o Realidad</span>
+          <span class="retro-mini-chip" id="retro-cover-hs">🏆 Récord: 0 pts</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: SALA DE MÁQUINAS ARCADE CON JUEGOS DE LOS 11 TEMAS -->
+    <div id="retro-arcade-hub" class="retro-hub-shell" style="display:none;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
         <div>
-          <span class="pill pill-violet">🕹️ CONSOLA RETRO KAWAII · T1–T11</span>
-          <h2 style="margin-top:6px;font-size:1.15rem;color:#831843;">Retro Arcade · Oposición Servicios JCYL</h2>
-          <p class="muted" style="margin-top:2px;">Minijuegos retro reales con preguntas de los 11 temas, controles táctiles y teclado, y efectos de sonido.</p>
+          <span style="display:inline-block;background:rgba(236,72,153,0.28);border:1px solid #f9a8d4;color:#fbcfe8;font-size:0.74rem;font-weight:800;padding:3px 10px;border-radius:999px;">🌌 SALA ARCADE · TEMAS 1 AL 11</span>
+          <h3 style="margin-top:5px;font-size:1.1rem;color:#fff;">Elige máquina arcade y tema de oposición</h3>
         </div>
-        <div id="retro-hud-badge" style="background:#831843;color:#fff;font-weight:800;font-size:0.82rem;padding:7px 12px;border-radius:12px;">
-          🕹️ HIGH SCORE: 0
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="retro-hud-badge" style="background:#be185d;color:#fff;font-weight:800;font-size:0.8rem;padding:6px 11px;border-radius:10px;">🏆 RÉCORD: 0</span>
+          <button type="button" id="retro-btn-back-cover" style="background:rgba(255,255,255,0.14);color:#fbcfe8;border:1px solid rgba(251,207,232,0.4);border-radius:10px;padding:6px 10px;font-size:0.78rem;font-weight:800;cursor:pointer;">🌌 Portada</button>
         </div>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
-        <button type="button" class="btn btn-primary" id="retro-mode-ship">🚀 Misión Espacial</button>
-        <button type="button" class="btn btn-soft" id="retro-mode-invaders">👾 Invasores del Tema</button>
-        <button type="button" class="btn btn-soft" id="retro-mode-cartucho">💾 Cartucho Test</button>
+      <!-- Selector de máquinas arcade -->
+      <div class="retro-game-launcher-grid">
+        <button type="button" class="retro-launcher-card active" data-rmode="ship">
+          <div style="font-weight:900;font-size:0.88rem;">🚀 Misión Espacial</div>
+          <div style="font-size:0.74rem;color:#f5d0fe;margin-top:2px;">Esquiva/dispara meteoritos trampa y responde retos</div>
+        </button>
+        <button type="button" class="retro-launcher-card" data-rmode="invaders">
+          <div style="font-weight:900;font-size:0.88rem;">👾 Invasores del Tema</div>
+          <div style="font-size:0.74rem;color:#f5d0fe;margin-top:2px;">Frena la invasión de fallos antes de que aterricen</div>
+        </button>
+        <button type="button" class="retro-launcher-card" data-rmode="express60">
+          <div style="font-weight:900;font-size:0.88rem;">⚡ Turbo 60s Arcade</div>
+          <div style="font-size:0.74rem;color:#f5d0fe;margin-top:2px;">Ráfaga rápida de preguntas del tema seleccionado</div>
+        </button>
+        <button type="button" class="retro-launcher-card" data-rmode="jumpgames">
+          <div style="font-weight:900;font-size:0.88rem;">🕹️ Más Juegos Temáticos</div>
+          <div style="font-size:0.74rem;color:#f5d0fe;margin-top:2px;">Acceso directo a Mito, Intruso, Trivial y Caza Errores</div>
+        </button>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;" id="retro-tema-bar"></div>
+      <!-- Selector rápido de tema (Todos o T1..T11) -->
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" id="retro-tema-bar"></div>
 
-      <!-- Pantalla Retro -->
-      <div id="retro-console-box" style="background:#1e1b4b;color:#fdf2f8;border:3px solid #ec4899;border-radius:16px;padding:12px;box-shadow:inset 0 0 0 2px #fbcfe8, 0 10px 24px rgba(131,24,67,0.16);">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;color:#fbcfe8;margin-bottom:8px;">
+      <!-- Panel de acceso directo a los juegos clásicos por tema (cuando se pulsa Más Juegos Temáticos) -->
+      <div id="retro-quick-links-box" style="display:none;background:rgba(255,255,255,0.08);border:1px solid #f472b6;border-radius:14px;padding:12px;margin-bottom:10px;">
+        <div style="font-weight:800;font-size:0.86rem;color:#fbcfe8;margin-bottom:8px;">🎯 Salta directo a cualquiera de los juegos temáticos:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <button type="button" class="btn btn-primary" data-jump-tab="juego-tema">🎯 Juego por Tema (T1–T11)</button>
+          <button type="button" class="btn btn-soft" data-jump-tab="mito">🔮 Mito o Realidad</button>
+          <button type="button" class="btn btn-soft" data-jump-tab="secuencia">🧩 Secuencias</button>
+          <button type="button" class="btn btn-soft" data-jump-tab="intruso">🕵️‍♂️ El Intruso</button>
+          <button type="button" class="btn btn-soft" data-jump-tab="trivial">🎭 Trivial Trampa</button>
+          <button type="button" class="btn btn-soft" data-jump-tab="caza">🚨 Caza Errores</button>
+          <button type="button" class="btn btn-soft" data-jump-tab="express">⚡ 60s Exprés</button>
+        </div>
+      </div>
+
+      <!-- Pantalla Canvas Arcade -->
+      <div id="retro-canvas-wrap">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:0.78rem;font-weight:800;color:#fbcfe8;margin-bottom:6px;">
           <span id="retro-status-left">MODO: MISIÓN ESPACIAL</span>
           <span id="retro-status-right">VIDAS: ♥♥♥ · PTS: 0</span>
         </div>
 
-        <canvas id="retro-canvas" width="640" height="300" style="width:100%;max-height:300px;display:block;background:#0f172a;border-radius:12px;border:1px solid #f472b6;"></canvas>
+        <canvas id="retro-canvas" width="640" height="270" style="width:100%;max-height:270px;display:block;background:#070b19;border-radius:14px;border:2px solid #f472b6;"></canvas>
 
-        <!-- Controles táctiles/botón para móvil y ratón -->
-        <div id="retro-pad-controls" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;">
-          <button type="button" id="retro-btn-left" class="btn btn-soft" style="padding:8px 16px;">⬅️ Izquierda</button>
+        <div id="retro-pad-controls" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:9px;">
+          <button type="button" id="retro-btn-left" class="btn btn-soft" style="padding:8px 15px;">⬅️ Izquierda</button>
           <button type="button" id="retro-btn-action" class="btn btn-primary" style="padding:8px 16px;">⚡ Disparar / Iniciar</button>
-          <button type="button" id="retro-btn-right" class="btn btn-soft" style="padding:8px 16px;">Derecha ➡️</button>
-          <button type="button" id="retro-btn-restart" class="btn btn-soft" style="padding:8px 14px;">🔄 Reiniciar</button>
+          <button type="button" id="retro-btn-right" class="btn btn-soft" style="padding:8px 15px;">Derecha ➡️</button>
+          <button type="button" id="retro-btn-restart" class="btn btn-soft" style="padding:8px 13px;">🔄 Reiniciar</button>
         </div>
+      </div>
 
-        <!-- Pregunta / reto asociado en pantalla retro -->
-        <div id="retro-question-panel" style="margin-top:10px;background:#fff7fb;color:#172033;border-radius:12px;padding:12px;border:1px solid #f9a8d4;">
-          <div id="retro-q-tag" style="display:inline-block;background:#fce7f3;color:#be185d;font-size:0.74rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px;">Reto Retro del Temario</div>
-          <div id="retro-q-text" style="font-weight:800;font-size:0.94rem;margin-bottom:8px;">Pulsa "Iniciar" o responde al reto para sumar puntos retro.</div>
-          <div id="retro-q-opts" style="display:flex;flex-direction:column;gap:6px;"></div>
-          <div id="retro-q-fb" style="margin-top:8px;font-weight:800;font-size:0.85rem;"></div>
+      <!-- Reto temático interactivo en cabina arcade -->
+      <div id="retro-question-panel" style="margin-top:11px;background:#fff7fb;color:#172033;border-radius:14px;padding:13px;border:2px solid #f9a8d4;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+          <span id="retro-q-tag" style="display:inline-block;background:#fce7f3;color:#be185d;font-size:0.74rem;font-weight:800;padding:3px 9px;border-radius:999px;">Reto Galáctico del Temario</span>
+          <span id="retro-timer-pill" style="display:none;background:#fef3c7;color:#b45309;font-size:0.76rem;font-weight:800;padding:3px 9px;border-radius:999px;">⏱️ 60s</span>
+        </div>
+        <div id="retro-q-text" style="font-weight:800;font-size:0.95rem;margin-bottom:9px;"></div>
+        <div id="retro-q-opts" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+          <div id="retro-q-fb" style="font-weight:800;font-size:0.84rem;"></div>
+          <button type="button" id="retro-next-q-btn" class="btn btn-primary" style="padding:6px 13px;font-size:0.82rem;">Siguiente reto ➡️</button>
         </div>
       </div>
     </div>
@@ -1749,11 +1976,11 @@ updateHUD();
 </style>
 
 
-<script id="script-retro-arcade-v50">
+<script id="script-retro-space-v51">
 (function() {
   var TEMA_NOMBRES = {
     0: "Todos los Temas",
-    1: "T1 · CE y Estatuto",
+    1: "T1 · CE y Estatuto CyL",
     2: "T2 · Admin. CyL",
     3: "T3 · TREBEP y Convenio",
     4: "T4 · PRL e Igualdad",
@@ -1766,19 +1993,22 @@ updateHUD();
     11: "T11 · Higiene Alimentaria"
   };
 
-  var BANCO_RETRO = [
-    { t: 1, q: "¿En qué fecha entró en vigor la Constitución Española de 1978?", opts: ["29 de diciembre de 1978", "6 de diciembre de 1978", "31 de octubre de 1978", "27 de diciembre de 1978"], ok: 0, exp: "Entró en vigor el 29 de diciembre de 1978 tras su publicación en el BOE." },
-    { t: 1, q: "¿Qué Ley Orgánica aprobó la reforma vigente del Estatuto de Autonomía de Castilla y León?", opts: ["Ley Orgánica 14/2007", "Ley Orgánica 4/1983", "Ley 31/1995", "RDL 5/2015"], ok: 0, exp: "El Estatuto vigente es la Ley Orgánica 14/2007, de 30 de noviembre." },
-    { t: 2, q: "¿Cuántas provincias integran Castilla y León y tienen Delegación Territorial?", opts: ["9 provincias", "7 provincias", "8 provincias", "11 provincias"], ok: 0, exp: "Castilla y León cuenta con 9 provincias y 9 Delegaciones Territoriales." },
-    { t: 3, q: "¿Cuáles son los principios rectores del acceso al empleo público según el TREBEP?", opts: ["Igualdad, mérito y capacidad", "Antigüedad, sorteo y cercanía", "Libre designación general", "Turno único por sorteo"], ok: 0, exp: "El acceso al empleo público se rige por igualdad, mérito y capacidad." },
-    { t: 4, q: "En prevención de riesgos laborales, ¿qué protección se antepone siempre?", opts: ["La protección colectiva a la individual", "El EPI sin evaluar el riesgo", "Actuar solo tras el accidente", "Delegar la seguridad en cada usuario"], ok: 0, exp: "La Ley 31/1995 ordena anteponer siempre la protección colectiva a la individual." },
-    { t: 5, q: "¿Cómo debe clasificarse la ropa antes de iniciar el lavado?", opts: ["Por color, tipo de tejido y grado de suciedad", "Toda junta a máxima temperatura", "Sin vaciar bolsillos ni mirar etiquetas", "Mezclando prendas húmedas con secas"], ok: 0, exp: "Clasificar evita desteñidos, encogimientos y daños en fibras." },
-    { t: 6, q: "¿Cuál es el orden correcto al limpiar y desinfectar una superficie?", opts: ["Limpiar primero y desinfectar después", "Desinfectar encima de la suciedad", "Mezclar lejía con amoniaco", "Aplicar cera antes de limpiar"], ok: 0, exp: "Primero se retira la suciedad/materia orgánica y después se desinfecta." },
-    { t: 7, q: "Durante el servicio de comedor, ¿qué es prioritario en zonas de paso?", opts: ["Mantener pasillos y accesos libres de obstáculos", "Apilar carros en los pasillos", "Dejar líquidos en el suelo hasta el cierre", "Bloquear salidas auxiliares"], ok: 0, exp: "Evita tropiezos, caídas y accidentes durante el servicio." },
-    { t: 8, q: "¿Qué significan las siglas PAS en primeros auxilios?", opts: ["Proteger, Avisar y Socorrer", "Parar, Avisar y Salir", "Prevenir, Actuar y Sanar", "Proteger, Ayudar y Seguir"], ok: 0, exp: "Conducta PAS: Proteger el lugar, Avisar a emergencias y Socorrer." },
-    { t: 9, q: "En una etiqueta textil, ¿qué indica una cruz (X) sobre un símbolo?", opts: ["Que esa acción está prohibida", "Temperatura máxima obligatoria", "Uso obligatorio de lejía", "Secado centrifugado intenso"], ok: 0, exp: "La X sobre el símbolo indica prohibición de ese tratamiento." },
-    { t: 10, q: "¿Qué ocurre al mezclar lejía con amoniaco o salfumán?", opts: ["Se liberan gases tóxicos peligrosos", "Se potencia el lavado sin riesgo", "Se neutraliza cualquier olor", "Solo pierde espuma"], ok: 0, exp: "Genera vapores/gases tóxicos muy peligrosos para las vías respiratorias." },
-    { t: 11, q: "¿Cómo se evita la contaminación cruzada en cocina y comedor?", opts: ["Separando crudos de cocinados y usando útiles limpios", "Usando el mismo trapo para todo", "Dejando alimentos horas a temperatura ambiente", "Usando guantes sin lavarse nunca las manos"], ok: 0, exp: "Separar crudos y cocinados, higienizar superficies/útiles y respetar temperaturas." }
+  var BANCO_ARCADE = [
+    { t: 1, q: "¿En qué fecha entró en vigor la Constitución Española de 1978?", opts: ["29 de diciembre de 1978", "6 de diciembre de 1978", "31 de octubre de 1978", "27 de diciembre de 1978"], ok: 0, exp: "Entró en vigor el mismo día de su publicación en el BOE: 29 de diciembre de 1978." },
+    { t: 1, q: "¿Qué Ley Orgánica aprobó el vigente Estatuto de Autonomía de Castilla y León?", opts: ["Ley Orgánica 14/2007, de 30 de noviembre", "Ley Orgánica 4/1983, de 25 de febrero", "Ley 31/1995, de 8 de noviembre", "RDL 5/2015, de 30 de octubre"], ok: 0, exp: "La reforma vigente del Estatuto de Autonomía de CyL es la LO 14/2007." },
+    { t: 2, q: "¿Cuántas provincias forman Castilla y León y cuentan con Delegación Territorial?", opts: ["9 provincias", "7 provincias", "8 provincias", "10 provincias"], ok: 0, exp: "Castilla y León tiene 9 provincias y una Delegación Territorial de la Junta en cada una." },
+    { t: 2, q: "¿Qué instituciones básicas establece el Estatuto de Autonomía de Castilla y León?", opts: ["Cortes de Castilla y León, Presidente de la Junta y Junta de Castilla y León", "Congreso, Senado y Tribunal Supremo", "Diputaciones, Cabildos y Consejos Insulares", "Solo el Consejo Consultivo y el Procurador del Común"], ok: 0, exp: "Las instituciones básicas son las Cortes, el Presidente de la Junta y la Junta de Castilla y León." },
+    { t: 3, q: "¿Cuáles son los principios rectores del acceso al empleo público según el TREBEP?", opts: ["Igualdad, mérito y capacidad", "Antigüedad, sorteo y proximidad", "Libre designación directa", "Turno único sin baremo"], ok: 0, exp: "El acceso al empleo público se rige por igualdad, mérito y capacidad (art. 55 TREBEP)." },
+    { t: 3, q: "En el Convenio Colectivo del personal laboral de la Administración General de CyL, ¿en qué grupo profesional se encuadra Personal de Servicios?", opts: ["Grupo V (actual Grupo E / Agrupaciones Profesionales según equivalencia)", "Grupo I (Titulados Superiores)", "Grupo II (Titulados Medios)", "Personal Eventual de Gabinete"], ok: 0, exp: "La categoría de Personal de Servicios corresponde al nivel base/operativo de servicios generales." },
+    { t: 4, q: "Según la Ley 31/1995 de PRL, ¿qué medida preventiva debe anteponerse siempre?", opts: ["La protección colectiva frente a la individual", "El EPI sin evaluar el puesto", "Esperar a que ocurra un incidente", "Sustituir la formación por carteles"], ok: 0, exp: "Art. 15 LPRL: anteponer la protección colectiva a la individual." },
+    { t: 4, q: "¿Qué principio garantiza la igualdad de trato y oportunidades entre mujeres y hombres en el empleo público?", opts: ["La transversalidad del principio de igualdad de género", "La discriminación indirecta", "La discrecionalidad orgánica", "La reserva exclusiva por sexo"], ok: 0, exp: "La Ley Orgánica 3/2007 y la normativa autonómica exigen integrar la igualdad de forma transversal." },
+    { t: 5, q: "¿Cómo debe clasificarse la ropa antes de introducirla en la lavadora industrial?", opts: ["Por color, tipo de tejido y grado de suciedad", "Toda mezclada a 90 °C", "Sin revisar bolsillos ni etiquetas", "Juntando ropa blanca con prendas que destiñen"], ok: 0, exp: "Separar por color, tejido y suciedad evita desteñidos y roturas de fibras." },
+    { t: 6, q: "¿Cuál es el orden correcto para higienizar una superficie sucia?", opts: ["Limpiar primero con detergente y desinfectar después", "Desinfectar directamente sobre restos orgánicos", "Mezclar lejía y amoniaco para ahorrar tiempo", "Abrillantar antes de barrer"], ok: 0, exp: "La suciedad inactiva muchos desinfectantes: siempre se limpia primero y se desinfecta después." },
+    { t: 7, q: "Durante el servicio de comedor escolar o asistencial, ¿qué norma es básica en pasillos?", opts: ["Mantener zonas de paso y salidas libres de obstáculos", "Dejar carros de bandejas en medio", "Limpiar líquidos al día siguiente", "Apilar sillas frente a las puertas"], ok: 0, exp: "Mantener pasillos despejados previene caídas, quemaduras y bloqueos de evacuación." },
+    { t: 8, q: "¿Qué orden marca la conducta PAS ante una emergencia o accidente?", opts: ["Proteger, Avisar y Socorrer", "Parar, Abandonar y Salir", "Preguntar, Anotar y Seguir", "Proteger, Actuar y Sancionar"], ok: 0, exp: "PAS: 1.º Proteger la zona, 2.º Avisar al 112/emergencias, 3.º Socorrer." },
+    { t: 9, q: "En el etiquetado de conservación textil, ¿qué significa un triángulo tachado con una X?", opts: ["Prohibido usar lejía o blanqueadores", "Lavado a mano obligatorio", "Secado a temperatura máxima", "Planchado con vapor intenso"], ok: 0, exp: "El triángulo es el símbolo del blanqueo; con una X indica prohibición de lejía." },
+    { t: 10, q: "¿Qué peligro grave produce mezclar lejía (hipoclorito sódico) con amoniaco o productos ácidos?", opts: ["Desprendimiento de gases altamente tóxicos e irritantes", "Pierde totalmente su olor", "Se convierte en jabón neutro", "Solo produce espuma fría"], ok: 0, exp: "Nunca deben mezclarse productos químicos: generan cloraminas o gas cloro muy tóxicos." },
+    { t: 11, q: "¿Cómo se previene la contaminación cruzada al manipular alimentos?", opts: ["Separando alimentos crudos de cocinados y usando tablas/útiles limpios", "Usando el mismo cuchillo para carne cruda y ensalada", "Dejando platos cocinados 5 horas fuera de frío", "Reutilizando bayetas sin desinfectar"], ok: 0, exp: "La separación crudo/cocinado y la higiene de manos y útiles evitan la contaminación cruzada." }
   ];
 
   function barajar(arr) {
@@ -1792,178 +2022,226 @@ updateHUD();
     return copy;
   }
 
-  var stateRetro = {
-    mode: "ship", // ship | invaders | cartucho
+  var state = {
+    started: false,
+    mode: "ship", // ship | invaders | express60 | jumpgames
     tema: 0,
     pts: 0,
     lives: 3,
     highScore: 0,
     running: false,
-    shipX: 300,
+    shipX: 320,
     moveLeft: false,
     moveRight: false,
     bullets: [],
     enemies: [],
     tick: 0,
     activeQ: null,
-    qAnswered: false
+    qAnswered: false,
+    secLeft: 60,
+    timerId: null
   };
 
   try {
-    var hsSaved = parseInt(localStorage.getItem("jcyl_retro_hs_v50") || "0", 10);
-    if (!isNaN(hsSaved) && hsSaved > 0) stateRetro.highScore = hsSaved;
+    var saved = parseInt(localStorage.getItem("jcyl_retro_star_hs_v51") || "0", 10);
+    if (!isNaN(saved) && saved > 0) state.highScore = saved;
   } catch (e) {}
 
-  function updateHighScore() {
-    if (stateRetro.pts > stateRetro.highScore) {
-      stateRetro.highScore = stateRetro.pts;
-      try { localStorage.setItem("jcyl_retro_hs_v50", String(stateRetro.highScore)); } catch (e) {}
+  function paintStarfield() {
+    var layer = document.getElementById("retro-starfield-layer");
+    if (!layer || layer.children.length > 0) return;
+    for (var i = 0; i < 42; i++) {
+      var st = document.createElement("span");
+      st.className = "retro-star";
+      var size = (i % 3 === 0) ? 3 : 2;
+      st.style.width = size + "px";
+      st.style.height = size + "px";
+      st.style.left = ((i * 37) % 98) + "%";
+      st.style.top = ((i * 53) % 96) + "%";
+      st.style.animationDelay = ((i % 7) * 0.35) + "s";
+      if (i % 4 === 0) st.style.background = "#f9a8d4";
+      else if (i % 5 === 0) st.style.background = "#fde047";
+      layer.appendChild(st);
     }
-    var hsEl = document.getElementById("retro-hud-badge");
-    if (hsEl) hsEl.textContent = "🕹️ HIGH SCORE: " + stateRetro.highScore;
   }
 
-  function getPoolPorTema() {
-    if (!stateRetro.tema) return BANCO_RETRO;
-    var filtered = BANCO_RETRO.filter(function(item) { return item.t === stateRetro.tema; });
-    return filtered.length ? filtered : BANCO_RETRO;
+  function syncHighScore() {
+    if (state.pts > state.highScore) {
+      state.highScore = state.pts;
+      try { localStorage.setItem("jcyl_retro_star_hs_v51", String(state.highScore)); } catch (e) {}
+    }
+    var hsHud = document.getElementById("retro-hud-badge");
+    var hsCover = document.getElementById("retro-cover-hs");
+    if (hsHud) hsHud.textContent = "🏆 RÉCORD: " + state.highScore;
+    if (hsCover) hsCover.textContent = "🏆 Récord: " + state.highScore + " pts";
   }
 
-  function loadNextRetroQuestion() {
-    var pool = getPoolPorTema();
-    var base = pool[Math.floor(Math.random() * pool.length)];
-    var pairs = base.opts.map(function(txt, idx) {
-      return { text: txt, ok: idx === base.ok };
-    });
-    pairs = barajar(pairs);
-    stateRetro.activeQ = {
-      t: base.t,
-      q: base.q,
-      opts: pairs,
-      exp: base.exp
-    };
-    stateRetro.qAnswered = false;
-    renderRetroQuestion();
+  function getPool() {
+    if (!state.tema) return BANCO_ARCADE;
+    var f = BANCO_ARCADE.filter(function(x) { return x.t === state.tema; });
+    return f.length ? f : BANCO_ARCADE;
   }
 
-  function renderRetroQuestion() {
+  function loadQuestion() {
+    var pool = getPool();
+    var item = pool[Math.floor(Math.random() * pool.length)];
+    var opts = barajar(item.opts.map(function(txt, idx) {
+      return { text: txt, ok: idx === item.ok };
+    }));
+    state.activeQ = { t: item.t, q: item.q, opts: opts, exp: item.exp };
+    state.qAnswered = false;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
     var tagEl = document.getElementById("retro-q-tag");
     var qEl = document.getElementById("retro-q-text");
     var optsEl = document.getElementById("retro-q-opts");
     var fbEl = document.getElementById("retro-q-fb");
-    if (!qEl || !optsEl || !stateRetro.activeQ) return;
+    if (!qEl || !optsEl || !state.activeQ) return;
 
-    var qObj = stateRetro.activeQ;
     var letras = ["A", "B", "C", "D"];
-    if (tagEl) tagEl.textContent = "Tema " + qObj.t + " · Reto Retro";
-    qEl.textContent = qObj.q;
+    if (tagEl) tagEl.textContent = "Tema " + state.activeQ.t + " · Reto Arcade";
+    qEl.textContent = state.activeQ.q;
     if (fbEl) fbEl.textContent = "";
     optsEl.innerHTML = "";
 
-    qObj.opts.forEach(function(op, idx) {
+    state.activeQ.opts.forEach(function(op, idx) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "opt-btn";
       btn.style.margin = "0";
       btn.innerHTML = "<strong>" + letras[idx] + ")</strong> " + op.text;
       btn.onclick = function() {
-        if (stateRetro.qAnswered) return;
-        stateRetro.qAnswered = true;
+        if (state.qAnswered) return;
+        state.qAnswered = true;
         optsEl.querySelectorAll("button").forEach(function(b) { b.disabled = true; });
         if (op.ok) {
           btn.classList.add("correct");
-          stateRetro.pts += 25;
-          updateHighScore();
+          state.pts += 30;
+          syncHighScore();
           if (fbEl) {
             fbEl.style.color = "#15803d";
-            fbEl.textContent = "✅ ¡Acierto retro! +25 pts — " + qObj.exp;
+            fbEl.textContent = "✅ ¡+30 pts galácticos! " + state.activeQ.exp;
           }
           if (window.sfx && window.sfx.acierto) window.sfx.acierto();
+          if (state.mode === "express60") {
+            setTimeout(loadQuestion, 750);
+          }
         } else {
           btn.classList.add("wrong");
           if (fbEl) {
             fbEl.style.color = "#b91c1c";
-            fbEl.textContent = "❌ ¡Ojo! " + qObj.exp;
+            fbEl.textContent = "❌ ¡Trampa! " + state.activeQ.exp;
           }
           if (window.sfx && window.sfx.fallo) window.sfx.fallo();
         }
-        updateRetroHud();
+        updateHud();
       };
       optsEl.appendChild(btn);
     });
   }
 
-  function updateRetroHud() {
-    var leftEl = document.getElementById("retro-status-left");
-    var rightEl = document.getElementById("retro-status-right");
-    var modeNames = {
-      ship: "MODO: MISIÓN ESPACIAL",
-      invaders: "MODO: INVASORES DEL TEMA",
-      cartucho: "MODO: CARTUCHO TEST"
+  function updateHud() {
+    var lEl = document.getElementById("retro-status-left");
+    var rEl = document.getElementById("retro-status-right");
+    var labels = {
+      ship: "MISIÓN ESPACIAL",
+      invaders: "INVASORES DEL TEMA",
+      express60: "TURBO 60S ARCADE",
+      jumpgames: "JUEGOS TEMÁTICOS"
     };
-    var hearts = "♥".repeat(Math.max(0, stateRetro.lives)) || "0";
-    if (leftEl) leftEl.textContent = (modeNames[stateRetro.mode] || "RETRO") + " · " + (TEMA_NOMBRES[stateRetro.tema] || "Todos");
-    if (rightEl) rightEl.textContent = "VIDAS: " + hearts + " · PTS: " + stateRetro.pts;
+    var hearts = "♥".repeat(Math.max(0, state.lives)) || "0";
+    if (lEl) lEl.textContent = (labels[state.mode] || "ARCADE") + " · " + (TEMA_NOMBRES[state.tema] || "Todos");
+    if (rEl) rEl.textContent = "VIDAS: " + hearts + " · PTS: " + state.pts;
   }
 
-  function renderRetroTemaBar() {
+  function renderTemaBar() {
     var bar = document.getElementById("retro-tema-bar");
     if (!bar) return;
-    var keys = [0,1,2,3,4,5,6,7,8,9,10,11];
-    bar.innerHTML = keys.map(function(k) {
-      var active = stateRetro.tema === k;
-      var label = k === 0 ? "Todos" : "T" + k;
-      return '<button type="button" data-rt="' + k + '" style="border:1px solid ' + (active ? '#be185d' : '#f9a8d4') + ';background:' + (active ? '#be185d' : '#ffffff') + ';color:' + (active ? '#ffffff' : '#831843') + ';font-weight:800;font-size:0.76rem;padding:5px 9px;border-radius:9px;cursor:pointer;">' + label + '</button>';
+    var list = [0,1,2,3,4,5,6,7,8,9,10,11];
+    bar.innerHTML = list.map(function(k) {
+      var act = state.tema === k;
+      var txt = k === 0 ? "Todos (T1–T11)" : "T" + k;
+      return '<button type="button" data-rt="' + k + '" style="border:1.5px solid ' + (act ? '#fbcfe8' : '#f472b6') + ';background:' + (act ? '#ec4899' : 'rgba(255,255,255,0.1)') + ';color:#ffffff;font-weight:800;font-size:0.75rem;padding:5px 9px;border-radius:9px;cursor:pointer;">' + txt + '</button>';
     }).join("");
     bar.querySelectorAll("button[data-rt]").forEach(function(b) {
       b.onclick = function() {
-        stateRetro.tema = parseInt(b.getAttribute("data-rt"), 10) || 0;
-        renderRetroTemaBar();
-        loadNextRetroQuestion();
-        updateRetroHud();
+        state.tema = parseInt(b.getAttribute("data-rt"), 10) || 0;
+        renderTemaBar();
+        loadQuestion();
+        updateHud();
       };
     });
   }
 
-  function resetRetroGame(startNow) {
+  function stopTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function startExpress60() {
+    stopTimer();
+    state.secLeft = 60;
+    var pill = document.getElementById("retro-timer-pill");
+    if (pill) {
+      pill.style.display = "inline-block";
+      pill.textContent = "⏱️ 60s";
+    }
+    loadQuestion();
+    state.timerId = setInterval(function() {
+      state.secLeft--;
+      if (pill) pill.textContent = "⏱️ " + Math.max(0, state.secLeft) + "s";
+      if (state.secLeft <= 0) {
+        stopTimer();
+        var fb = document.getElementById("retro-q-fb");
+        if (fb) {
+          fb.style.color = "#be185d";
+          fb.textContent = "🏁 ¡Tiempo completado! Puntuación final: " + state.pts + " pts.";
+        }
+      }
+    }, 1000);
+  }
+
+  function resetArcade(startNow) {
     var canvas = document.getElementById("retro-canvas");
     var w = canvas ? canvas.width : 640;
-    stateRetro.pts = 0;
-    stateRetro.lives = 3;
-    stateRetro.shipX = Math.floor(w / 2);
-    stateRetro.bullets = [];
-    stateRetro.enemies = [];
-    stateRetro.tick = 0;
-    stateRetro.running = !!startNow;
-    loadNextRetroQuestion();
-    updateRetroHud();
+    state.pts = 0;
+    state.lives = 3;
+    state.shipX = Math.floor(w / 2);
+    state.bullets = [];
+    state.enemies = [];
+    state.tick = 0;
+    state.running = !!startNow;
+    loadQuestion();
+    updateHud();
   }
 
   function spawnEnemy(canvas) {
-    var labels = ["TRAMPA", "MITO", "ERROR", "DUDA", "T" + (stateRetro.tema || 1)];
-    var txt = labels[Math.floor(Math.random() * labels.length)];
-    var x = 36 + Math.random() * Math.max(80, canvas.width - 72);
-    stateRetro.enemies.push({
+    var tags = ["TRAMPA", "MITO", "BULOS", "FALLO", "T" + (state.tema || 1)];
+    var label = tags[Math.floor(Math.random() * tags.length)];
+    var x = 40 + Math.random() * Math.max(80, canvas.width - 80);
+    state.enemies.push({
       x: x,
-      y: 24,
-      vy: stateRetro.mode === "invaders" ? 1.15 : 1.75,
-      label: txt
+      y: 22,
+      vy: state.mode === "invaders" ? 1.15 : 1.7,
+      label: label
     });
   }
 
   function fireBullet(canvas) {
-    if (!stateRetro.running) {
-      stateRetro.running = true;
-    }
-    stateRetro.bullets.push({
-      x: stateRetro.shipX,
-      y: canvas.height - 42,
-      vy: -6.5
+    if (!state.running) state.running = true;
+    state.bullets.push({
+      x: state.shipX,
+      y: canvas.height - 38,
+      vy: -6.8
     });
     if (window.sfx && window.sfx.clic) window.sfx.clic();
   }
 
-  function stepAndDrawRetro() {
+  function drawFrame() {
     var canvas = document.getElementById("retro-canvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
@@ -1972,173 +2250,214 @@ updateHUD();
     var w = canvas.width;
     var h = canvas.height;
 
-    // Fondo retro con estrellas suaves
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#070b19";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.fillStyle = "#f472b6";
-    for (var s = 0; s < 18; s++) {
-      var sx = ((s * 97 + stateRetro.tick * 2) % w);
-      var sy = ((s * 53 + stateRetro.tick * (s % 2 === 0 ? 1 : 2)) % (h - 20));
-      ctx.fillRect(sx, sy, 2, 2);
+    // Estrellas animadas en el canvas
+    for (var s = 0; s < 26; s++) {
+      ctx.fillStyle = s % 3 === 0 ? "#f472b6" : (s % 5 === 0 ? "#fde047" : "#ffffff");
+      var sx = (s * 89 + state.tick * 2) % w;
+      var sy = (s * 47 + state.tick * (s % 2 === 0 ? 1 : 2)) % (h - 16);
+      ctx.fillRect(sx, sy, s % 4 === 0 ? 3 : 2, s % 4 === 0 ? 3 : 2);
     }
 
-    if (stateRetro.running) {
-      stateRetro.tick++;
-      if (stateRetro.moveLeft) stateRetro.shipX -= 5.2;
-      if (stateRetro.moveRight) stateRetro.shipX += 5.2;
-      stateRetro.shipX = Math.max(26, Math.min(w - 26, stateRetro.shipX));
+    if (state.running) {
+      state.tick++;
+      if (state.moveLeft) state.shipX -= 5.5;
+      if (state.moveRight) state.shipX += 5.5;
+      state.shipX = Math.max(26, Math.min(w - 26, state.shipX));
 
-      var spawnRate = stateRetro.mode === "invaders" ? 75 : 58;
-      if (stateRetro.tick % spawnRate === 0) {
-        spawnEnemy(canvas);
+      var rate = state.mode === "invaders" ? 72 : 55;
+      if (state.tick % rate === 0) spawnEnemy(canvas);
+
+      for (var bi = state.bullets.length - 1; bi >= 0; bi--) {
+        state.bullets[bi].y += state.bullets[bi].vy;
+        if (state.bullets[bi].y < 0) state.bullets.splice(bi, 1);
       }
 
-      // Actualizar balas
-      for (var bIdx = stateRetro.bullets.length - 1; bIdx >= 0; bIdx--) {
-        stateRetro.bullets[bIdx].y += stateRetro.bullets[bIdx].vy;
-        if (stateRetro.bullets[bIdx].y < 0) stateRetro.bullets.splice(bIdx, 1);
-      }
-
-      // Actualizar enemigos/obstáculos
-      for (var eIdx = stateRetro.enemies.length - 1; eIdx >= 0; eIdx--) {
-        var en = stateRetro.enemies[eIdx];
+      for (var ei = state.enemies.length - 1; ei >= 0; ei--) {
+        var en = state.enemies[ei];
         en.y += en.vy;
 
-        // Colisión con bala
-        var hitBullet = false;
-        for (var kIdx = stateRetro.bullets.length - 1; kIdx >= 0; kIdx--) {
-          var bl = stateRetro.bullets[kIdx];
-          if (Math.abs(bl.x - en.x) < 28 && Math.abs(bl.y - en.y) < 16) {
-            stateRetro.bullets.splice(kIdx, 1);
-            hitBullet = true;
+        var hit = false;
+        for (var ki = state.bullets.length - 1; ki >= 0; ki--) {
+          var bl = state.bullets[ki];
+          if (Math.abs(bl.x - en.x) < 28 && Math.abs(bl.y - en.y) < 15) {
+            state.bullets.splice(ki, 1);
+            hit = true;
             break;
           }
         }
-        if (hitBullet) {
-          stateRetro.enemies.splice(eIdx, 1);
-          stateRetro.pts += 10;
-          updateHighScore();
-          updateRetroHud();
+        if (hit) {
+          state.enemies.splice(ei, 1);
+          state.pts += 10;
+          syncHighScore();
+          updateHud();
           if (window.sfx && window.sfx.acierto) window.sfx.acierto();
           continue;
         }
 
-        // Colisión con nave
-        if (Math.abs(en.x - stateRetro.shipX) < 28 && Math.abs(en.y - (h - 28)) < 20) {
-          stateRetro.enemies.splice(eIdx, 1);
-          stateRetro.lives -= 1;
-          updateRetroHud();
+        if (Math.abs(en.x - state.shipX) < 28 && Math.abs(en.y - (h - 26)) < 19) {
+          state.enemies.splice(ei, 1);
+          state.lives -= 1;
+          updateHud();
           if (window.sfx && window.sfx.fallo) window.sfx.fallo();
-          if (stateRetro.lives <= 0) {
-            stateRetro.running = false;
-            loadNextRetroQuestion();
+          if (state.lives <= 0) {
+            state.running = false;
+            loadQuestion();
           }
           continue;
         }
 
-        // Llega abajo
-        if (en.y > h - 10) {
-          stateRetro.enemies.splice(eIdx, 1);
-          if (stateRetro.mode === "invaders") {
-            stateRetro.lives -= 1;
-            updateRetroHud();
+        if (en.y > h - 8) {
+          state.enemies.splice(ei, 1);
+          if (state.mode === "invaders") {
+            state.lives -= 1;
+            updateHud();
             if (window.sfx && window.sfx.fallo) window.sfx.fallo();
-            if (stateRetro.lives <= 0) {
-              stateRetro.running = false;
-              loadNextRetroQuestion();
+            if (state.lives <= 0) {
+              state.running = false;
+              loadQuestion();
             }
           }
         }
       }
     }
 
-    // Dibujar enemigos
-    stateRetro.enemies.forEach(function(en) {
+    state.enemies.forEach(function(en) {
       ctx.fillStyle = "#be185d";
-      ctx.fillRect(en.x - 28, en.y - 12, 56, 22);
+      ctx.fillRect(en.x - 28, en.y - 11, 56, 22);
       ctx.strokeStyle = "#fbcfe8";
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(en.x - 28, en.y - 12, 56, 22);
+      ctx.strokeRect(en.x - 28, en.y - 11, 56, 22);
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 10px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(en.label, en.x, en.y + 3);
     });
 
-    // Dibujar balas
     ctx.fillStyle = "#fde047";
-    stateRetro.bullets.forEach(function(bl) {
+    state.bullets.forEach(function(bl) {
       ctx.fillRect(bl.x - 2.5, bl.y - 8, 5, 11);
     });
 
-    // Dibujar nave/consola kawaii retro
-    var sy = h - 28;
+    var sy = h - 26;
     ctx.fillStyle = "#ec4899";
     ctx.beginPath();
-    ctx.moveTo(stateRetro.shipX, sy - 14);
-    ctx.lineTo(stateRetro.shipX - 18, sy + 10);
-    ctx.lineTo(stateRetro.shipX + 18, sy + 10);
+    ctx.moveTo(state.shipX, sy - 14);
+    ctx.lineTo(state.shipX - 18, sy + 10);
+    ctx.lineTo(state.shipX + 18, sy + 10);
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = "#fbcfe8";
-    ctx.fillRect(stateRetro.shipX - 5, sy - 4, 10, 8);
+    ctx.fillRect(state.shipX - 5, sy - 4, 10, 8);
 
-    if (!stateRetro.running) {
-      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    if (!state.running) {
+      ctx.fillStyle = "rgba(7, 11, 25, 0.72)";
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = "#fbcfe8";
-      ctx.font = "bold 18px sans-serif";
+      ctx.font = "bold 16px sans-serif";
       ctx.textAlign = "center";
-      var msg = stateRetro.lives <= 0
+      var txt = state.lives <= 0
         ? "¡FIN DE PARTIDA! Pulsa 'Disparar / Iniciar' o responde abajo"
-        : "PULSA 'DISPARAR / INICIAR' PARA JUGAR";
-      ctx.fillText(msg, w / 2, h / 2 - 4);
+        : "PULSA 'DISPARAR / INICIAR' PARA DESPEGAR 🚀";
+      ctx.fillText(txt, w / 2, h / 2 - 4);
       ctx.fillStyle = "#f472b6";
       ctx.font = "bold 12px sans-serif";
-      ctx.fillText("Flechas ⬅️ ➡️ / Espacio o botones táctiles · Puntos: " + stateRetro.pts, w / 2, h / 2 + 20);
+      ctx.fillText("Usa ⬅️ ➡️ o toca la pantalla · Puntos: " + state.pts, w / 2, h / 2 + 18);
     }
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-    renderRetroTemaBar();
-    loadNextRetroQuestion();
-    updateHighScore();
-    updateRetroHud();
+    paintStarfield();
+    syncHighScore();
+    renderTemaBar();
+    loadQuestion();
+    updateHud();
 
-    // Asegurar que la pestaña "retro" muestre su panel y active su botón
-    var retroBtnTab = document.querySelector('.tab-btn[data-tab="retro"]');
-    if (retroBtnTab) {
-      retroBtnTab.addEventListener("click", function() {
+    // Asegurar navegación de pestaña "retro"
+    var retroTabBtn = document.querySelector('.tab-btn[data-tab="retro"]');
+    if (retroTabBtn) {
+      retroTabBtn.addEventListener("click", function() {
         document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
         document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
-        retroBtnTab.classList.add("active");
-        var panel = document.getElementById("tab-retro");
-        if (panel) panel.classList.add("active");
+        retroTabBtn.classList.add("active");
+        var p = document.getElementById("tab-retro");
+        if (p) p.classList.add("active");
       });
     }
 
-    var bShip = document.getElementById("retro-mode-ship");
-    var bInv = document.getElementById("retro-mode-invaders");
-    var bCart = document.getElementById("retro-mode-cartucho");
+    var coverEl = document.getElementById("retro-cover-screen");
+    var hubEl = document.getElementById("retro-arcade-hub");
+    var startCoverBtn = document.getElementById("retro-btn-start-screen");
+    var backCoverBtn = document.getElementById("retro-btn-back-cover");
 
-    function setMode(m) {
-      stateRetro.mode = m;
-      if (bShip) bShip.className = "btn " + (m === "ship" ? "btn-primary" : "btn-soft");
-      if (bInv) bInv.className = "btn " + (m === "invaders" ? "btn-primary" : "btn-soft");
-      if (bCart) bCart.className = "btn " + (m === "cartucho" ? "btn-primary" : "btn-soft");
-      if (m === "cartucho") {
-        stateRetro.running = false;
-        loadNextRetroQuestion();
-      } else {
-        resetRetroGame(true);
-      }
-      updateRetroHud();
+    if (startCoverBtn) {
+      startCoverBtn.onclick = function() {
+        if (window.sfx && window.sfx.acierto) window.sfx.acierto();
+        if (coverEl) coverEl.style.display = "none";
+        if (hubEl) hubEl.style.display = "block";
+        state.started = true;
+        resetArcade(true);
+      };
     }
 
-    if (bShip) bShip.onclick = function() { setMode("ship"); };
-    if (bInv) bInv.onclick = function() { setMode("invaders"); };
-    if (bCart) bCart.onclick = function() { setMode("cartucho"); };
+    if (backCoverBtn) {
+      backCoverBtn.onclick = function() {
+        state.running = false;
+        stopTimer();
+        if (hubEl) hubEl.style.display = "none";
+        if (coverEl) coverEl.style.display = "flex";
+      };
+    }
+
+    // Selector de modo arcade
+    document.querySelectorAll(".retro-launcher-card").forEach(function(card) {
+      card.onclick = function() {
+        var mode = card.getAttribute("data-rmode") || "ship";
+        document.querySelectorAll(".retro-launcher-card").forEach(function(c) { c.classList.remove("active"); });
+        card.classList.add("active");
+        state.mode = mode;
+
+        var quickBox = document.getElementById("retro-quick-links-box");
+        var canvasWrap = document.getElementById("retro-canvas-wrap");
+        var timerPill = document.getElementById("retro-timer-pill");
+
+        stopTimer();
+        if (timerPill) timerPill.style.display = "none";
+
+        if (mode === "jumpgames") {
+          state.running = false;
+          if (quickBox) quickBox.style.display = "block";
+          if (canvasWrap) canvasWrap.style.display = "none";
+        } else if (mode === "express60") {
+          state.running = false;
+          if (quickBox) quickBox.style.display = "none";
+          if (canvasWrap) canvasWrap.style.display = "none";
+          startExpress60();
+        } else {
+          if (quickBox) quickBox.style.display = "none";
+          if (canvasWrap) canvasWrap.style.display = "block";
+          resetArcade(true);
+        }
+        updateHud();
+      };
+    });
+
+    // Botones de salto directo desde Arcade a cualquier juego temático de la web
+    document.querySelectorAll("[data-jump-tab]").forEach(function(btn) {
+      btn.onclick = function() {
+        var target = btn.getAttribute("data-jump-tab");
+        var tabBtn = document.querySelector('.tab-btn[data-tab="' + target + '"]');
+        if (tabBtn) {
+          tabBtn.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      };
+    });
+
+    var nextQBtn = document.getElementById("retro-next-q-btn");
+    if (nextQBtn) nextQBtn.onclick = function() { loadQuestion(); };
 
     var canvas = document.getElementById("retro-canvas");
     var btnL = document.getElementById("retro-btn-left");
@@ -2147,36 +2466,30 @@ updateHUD();
     var btnRes = document.getElementById("retro-btn-restart");
 
     if (btnL) {
-      btnL.onpointerdown = function() { stateRetro.moveLeft = true; };
-      btnL.onpointerup = btnL.onpointerleave = function() { stateRetro.moveLeft = false; };
-      btnL.onclick = function() { stateRetro.shipX = Math.max(26, stateRetro.shipX - 24); };
+      btnL.onpointerdown = function() { state.moveLeft = true; };
+      btnL.onpointerup = btnL.onpointerleave = function() { state.moveLeft = false; };
+      btnL.onclick = function() { state.shipX = Math.max(26, state.shipX - 24); };
     }
     if (btnR) {
-      btnR.onpointerdown = function() { stateRetro.moveRight = true; };
-      btnR.onpointerup = btnR.onpointerleave = function() { stateRetro.moveRight = false; };
-      btnR.onclick = function() { stateRetro.shipX = Math.min((canvas ? canvas.width : 640) - 26, stateRetro.shipX + 24); };
+      btnR.onpointerdown = function() { state.moveRight = true; };
+      btnR.onpointerup = btnR.onpointerleave = function() { state.moveRight = false; };
+      btnR.onclick = function() { state.shipX = Math.min((canvas ? canvas.width : 640) - 26, state.shipX + 24); };
     }
     if (btnA) {
-      btnA.onclick = function() {
-        if (canvas) fireBullet(canvas);
-      };
+      btnA.onclick = function() { if (canvas) fireBullet(canvas); };
     }
     if (btnRes) {
-      btnRes.onclick = function() {
-        resetRetroGame(true);
-      };
+      btnRes.onclick = function() { resetArcade(true); };
     }
     if (canvas) {
-      canvas.onclick = function() {
-        fireBullet(canvas);
-      };
+      canvas.onclick = function() { fireBullet(canvas); };
     }
 
     document.addEventListener("keydown", function(ev) {
-      var tabRetro = document.getElementById("tab-retro");
-      if (!tabRetro || !tabRetro.classList.contains("active")) return;
-      if (ev.key === "ArrowLeft") { stateRetro.moveLeft = true; }
-      else if (ev.key === "ArrowRight") { stateRetro.moveRight = true; }
+      var tab = document.getElementById("tab-retro");
+      if (!tab || !tab.classList.contains("active")) return;
+      if (ev.key === "ArrowLeft") state.moveLeft = true;
+      else if (ev.key === "ArrowRight") state.moveRight = true;
       else if (ev.key === " " || ev.key === "ArrowUp") {
         ev.preventDefault();
         if (canvas) fireBullet(canvas);
@@ -2184,11 +2497,11 @@ updateHUD();
     });
 
     document.addEventListener("keyup", function(ev) {
-      if (ev.key === "ArrowLeft") stateRetro.moveLeft = false;
-      if (ev.key === "ArrowRight") stateRetro.moveRight = false;
+      if (ev.key === "ArrowLeft") state.moveLeft = false;
+      if (ev.key === "ArrowRight") state.moveRight = false;
     });
 
-    setInterval(stepAndDrawRetro, 24);
+    setInterval(drawFrame, 24);
   });
 })();
 </script>
