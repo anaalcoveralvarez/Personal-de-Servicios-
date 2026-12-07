@@ -487,8 +487,102 @@
   }
 </style>
 
+
+<style id="style-arcade-fullscreen-v52">
+  body.arcade-fullscreen-mode {
+    background: #090d1f !important;
+    padding-bottom: 0 !important;
+  }
+  body.arcade-fullscreen-mode > header,
+  body.arcade-fullscreen-mode > .container > .tabs {
+    display: none !important;
+  }
+  body.arcade-fullscreen-mode > .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.arcade-fullscreen-mode #tab-retro {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.arcade-fullscreen-mode #retro-cover-screen {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 64px 18px 28px !important;
+  }
+  body.arcade-fullscreen-mode #retro-arcade-hub {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 16px 14px 32px !important;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .arcade-top-floating-bar {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .arcade-top-pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(249, 168, 212, 0.55);
+    color: #fdf2f8;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .arcade-all-sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .arcade-section-tile {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1.5px solid rgba(244, 114, 182, 0.5);
+    border-radius: 13px;
+    padding: 10px 10px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.82rem;
+    transition: all 0.15s ease;
+  }
+  .arcade-section-tile:hover {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.42), rgba(124, 58, 237, 0.42));
+    border-color: #fbcfe8;
+    transform: translateY(-1px);
+  }
+  .arcade-section-tile small {
+    display: block;
+    font-weight: 600;
+    font-size: 0.71rem;
+    color: #f5d0fe;
+    margin-top: 2px;
+  }
+</style>
+
 </head>
-<body>
+<body class="arcade-fullscreen-mode">
 <header>
   <div class="topbar">
     <div>
@@ -519,7 +613,7 @@
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="mito">🔮 Mito o Realidad (16)</button>
+    <button class="tab-btn" data-tab="mito">🔮 Mito o Realidad (16)</button>
     <button class="tab-btn" data-tab="secuencia">🧩 Secuencias (15)</button>
     <button class="tab-btn" data-tab="intruso">🕵️‍♂️ El Intruso (16)</button>
     <button class="tab-btn" data-tab="trivial">🎭 Trivial Trampa (16)</button>
@@ -528,12 +622,12 @@
     <button class="tab-btn" data-tab="chuletas">🗺️ Chuletas (15)</button>
     <button class="tab-btn" data-tab="rebeldes">🎯 Fallos Rebeldes</button>
     <button class="tab-btn" data-tab="juego-tema">🎯 Juego del Tema</button>
-    <button class="tab-btn" data-tab="retro">🌌 Arcade Espacial</button>
+    <button class="tab-btn active" data-tab="retro">🌌 Arcade Espacial</button>
   </div>
 
   <!-- 0. TEMARIO VISUAL (11 TEMAS ESQUEMATIZADOS) -->
   <!-- 1. MITO O REALIDAD (16) -->
-  <section class="panel active" id="tab-mito">
+  <section class="panel" id="tab-mito">
     <div class="card">
       <div class="card-title">🔮 Duelo "Mito o Realidad" <span class="pill pill-violet">+15 XP</span> <span class="pill pill-blue" id="mito-counter">1 / 16</span></div>
       <p class="muted">¿Mito popular o regla real del temario y del día a día en centros de la JCYL?</p>
@@ -731,9 +825,13 @@
 
 
   <!-- 9. ARCADE ESPACIAL RETRO (PORTADA ESTRELLADA + JUEGOS TEMÁTICOS) -->
-  <section class="panel" id="tab-retro">
+  <section class="panel active" id="tab-retro">
     <!-- PANTALLA 1: PORTADA RETRO ESTRELLADA A PANTALLA GRANDE -->
     <div id="retro-cover-screen" class="retro-hero-screen">
+      <div class="arcade-top-floating-bar">
+        <a href="index.html" class="arcade-top-pill-link">🏠 Volver al Aula</a>
+        <button type="button" id="retro-cover-menu-btn" class="arcade-top-pill-link">🕹️ Ver todos los juegos</button>
+      </div>
       <div class="retro-starfield" id="retro-starfield-layer"></div>
       <div class="retro-scanlines"></div>
       <div class="retro-hero-content">
@@ -766,6 +864,7 @@
         <div style="display:flex;align-items:center;gap:6px;">
           <span id="retro-hud-badge" style="background:#be185d;color:#fff;font-weight:800;font-size:0.8rem;padding:6px 11px;border-radius:10px;">🏆 RÉCORD: 0</span>
           <button type="button" id="retro-btn-back-cover" style="background:rgba(255,255,255,0.14);color:#fbcfe8;border:1px solid rgba(251,207,232,0.4);border-radius:10px;padding:6px 10px;font-size:0.78rem;font-weight:800;cursor:pointer;">🌌 Portada</button>
+          <a href="index.html" style="display:inline-flex;align-items:center;gap:4px;background:rgba(236,72,153,0.28);color:#fff;border:1px solid #f9a8d4;border-radius:10px;padding:6px 10px;font-size:0.78rem;font-weight:800;text-decoration:none;">🏠 Aula</a>
         </div>
       </div>
 
@@ -792,17 +891,19 @@
       <!-- Selector rápido de tema (Todos o T1..T11) -->
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" id="retro-tema-bar"></div>
 
-      <!-- Panel de acceso directo a los juegos clásicos por tema (cuando se pulsa Más Juegos Temáticos) -->
-      <div id="retro-quick-links-box" style="display:none;background:rgba(255,255,255,0.08);border:1px solid #f472b6;border-radius:14px;padding:12px;margin-bottom:10px;">
-        <div style="font-weight:800;font-size:0.86rem;color:#fbcfe8;margin-bottom:8px;">🎯 Salta directo a cualquiera de los juegos temáticos:</div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;">
-          <button type="button" class="btn btn-primary" data-jump-tab="juego-tema">🎯 Juego por Tema (T1–T11)</button>
-          <button type="button" class="btn btn-soft" data-jump-tab="mito">🔮 Mito o Realidad</button>
-          <button type="button" class="btn btn-soft" data-jump-tab="secuencia">🧩 Secuencias</button>
-          <button type="button" class="btn btn-soft" data-jump-tab="intruso">🕵️‍♂️ El Intruso</button>
-          <button type="button" class="btn btn-soft" data-jump-tab="trivial">🎭 Trivial Trampa</button>
-          <button type="button" class="btn btn-soft" data-jump-tab="caza">🚨 Caza Errores</button>
-          <button type="button" class="btn btn-soft" data-jump-tab="express">⚡ 60s Exprés</button>
+      <!-- Panel de acceso directo a TODAS las secciones de juegos -->
+      <div id="retro-quick-links-box" style="display:block;background:rgba(255,255,255,0.06);border:1.5px solid rgba(244,114,182,0.55);border-radius:14px;padding:12px;margin-bottom:11px;">
+        <div style="font-weight:800;font-size:0.84rem;color:#fbcfe8;">🕹️ Todas las secciones de juegos del temario (pulsa cualquiera para entrar):</div>
+        <div class="arcade-all-sections-grid">
+          <button type="button" class="arcade-section-tile" data-jump-tab="juego-tema">🎯 Juego por Tema<small>Retos T1 al T11</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="mito">🔮 Mito o Realidad<small>16 duelos rápidos</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="secuencia">🧩 Secuencias<small>15 pasos ordenados</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="intruso">🕵️‍♂️ El Intruso<small>16 descartes clave</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="trivial">🎭 Trivial Trampa<small>16 preguntas trampa</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="caza">🚨 Caza Errores<small>15 fallos ocultos</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="express">⚡ 60s Exprés<small>Contrarreloj récord</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="chuletas">🗺️ Chuletas<small>15 esquemas flash</small></button>
+          <button type="button" class="arcade-section-tile" data-jump-tab="rebeldes">🎯 Fallos Rebeldes<small>Modo revancha</small></button>
         </div>
       </div>
 
@@ -2502,6 +2603,81 @@ updateHUD();
     });
 
     setInterval(drawFrame, 24);
+  });
+})();
+</script>
+
+
+<script id="script-arcade-fullscreen-glue-v52">
+(function() {
+  document.addEventListener("DOMContentLoaded", function() {
+    var body = document.body;
+    var coverEl = document.getElementById("retro-cover-screen");
+    var hubEl = document.getElementById("retro-arcade-hub");
+
+    // Botón flotante para volver al Arcade Espacial cuando se entra a una sección concreta de juegos
+    var topbar = document.querySelector("header .topbar");
+    if (topbar && !document.getElementById("btn-back-to-arcade-v52")) {
+      var backArcade = document.createElement("button");
+      backArcade.id = "btn-back-to-arcade-v52";
+      backArcade.type = "button";
+      backArcade.className = "back-link";
+      backArcade.style.background = "linear-gradient(135deg,#ec4899,#7c3aed)";
+      backArcade.style.borderColor = "#fbcfe8";
+      backArcade.textContent = "🌌 Arcade Espacial";
+      backArcade.onclick = function() {
+        body.classList.add("arcade-fullscreen-mode");
+        var retroTab = document.querySelector('.tab-btn[data-tab="retro"]');
+        if (retroTab) retroTab.click();
+        if (coverEl) coverEl.style.display = "none";
+        if (hubEl) hubEl.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      topbar.appendChild(backArcade);
+    }
+
+    // Si el usuario salta desde el Arcade Hub a cualquier sección clásica (Mito, Secuencias, Juego del Tema, etc.)
+    document.querySelectorAll("[data-jump-tab]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        body.classList.remove("arcade-fullscreen-mode");
+        var target = btn.getAttribute("data-jump-tab");
+        var tabBtn = document.querySelector('.tab-btn[data-tab="' + target + '"]');
+        if (tabBtn) tabBtn.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Si pulsa una pestaña superior en modo clásico, aseguramos salir de fullscreen
+    document.querySelectorAll(".tab-btn").forEach(function(tb) {
+      tb.addEventListener("click", function() {
+        if (tb.getAttribute("data-tab") !== "retro") {
+          body.classList.remove("arcade-fullscreen-mode");
+        }
+      });
+    });
+
+    // Botón "🕹️ Ver todos los juegos" en la portada estrellada abre la sala arcade directamente
+    var coverMenuBtn = document.getElementById("retro-cover-menu-btn");
+    if (coverMenuBtn) {
+      coverMenuBtn.onclick = function() {
+        if (coverEl) coverEl.style.display = "none";
+        if (hubEl) hubEl.style.display = "block";
+      };
+    }
+
+    // Si viene desde Aula con ?tema=N, abrimos la sala arcade ya filtrada en ese tema
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var tParam = parseInt(params.get("tema") || "0", 10);
+      if (tParam >= 1 && tParam <= 11) {
+        if (coverEl) coverEl.style.display = "none";
+        if (hubEl) hubEl.style.display = "block";
+        setTimeout(function() {
+          var tBtn = document.querySelector('#retro-tema-bar button[data-rt="' + tParam + '"]');
+          if (tBtn) tBtn.click();
+        }, 50);
+      }
+    } catch (e) {}
   });
 })();
 </script>
