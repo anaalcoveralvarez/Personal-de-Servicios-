@@ -1664,5 +1664,37 @@ updateHUD();
 })();
 </script>
 
+
+<style id="fix-tabs-juegos-horizontal-v49">
+  .container .tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    overflow: visible !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .container .tabs .tab-btn {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    height: auto !important;
+    line-height: 1.25 !important;
+    padding: 8px 12px !important;
+    font-size: 0.82rem !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 520px) {
+    .container .tabs .tab-btn {
+      padding: 7px 10px !important;
+      font-size: 0.78rem !important;
+    }
+  }
+</style>
+
 </body>
 </html>
